@@ -306,6 +306,7 @@ dict = {
     cheats_addMissingSubsumedAbilities: `Dodaj brakujące wchłonięte umiejętności`,
     cheats_intrinsicsUnlockAll: `Maksymalna ranga rozwoju wędrowca`,
     cheats_maxPlexus: `Maksymalna ranga Plexus'a`,
+    cheats_addMissingEquipmentMasteryPoints: `[UNTRANSLATED] Add Missing Equipment Mastery Points`,
     cheats_changeButton: `Zmień`,
     cheats_markAllAsRead: `Oznacz skrzynkę odbiorczą jako przeczytaną`,
     cheats_finishInvasionsInOneMission: `Ukończ inwazje w jednej misji`,
@@ -451,6 +452,7 @@ dict = {
     guildView_vaultShipDecorations: `Dekoracje w Skarbcu`,
     guildView_currency_owned: `|COUNT| w Skarbcu.`,
     guildView_bulkFund: `Zfunduj wszystkie`,
+    guildView_addMissingClanAffinity: `[UNTRANSLATED] Add Missing Clan Affinity from Rooms & Decorations`,
 
     admin_users: `Użytkownicy`,
     admin_possess: `Impersonuj`,

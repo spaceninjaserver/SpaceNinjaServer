@@ -305,6 +305,7 @@ dict = {
     cheats_addMissingSubsumedAbilities: `Add Missing Subsumed Abilities`,
     cheats_intrinsicsUnlockAll: `Max Rank All Intrinsics`,
     cheats_maxPlexus: `Max Rank Plexus`,
+    cheats_addMissingEquipmentMasteryPoints: `Add Missing Equipment Mastery Points`,
     cheats_changeButton: `Change`,
     cheats_markAllAsRead: `Mark Inbox As Read`,
     cheats_finishInvasionsInOneMission: `Finish Invasions in One Mission`,
@@ -450,6 +451,7 @@ dict = {
     guildView_vaultShipDecorations: `Decorations in Vault`,
     guildView_currency_owned: `|COUNT| in Vault.`,
     guildView_bulkFund: `Fund All`,
+    guildView_addMissingClanAffinity: `Add Missing Clan Affinity from Rooms & Decorations`,
 
     admin_users: `Users`,
     admin_possess: `Impersonate`,

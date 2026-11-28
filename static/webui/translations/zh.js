@@ -306,6 +306,7 @@ dict = {
     cheats_addMissingSubsumedAbilities: `添加Helminth未汲取的战甲技能`,
     cheats_intrinsicsUnlockAll: `所有内源之力最大等级`,
     cheats_maxPlexus: `最大深控等级`,
+    cheats_addMissingEquipmentMasteryPoints: `[UNTRANSLATED] Add Missing Equipment Mastery Points`,
     cheats_changeButton: `更改`,
     cheats_markAllAsRead: `收件箱全部标记为已读`,
     cheats_finishInvasionsInOneMission: `一场任务完成整场入侵`,
@@ -451,6 +452,7 @@ dict = {
     guildView_vaultShipDecorations: `金库中的装饰品`,
     guildView_currency_owned: `金库中已有 |COUNT|.`,
     guildView_bulkFund: `全部捐献`,
+    guildView_addMissingClanAffinity: `[UNTRANSLATED] Add Missing Clan Affinity from Rooms & Decorations`,
 
     admin_users: `用户`,
     admin_possess: `管理此账户`,

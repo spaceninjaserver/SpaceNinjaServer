@@ -306,6 +306,7 @@ dict = {
     cheats_addMissingSubsumedAbilities: `Agregar habilidades subsumidas faltantes`,
     cheats_intrinsicsUnlockAll: `Maximizar todos los intrínsecos`,
     cheats_maxPlexus: `Rango máximo de Plexus`,
+    cheats_addMissingEquipmentMasteryPoints: `[UNTRANSLATED] Add Missing Equipment Mastery Points`,
     cheats_changeButton: `Cambiar`,
     cheats_markAllAsRead: `Marcar bandeja de entrada como leída`,
     cheats_finishInvasionsInOneMission: `Finaliza Invasión en una mision`,
@@ -451,6 +452,7 @@ dict = {
     guildView_vaultShipDecorations: `[UNTRANSLATED] Decorations in Vault`,
     guildView_currency_owned: `|COUNT| en la Bóveda.`,
     guildView_bulkFund: `[UNTRANSLATED] Fund All`,
+    guildView_addMissingClanAffinity: `[UNTRANSLATED] Add Missing Clan Affinity from Rooms & Decorations`,
 
     admin_users: `[UNTRANSLATED] Users`,
     admin_possess: `[UNTRANSLATED] Impersonate`,

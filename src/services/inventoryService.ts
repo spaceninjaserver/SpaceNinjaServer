@@ -81,6 +81,7 @@ import {
 } from "warframe-public-export-plus";
 import { createShip } from "./shipService.ts";
 import type { TTraitsPool } from "../helpers/inventoryHelpers.ts";
+import { xpEarningParts } from "../helpers/modularWeaponHelper.ts";
 import {
     catbrowDetails,
     convertFromLegacyFingerprint,
@@ -2477,15 +2478,6 @@ export const addEmailItem = async (
     return inventoryChanges;
 };
 
-const xpEarningParts: readonly string[] = [
-    "LWPT_BLADE",
-    "LWPT_GUN_BARREL",
-    "LWPT_AMP_OCULUS",
-    "LWPT_MOA_HEAD",
-    "LWPT_ZANUKA_HEAD",
-    "LWPT_HB_DECK"
-];
-
 export const applyClientEquipmentUpdates = <K extends TEquipmentKey>(
     inventory: Pick<TInventoryDatabaseDocument, K | "XPInfo" | "infiniteRevives">,
     gearArray: IEquipmentClient[],
@@ -2507,15 +2499,14 @@ export const applyClientEquipmentUpdates = <K extends TEquipmentKey>(
 
             if (
                 categoryName != "SpecialItems" ||
-                item.ItemType == "/Lotus/Powersuits/Khora/Kavat/KhoraKavatPowerSuit" ||
-                item.ItemType == "/Lotus/Powersuits/Khora/Kavat/KhoraPrimeKavatPowerSuit"
+                item.ItemType in ExportSentinels // Venari
             ) {
                 let xpItemType = item.ItemType;
                 if (item.ModularParts) {
                     for (const part of item.ModularParts) {
                         // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
                         const partType = ExportWeapons[part]?.partType;
-                        if (partType !== undefined && xpEarningParts.indexOf(partType) != -1) {
+                        if (partType !== undefined && partType in xpEarningParts) {
                             xpItemType = part;
                             break;
                         }

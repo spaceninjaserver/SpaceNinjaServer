@@ -188,6 +188,13 @@ const accountCheatActions: TServerCheat[] = (
             nothing: "code_noEquipmentToRankUp",
             debounce: true
         },
+        {
+            key: "addMissingEquipmentMasteryPoints",
+            endpoint: "/custom/addMissingEquipmentMasteryPoints",
+            success: "code_succRankUp",
+            nothing: "code_noEquipmentToRankUp",
+            debounce: true
+        },
         { key: "unlockAllJobChainBounties", endpoint: "/custom/unlockAllJobChainBounties", debounce: true },
         { key: "unlockAllSimarisResearchEntries", endpoint: "/custom/unlockAllSimarisResearchEntries", debounce: true },
         {

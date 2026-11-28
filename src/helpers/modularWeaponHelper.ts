@@ -24,3 +24,13 @@ export const modularWeaponTypes: Record<string, TEquipmentKey> = {
     "/Lotus/Types/Friendly/Pets/CreaturePets/PharaohPredatorKubrowPetPowerSuit": "KubrowPets",
     "/Lotus/Types/Friendly/Pets/CreaturePets/VizierPredatorKubrowPetPowerSuit": "KubrowPets"
 };
+
+// Modular items earn mastery on one of their parts instead of the item itself. Value is the XP per rank^2 of that part.
+export const xpEarningParts: Readonly<Record<string, number>> = {
+    LWPT_BLADE: 500,
+    LWPT_GUN_BARREL: 500,
+    LWPT_AMP_OCULUS: 500,
+    LWPT_MOA_HEAD: 1000,
+    LWPT_ZANUKA_HEAD: 1000,
+    LWPT_HB_DECK: 1000
+};

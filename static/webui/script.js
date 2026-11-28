@@ -4774,6 +4774,14 @@ document.querySelectorAll("#guild-cheats input[type=checkbox]").forEach(elm => {
     };
 });
 
+async function addMissingClanAffinity() {
+    await doCustomRequest("/custom/addMissingClanAffinity", {
+        query: "&guildId=" + window.guildId,
+        success: "code_succAdded"
+    });
+    updateGuild();
+}
+
 // Mods route
 
 function doAddAllMods() {
@@ -5429,6 +5437,8 @@ single.getRoute("#guild-route").on("beforeload", function () {
                         elm.disabled = false;
                     }
                 }
+                document.getElementById("addMissingClanAffinity").disabled =
+                    !userGuildMember || userGuildMember.Rank > 1;
 
                 document.getElementById("TechProjects-list").innerHTML = "";
                 guildData.TechProjects ??= [];

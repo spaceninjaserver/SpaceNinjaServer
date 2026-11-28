@@ -306,6 +306,7 @@ dict = {
     cheats_addMissingSubsumedAbilities: `Додати відсутні поглинуті здібності`,
     cheats_intrinsicsUnlockAll: `Повністю покращити Кваліфікації`,
     cheats_maxPlexus: `Макс. рівень Плексу`,
+    cheats_addMissingEquipmentMasteryPoints: `[UNTRANSLATED] Add Missing Equipment Mastery Points`,
     cheats_changeButton: `Змінити`,
     cheats_markAllAsRead: `Помітити всі вхідні як прочитані`,
     cheats_finishInvasionsInOneMission: `Завершувати вторгнення за одну місію`,
@@ -451,6 +452,7 @@ dict = {
     guildView_vaultShipDecorations: `Оздоблення в сховищі`,
     guildView_currency_owned: `В сховищі |COUNT|.`,
     guildView_bulkFund: `[UNTRANSLATED] Fund All`,
+    guildView_addMissingClanAffinity: `[UNTRANSLATED] Add Missing Clan Affinity from Rooms & Decorations`,
 
     admin_users: `[UNTRANSLATED] Users`,
     admin_possess: `[UNTRANSLATED] Impersonate`,

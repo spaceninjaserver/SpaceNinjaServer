@@ -306,6 +306,7 @@ dict = {
     cheats_addMissingSubsumedAbilities: `Добавить отсутствующие поглощённые способности`,
     cheats_intrinsicsUnlockAll: `Полностью улучшить Модуляры`,
     cheats_maxPlexus: `Макс. ранг Плексуса`,
+    cheats_addMissingEquipmentMasteryPoints: `Добавить недостающие очки мастерства за снаряжение`,
     cheats_changeButton: `Изменить`,
     cheats_markAllAsRead: `Пометить все входящие как прочитанные`,
     cheats_finishInvasionsInOneMission: `Завершать вторжение за одну миссию`,
@@ -451,6 +452,7 @@ dict = {
     guildView_vaultShipDecorations: `Укращения в Хранилище`,
     guildView_currency_owned: `В хранилище |COUNT|.`,
     guildView_bulkFund: `Профинансировать все`,
+    guildView_addMissingClanAffinity: `Добавить недостающий опыт клана за комнаты и декорации`,
 
     admin_users: `Пользователи`,
     admin_possess: `Дейстовать от имени`,
