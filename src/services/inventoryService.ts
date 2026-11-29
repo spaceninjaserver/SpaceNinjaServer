@@ -2506,7 +2506,7 @@ export const applyClientEquipmentUpdates = <K extends TEquipmentKey>(
                     for (const part of item.ModularParts) {
                         // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
                         const partType = ExportWeapons[part]?.partType;
-                        if (partType !== undefined && partType in xpEarningParts) {
+                        if (partType !== undefined && xpEarningParts.has(partType)) {
                             xpItemType = part;
                             break;
                         }

@@ -1,20 +1,20 @@
 import type { RequestHandler } from "express";
 import { ExportSentinels, ExportWarframes, ExportWeapons } from "warframe-public-export-plus";
 import { getInventory2 } from "../../services/inventoryService.ts";
-import { getMaxLevelCap } from "../../services/itemDataService.ts";
+import { getMaxLevelCap, getXpPerRankSquared } from "../../services/itemDataService.ts";
 import { getAccountIdForRequest } from "../../services/loginService.ts";
 import { broadcastInventoryUpdate } from "../../services/wsService.ts";
 import { modularWeaponTypes, xpEarningParts } from "../../helpers/modularWeaponHelper.ts";
 
 const getMasterableItems = (): Record<string, number> => {
     const items: Record<string, number> = {};
-    const add = (uniqueName: string, multiplier: number): void => {
+    const add = (uniqueName: string): void => {
         const rank = getMaxLevelCap(uniqueName);
-        items[uniqueName] = multiplier * rank * rank;
+        items[uniqueName] = getXpPerRankSquared(uniqueName) * rank * rank;
     };
     for (const [uniqueName, item] of Object.entries(ExportWarframes)) {
         if (item.productCategory != "SpecialItems") {
-            add(uniqueName, 1000);
+            add(uniqueName);
         }
     }
     for (const [uniqueName, item] of Object.entries(ExportSentinels)) {
@@ -23,13 +23,13 @@ const getMasterableItems = (): Record<string, number> => {
             item.productCategory == "KubrowPets" ||
             item.productCategory == "SpecialItems"
         ) {
-            add(uniqueName, 1000);
+            add(uniqueName);
         }
     }
     for (const [uniqueName, item] of Object.entries(ExportWeapons)) {
         if (item.partType) {
-            if (item.partType in xpEarningParts && !uniqueName.split("/")[7]?.startsWith("PvPVariant")) {
-                add(uniqueName, xpEarningParts[item.partType]);
+            if (xpEarningParts.has(item.partType) && !uniqueName.split("/")[7]?.startsWith("PvPVariant")) {
+                add(uniqueName);
             }
         } else if (
             item.totalDamage !== 0 &&
@@ -41,7 +41,7 @@ const getMasterableItems = (): Record<string, number> => {
                 item.productCategory == "SpaceMelee" ||
                 item.productCategory == "SentinelWeapons")
         ) {
-            add(uniqueName, 500);
+            add(uniqueName);
         }
     }
     return items;

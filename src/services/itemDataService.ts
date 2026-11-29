@@ -5150,6 +5150,13 @@ export const getMaxLevelCap = (type: string): number => {
     return 30;
 };
 
+export const getXpPerRankSquared = (uniqueName: string): number => {
+    if (uniqueName in ExportWeapons) {
+        return !ExportWeapons[uniqueName].partType || uniqueName.startsWith("/Lotus/Weapons/") ? 500 : 1000;
+    }
+    return 1000;
+};
+
 export const getProductCategory = (uniqueName: string): string => {
     if (uniqueName in ExportCustoms) {
         return ExportCustoms[uniqueName].productCategory;
