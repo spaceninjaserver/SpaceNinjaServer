@@ -252,7 +252,8 @@ const convertDialogueHistory = (client: IDialogueHistoryClient): IDialogueHistor
 const convertKubrowDetails = (client: IKubrowPetDetailsClient): IKubrowPetDetailsDatabase => {
     return {
         ...client,
-        HatchDate: fromMongoDate(client.HatchDate)
+        HatchDate: fromMongoDate(client.HatchDate),
+        AvailableDate: convertOptionalDate(client.AvailableDate)
     };
 };
 

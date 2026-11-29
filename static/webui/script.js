@@ -5076,6 +5076,12 @@ async function populateDetailedViewRoute() {
                 formatDatetime("%Y-%m-%d %H:%M", Number(item.UmbraDate?.$date.$numberLong)) || "";
         }
 
+        if (cards.includes("petStats-card")) {
+            document.getElementById("petStats-integrity").value = item.Details.Integrity * 10;
+            document.getElementById("petStats-loyalty").value = item.Details.Loyalty * 10;
+            document.getElementById("petStats-interactions").value = item.Details.InteractionBonusCap ?? 0;
+        }
+
         if (cards.includes("loadout-card")) {
             const maxModConfigNum = Math.min(2 + (item.ModSlotPurchases ?? 0), 5);
 
@@ -6149,6 +6155,9 @@ function getDetailedViewCards(category, item, itemMap) {
     if (modularWeapons.includes(item.ItemType)) {
         cards.push("modularParts-card");
     }
+    if (category == "KubrowPets" && item.Details?.Integrity !== undefined) {
+        cards.push("petStats-card");
+    }
     return cards;
 }
 
@@ -6514,6 +6523,27 @@ function setUmbraEchoes(data) {
         const index = inventory_data.Suits.findIndex(x => x.ItemId.$oid == oid);
         inventory_data.Suits[index] = updatedSuit;
         populateDetailedViewRoute();
+    });
+}
+
+function submitPetStats(event) {
+    event.preventDefault();
+    const oid = new URLSearchParams(window.location.search).get("itemId");
+    revalidateAuthz().then(() => {
+        $.post({
+            url: "/custom/setPetStats?" + window.authz,
+            contentType: "application/json",
+            data: JSON.stringify({
+                oid,
+                Integrity: Number(document.getElementById("petStats-integrity").value) / 10,
+                Loyalty: Number(document.getElementById("petStats-loyalty").value) / 10,
+                InteractionBonusCap: Number(document.getElementById("petStats-interactions").value)
+            })
+        }).done(function (updatedPet) {
+            const index = inventory_data.KubrowPets.findIndex(x => x.ItemId.$oid == oid);
+            inventory_data.KubrowPets[index] = updatedPet;
+            populateDetailedViewRoute();
+        });
     });
 }
 

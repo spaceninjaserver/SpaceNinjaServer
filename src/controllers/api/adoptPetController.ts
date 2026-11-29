@@ -12,7 +12,7 @@ export const adoptPetController: RequestHandler = async (req, res) => {
     details.Name = data.name;
     let canSetActive = true;
     for (const pet of inventory.KubrowPets) {
-        if (pet.Details.Status == eStatus.StatusAvailable) {
+        if (pet.Details.Status == eStatus.StatusAvailable || pet.Details.Status == eStatus.StatusStasisRecovery) {
             canSetActive = false;
             break;
         }

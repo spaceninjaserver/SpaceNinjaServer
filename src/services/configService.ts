@@ -30,7 +30,9 @@ export const qolConfigIntroducedIn = {
     doubleDailySynthesisEndoReward: "22.13.4", // change actually made in 22.13.3
     tylRegorDropsTwoEquinoxParts: "42.0.0",
     railjackExtraResourceBundlesReward: "27.2.0",
-    railjackSteelEssencesReward: "43.0.6"
+    railjackSteelEssencesReward: "43.0.6",
+    instantPetStasisRecovery: "28.0.0",
+    noPetStatDecay: "29.5.0"
 } as const satisfies Record<string, keyof typeof gameToBuildVersionInt>;
 
 type TQolConfigKey = keyof typeof qolConfigIntroducedIn;

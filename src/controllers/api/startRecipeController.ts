@@ -15,8 +15,8 @@ import {
 import { unixTimesInMs } from "../../constants/timeConstants.ts";
 import { Types } from "mongoose";
 import type { ISpectreLoadout } from "../../types/inventoryTypes/inventoryTypes.ts";
-import { eInventorySlot } from "../../types/inventoryTypes/inventoryTypes.ts";
-import { fromOid, toOid, U5ToModernRecipes } from "../../helpers/inventoryHelpers.ts";
+import { eInventorySlot, equipmentKeys } from "../../types/inventoryTypes/inventoryTypes.ts";
+import { fromOid, toLegacyOid, toOid, U5ToModernRecipes } from "../../helpers/inventoryHelpers.ts";
 import { ExportWeapons } from "warframe-public-export-plus";
 import { getRandomElement } from "../../services/rngService.ts";
 import type { IInventoryChanges } from "../../types/purchaseTypes.ts";
@@ -190,5 +190,14 @@ export const startRecipeController: RequestHandler = async (req, res) => {
 
     await inventory.save();
 
-    res.json({ RecipeId: toOid(pr._id), InventoryChanges: inventoryChanges });
+    if (inventoryChanges && buildVersion <= gameToBuildVersionInt["19.5.3"]) {
+        for (const key of equipmentKeys) {
+            inventoryChanges[key]?.forEach(x => toLegacyOid(x.ItemId));
+        }
+    }
+    res.json({
+        RecipeId: toOid(pr._id),
+        InventoryChanges: inventoryChanges,
+        ...(buildVersion < gameToBuildVersionInt["24.4.0"] ? inventoryChanges : undefined)
+    });
 };

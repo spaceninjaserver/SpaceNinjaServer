@@ -852,6 +852,28 @@
                         </form>
                     </div>
                 </div>
+                <div id="petStats-card" class="card mb-3 d-none">
+                    <h5 class="card-header" data-loc="detailedView_petStatsLabel"></h5>
+                    <div class="card-body">
+                        <form onsubmit="submitPetStats(event)">
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-4">
+                                    <label for="petStats-integrity" class="form-label" data-loc="detailedView_petStatsIntegrityLabel"></label>
+                                    <input type="number" class="form-control" id="petStats-integrity" min="0" max="100" step="any" required />
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="petStats-loyalty" class="form-label" data-loc="detailedView_petStatsLoyaltyLabel"></label>
+                                    <input type="number" class="form-control" id="petStats-loyalty" min="0" max="100" step="any" required />
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="petStats-interactions" class="form-label" data-loc="detailedView_petStatsInteractionsLabel"></label>
+                                    <input type="number" class="form-control" id="petStats-interactions" min="0" max="3" step="1" required />
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary" data-loc="general_setButton"></button>
+                        </form>
+                    </div>
+                </div>
                 <div id="modularParts-card" class="card mb-3 d-none">
                     <h5 class="card-header" data-loc="detailedView_modularPartsLabel"></h5>
                     <div class="card-body">

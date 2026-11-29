@@ -189,6 +189,10 @@ dict = {
 
     detailedView_umbraEchoesDescription: `Injecting this fluid into a Warframe will imbue it with the ability to fight autonomously alongside the Operator.`,
     detailedView_umbraEchoesExpiryLabel: `Echo Expiry (optional)`,
+    detailedView_petStatsLabel: `Companion Condition`,
+    detailedView_petStatsIntegrityLabel: `DNA Stability (%)`,
+    detailedView_petStatsLoyaltyLabel: `Loyalty (%)`,
+    detailedView_petStatsInteractionsLabel: `Interactions`,
 
     mods_addRiven: `Add Riven`,
     mods_fingerprint: `Fingerprint`,
@@ -208,6 +212,8 @@ dict = {
     cheats_qol_tylRegorDropsTwoEquinoxParts: `Tyl Regor drops two Equinox parts`,
     cheats_qol_railjackExtraResourceBundlesReward: `Extra resource bundles for Railjack missions`,
     cheats_qol_railjackSteelEssencesReward: `Steel Essence reward for Railjack Steel Path missions`,
+    cheats_qol_instantPetStasisRecovery: `Instant pet stasis recovery`,
+    cheats_qol_noPetStatDecay: `No pet DNA Integrity and Loyalty decay`,
     cheats_skipTutorial: `Skip Tutorial`,
     cheats_skipAllDialogue: `Skip All Dialogue`,
     cheats_skipAllPopups: `Skip All Popups`,

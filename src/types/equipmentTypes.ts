@@ -134,10 +134,15 @@ export interface IKubrowPetDetailsDatabase extends IKubrowGenetics {
     PrintsRemaining: number;
     Status: TStatus;
     HatchDate?: Date;
+    AvailableDate?: Date; // < U28: end of stasis recovery
+    Loyalty?: number;
+    Integrity?: number;
+    InteractionBonusCap?: number; // < U29.5: pet interactions left today
 }
 
-export interface IKubrowPetDetailsClient extends Omit<IKubrowPetDetailsDatabase, "HatchDate"> {
+export interface IKubrowPetDetailsClient extends Omit<IKubrowPetDetailsDatabase, "HatchDate" | "AvailableDate"> {
     HatchDate: IMongoDate;
+    AvailableDate?: IMongoDate;
 }
 
 export const eStatus = {
@@ -145,6 +150,7 @@ export const eStatus = {
     StatusIncubated: "STATUS_INCUBATED",
     StatusAvailable: "STATUS_AVAILABLE",
     StatusStasis: "STATUS_STASIS",
+    StatusStasisRecovery: "STATUS_STASIS_RECOVERY", // < U28
     StatusDistilling: "STATUS_DISTILLING" // TODO: We currently don't ever set this, but we probably should?
 };
 type TStatus = (typeof eStatus)[keyof typeof eStatus];

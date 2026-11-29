@@ -190,6 +190,10 @@ dict = {
 
     detailedView_umbraEchoesDescription: `Wstrzyknięcie tego płynu w Warframe'a sprawi że zacznie on walczyć u boku operatora.`,
     detailedView_umbraEchoesExpiryLabel: `Wygaśnięcie Echo (opcjonalne)`,
+    detailedView_petStatsLabel: `[UNTRANSLATED] Companion Condition`,
+    detailedView_petStatsIntegrityLabel: `[UNTRANSLATED] DNA Stability (%)`,
+    detailedView_petStatsLoyaltyLabel: `[UNTRANSLATED] Loyalty (%)`,
+    detailedView_petStatsInteractionsLabel: `[UNTRANSLATED] Interactions`,
 
     mods_addRiven: `Dodaj Riven'a`,
     mods_fingerprint: `Fingerprint`,
@@ -209,6 +213,8 @@ dict = {
     cheats_qol_tylRegorDropsTwoEquinoxParts: `[UNTRANSLATED] Tyl Regor drops two Equinox parts`,
     cheats_qol_railjackExtraResourceBundlesReward: `[UNTRANSLATED] Extra resource bundles for Railjack missions`,
     cheats_qol_railjackSteelEssencesReward: `[UNTRANSLATED] Steel Essence reward for Railjack Steel Path missions`,
+    cheats_qol_instantPetStasisRecovery: `[UNTRANSLATED] Instant pet stasis recovery`,
+    cheats_qol_noPetStatDecay: `[UNTRANSLATED] No pet DNA Integrity and Loyalty decay`,
     cheats_skipTutorial: `Pomiń Samouczek`,
     cheats_skipAllDialogue: `Pomiń wszystkie dialogi`,
     cheats_skipAllPopups: `Pomiń wszystkie pop-up'y`,

@@ -1699,6 +1699,50 @@ export const inheritTraitsFromPrints = (
     return { DominantTraits: dominantTraits, RecessiveTraits: recessiveTraits, ModularParts: modularParts };
 };
 
+export const petsUseStasisSlots = (buildVersion: number): boolean => buildVersion < gameToBuildVersionInt["28.0.0"];
+
+export const getPetBin = (
+    inventory: Pick<TInventoryDatabaseDocument, "petsInStasisSlots" | "PetBin">
+): typeof eInventorySlot.PETS | typeof eInventorySlot.SENTINELS =>
+    (inventory.petsInStasisSlots ?? (inventory.PetBin.Slots != 2 || (inventory.PetBin.Extra ?? 0) != 0))
+        ? eInventorySlot.PETS
+        : eInventorySlot.SENTINELS;
+
+export const migratePetSlots = (
+    inventory: Pick<
+        TInventoryDatabaseDocument,
+        "petsInStasisSlots" | "convertedStasisSlots" | "PetBin" | "SentinelBin" | "KubrowPets"
+    >,
+    buildVersion: number
+): void => {
+    const wantStasisSlots = petsUseStasisSlots(buildVersion);
+    if ((getPetBin(inventory) == eInventorySlot.PETS) == wantStasisSlots) {
+        inventory.petsInStasisSlots = wantStasisSlots;
+        return;
+    }
+    const numPets = inventory.KubrowPets.length;
+    const extra = inventory.PetBin.Extra ?? 0;
+    if (wantStasisSlots) {
+        const converted = inventory.convertedStasisSlots;
+        const oldCapacity = converted ?? inventory.PetBin.Slots;
+        const capacity = Math.max(oldCapacity, numPets);
+        if (converted !== undefined) {
+            updateSlots(inventory, eInventorySlot.SENTINELS, 0, -extra);
+            inventory.convertedStasisSlots = undefined;
+        }
+        logger.debug(`converting companion slots back into stasis slots`, { oldCapacity, capacity, numPets });
+        updateSlots(inventory, eInventorySlot.SENTINELS, numPets - (converted ?? 0) - (capacity - oldCapacity), 0);
+        inventory.PetBin.Slots = capacity - numPets;
+    } else {
+        logger.debug(`converting stasis slots into companion slots`, { PetBin: inventory.PetBin, numPets });
+        updateSlots(inventory, eInventorySlot.SENTINELS, inventory.PetBin.Slots, extra);
+        inventory.convertedStasisSlots = inventory.PetBin.Slots + numPets;
+    }
+    inventory.petsInStasisSlots = wantStasisSlots;
+};
+
+export const petsHaveIntegrity = (buildVersion: number): boolean => buildVersion < gameToBuildVersionInt["29.5.0"];
+
 export const addKubrowPet = (
     inventory: TInventoryDatabaseDocument,
     kubrowPetName: string,
@@ -1708,14 +1752,10 @@ export const addKubrowPet = (
     buildVersion: number,
     inheritedTraits?: Pick<IKubrowGenetics, "DominantTraits" | "RecessiveTraits"> & { ModularParts?: string[] }
 ): IInventoryChanges => {
-    const isPreU28 = buildVersion < gameToBuildVersionInt["28.0.0"];
     const isPreU26 = buildVersion < gameToBuildVersionInt["26.0.0"];
     const questCompleted = inventory.QuestKeys.some(x => x.ItemType.endsWith("KubrowQuestKeyChain") && x.Completed);
 
-    combineInventoryChanges(
-        inventoryChanges,
-        occupySlot(inventory, isPreU28 ? eInventorySlot.PETS : eInventorySlot.SENTINELS, premiumPurchase)
-    );
+    combineInventoryChanges(inventoryChanges, occupySlot(inventory, getPetBin(inventory), premiumPurchase));
 
     // TODO: When incubating, this should only be given when claiming the recipe.
     const kubrowPet = ExportSentinels[kubrowPetName] as ISentinel | undefined;
@@ -1792,6 +1832,11 @@ export const addKubrowPet = (
             DominantTraits: inheritedTraits?.DominantTraits ?? dominantTraits,
             RecessiveTraits: inheritedTraits?.RecessiveTraits ?? recessiveTraits
         };
+        if (petsHaveIntegrity(buildVersion)) {
+            details.Loyalty = 10;
+            details.Integrity = 10;
+            details.InteractionBonusCap = 3;
+        }
     }
 
     const kubrowPetIndex =

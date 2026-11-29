@@ -26,11 +26,13 @@ import { checkDailyMissionBonusController } from "../controllers/api/checkDailyM
 import { checkPendingRecipesController } from "../controllers/api/checkPendingRecipesController.ts";
 import { claimCompletedRecipeController } from "../controllers/api/claimCompletedRecipeController.ts";
 import { claimJunctionChallengeRewardController } from "../controllers/api/claimJunctionChallengeRewardController.ts";
+import { claimPetInteractionBonusController } from "../controllers/api/claimPetInteractionBonusController.ts";
 import { claimLibraryDailyTaskRewardController } from "../controllers/api/claimLibraryDailyTaskRewardController.ts";
 import { clearDialogueHistoryController } from "../controllers/api/clearDialogueHistoryController.ts";
 import { clearNewEpisodeRewardController } from "../controllers/api/clearNewEpisodeRewardController.ts";
 import { commitStoryModeDecisionController } from "../controllers/api/commitStoryModeDecisionController.ts";
 import { completeCalendarEventController } from "../controllers/api/completeCalendarEventController.ts";
+import { completePetStasisRecoveryController } from "../controllers/api/completePetStasisRecoveryController.ts";
 import { completeRandomModChallengeController } from "../controllers/api/completeRandomModChallengeController.ts";
 import { confirmAllianceInvitationController } from "../controllers/api/confirmAllianceInvitationController.ts";
 import { confirmGuildInvitationGetController, confirmGuildInvitationPostController } from "../controllers/api/confirmGuildInvitationController.ts";
@@ -107,6 +109,7 @@ import { loginController } from "../controllers/api/loginController.ts";
 import { loginRewardsController } from "../controllers/api/loginRewardsController.ts";
 import { loginRewardsSelectionController } from "../controllers/api/loginRewardsSelectionController.ts";
 import { logoutController } from "../controllers/api/logoutController.ts";
+import { maintainPetController } from "../controllers/api/maintainPetController.ts";
 import { marketRecommendationsController } from "../controllers/api/marketRecommendationsController.ts";
 import { marketSearchRecommendationsController } from "../controllers/api/marketSearchRecommendationsController.ts";
 import { maturePetController } from "../controllers/api/maturePetController.ts";
@@ -146,6 +149,7 @@ import { saveSettingsController } from "../controllers/api/saveSettingsControlle
 import { saveVaultAutoContributeController } from "../controllers/api/saveVaultAutoContributeController.ts";
 import { sellController } from "../controllers/api/sellController.ts";
 import { sendMsgToInBoxController } from "../controllers/api/sendMsgToInBoxController.ts";
+import { sendPetToStasisController } from "../controllers/api/sendPetToStasisController.ts";
 import { setActiveQuestController } from "../controllers/api/setActiveQuestController.ts";
 import { setActiveShipController } from "../controllers/api/setActiveShipController.ts";
 import { setAllianceGuildPermissionsController } from "../controllers/api/setAllianceGuildPermissionsController.ts";
@@ -303,10 +307,11 @@ apiRouter.post("/changeDojoRoot.php", changeDojoRootController);
 apiRouter.post("/changeDojoSpawnRoom.php", changeDojoSpawnRoomController);
 apiRouter.post("/claimCompletedRecipe.php", claimCompletedRecipeController);
 apiRouter.post("/claimJunctionChallengeReward.php", claimJunctionChallengeRewardController);
+apiRouter.post("/claimPetInteractionBonus.php", claimPetInteractionBonusController); // < U29.5
 apiRouter.post("/clearDialogueHistory.php", clearDialogueHistoryController);
 apiRouter.post("/clearNewEpisodeReward.php", clearNewEpisodeRewardController);
 apiRouter.post("/commitStoryModeDecision.php", commitStoryModeDecisionController); // U14~U15
-apiRouter.post("/completePetStasisRecovery.php", retrievePetFromStasisController); // ~U22
+apiRouter.post("/completePetStasisRecovery.php", completePetStasisRecoveryController); // < U28
 apiRouter.post("/completeRandomModChallenge.php", completeRandomModChallengeController);
 apiRouter.post("/confirmGuildInvitation.php", confirmGuildInvitationPostController);
 apiRouter.post("/contributeGuildClass.php", contributeGuildClassController);
@@ -366,6 +371,7 @@ apiRouter.post("/kuvaPath.php", kuvaPathController);
 apiRouter.post("/login.php", loginController);
 apiRouter.post("/loginRewardsSelection.php", loginRewardsSelectionController);
 apiRouter.post("/logout.php", logoutController); // from ~U16, don't know when they changed it to GET
+apiRouter.post("/maintainPet.php", maintainPetController); // < U29.5
 apiRouter.post("/maturePet.php", maturePetController);
 apiRouter.post("/mergeRandomUpgrades.php", mergeRandomUpgradesController);
 apiRouter.post("/missionInventoryUpdate.php", missionInventoryUpdateController);
@@ -398,7 +404,7 @@ apiRouter.post("/saveSettings.php", saveSettingsController);
 apiRouter.post("/saveVaultAutoContribute.php", saveVaultAutoContributeController);
 apiRouter.post("/sell.php", sellController);
 apiRouter.post("/sendMsgToInBox.php", sendMsgToInBoxController);
-apiRouter.post("/sendPetToStasis.php", retrievePetFromStasisController);
+apiRouter.post("/sendPetToStasis.php", sendPetToStasisController); // < U28
 apiRouter.post("/setBadlandBudgetCaps.php", setBadlandBudgetCapsController);
 apiRouter.post("/setDojoComponentColors.php", setDojoComponentColorsController);
 apiRouter.post("/setDojoComponentMessage.php", setDojoComponentMessageController);

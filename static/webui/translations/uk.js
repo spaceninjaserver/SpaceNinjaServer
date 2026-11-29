@@ -190,6 +190,10 @@ dict = {
 
     detailedView_umbraEchoesDescription: `Рідина, яка після введення дозволяє ворфрейму використовувати єдність і битися самостійно пліч-о-пліч з оператором.`,
     detailedView_umbraEchoesExpiryLabel: `Термін дії Відлуння (опціонально)`,
+    detailedView_petStatsLabel: `[UNTRANSLATED] Companion Condition`,
+    detailedView_petStatsIntegrityLabel: `[UNTRANSLATED] DNA Stability (%)`,
+    detailedView_petStatsLoyaltyLabel: `[UNTRANSLATED] Loyalty (%)`,
+    detailedView_petStatsInteractionsLabel: `[UNTRANSLATED] Interactions`,
 
     mods_addRiven: `Добавити модифікатор Розколу`,
     mods_fingerprint: `Відбиток`,
@@ -209,6 +213,8 @@ dict = {
     cheats_qol_tylRegorDropsTwoEquinoxParts: `[UNTRANSLATED] Tyl Regor drops two Equinox parts`,
     cheats_qol_railjackExtraResourceBundlesReward: `[UNTRANSLATED] Extra resource bundles for Railjack missions`,
     cheats_qol_railjackSteelEssencesReward: `[UNTRANSLATED] Steel Essence reward for Railjack Steel Path missions`,
+    cheats_qol_instantPetStasisRecovery: `[UNTRANSLATED] Instant pet stasis recovery`,
+    cheats_qol_noPetStatDecay: `[UNTRANSLATED] No pet DNA Integrity and Loyalty decay`,
     cheats_skipTutorial: `Пропустити навчання`,
     cheats_skipAllDialogue: `Пропустити всі діалоги`,
     cheats_skipAllPopups: `Пропустити всі спливаючі вікна`,

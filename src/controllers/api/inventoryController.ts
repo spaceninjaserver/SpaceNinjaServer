@@ -1,7 +1,7 @@
 import type { Request, RequestHandler } from "express";
 import { getAccountForRequest, getBuildVersion } from "../../services/loginService.ts";
 import type { TInventoryDatabaseDocument } from "../../models/inventoryModels/inventoryModel.ts";
-import { config } from "../../services/configService.ts";
+import { config, shouldDoServerQol } from "../../services/configService.ts";
 import allDialogue from "../../../static/fixed_responses/allDialogue.json" with { type: "json" };
 import allPopups from "../../../static/fixed_responses/allPopups.json" with { type: "json" };
 import type { ILoadoutDatabase } from "../../types/saveLoadoutTypes.ts";
@@ -39,7 +39,9 @@ import {
     getInventory,
     handleTauMemories,
     MAX_CARDS_PER_MOD,
-    PRE_U40_MAX_KUBROW_EGGS
+    PRE_U40_MAX_KUBROW_EGGS,
+    petsHaveIntegrity,
+    migratePetSlots
 } from "../../services/inventoryService.ts";
 import { logger } from "../../utils/logger.ts";
 import { mapLegacyLoadoutConfig, mapLegacyLoadoutPresets } from "../../services/loadoutService.ts";
@@ -76,6 +78,7 @@ import suitDefaultUpgrades from "../../constants/suitDefaultUpgrades.ts";
 import type { ITypeCount } from "../../types/commonTypes.ts";
 import { sendWsBroadcastToWebui } from "../../services/wsService.ts";
 import { buildVersionToInt, wikiDateToBuildVersionInt } from "../../helpers/versionHelper.ts";
+import { eStatus } from "../../types/equipmentTypes.ts";
 import { addQuestKey } from "../../services/questService.ts";
 
 export const inventoryController: RequestHandler = async (request, response) => {
@@ -103,6 +106,35 @@ export const inventoryController: RequestHandler = async (request, response) => 
         if (inventory.NextRefill) {
             const lastLoginDay = Math.trunc(inventory.NextRefill.getTime() / 86400000) - 1;
             const daysPassed = today - lastLoginDay;
+
+            const petStatsDecay =
+                !shouldDoServerQol(
+                    "noPetStatDecay",
+                    account.BuildLabel ? buildVersionToInt(account.BuildLabel) : buildVersion
+                ) && inventory.KubrowPets.some(x => x.Details.Integrity !== undefined);
+            const integrityDecays =
+                petStatsDecay &&
+                !(await getPersonalRooms(account._id.toString(), "Ship.Features")).Ship.Features.includes(
+                    "/Lotus/Types/Items/ShipFeatureItems/GeneticFoundryUpgradeFeatureItem"
+                );
+            for (const pet of inventory.KubrowPets) {
+                const details = pet.Details;
+                if (details.Loyalty === undefined || details.Integrity === undefined) {
+                    continue;
+                }
+                details.InteractionBonusCap = 3;
+                if (
+                    petStatsDecay &&
+                    (details.Status == eStatus.StatusAvailable || details.Status == eStatus.StatusStasisRecovery)
+                ) {
+                    if (integrityDecays) {
+                        details.Integrity = Math.max(0, details.Integrity - daysPassed * 0.5);
+                    }
+                    if (daysPassed > 1) {
+                        details.Loyalty = Math.max(0, details.Loyalty - (daysPassed - 1));
+                    }
+                }
+            }
 
             if (!inventory.noArgonCrystalDecay) {
                 let numArgonCrystals =
@@ -335,6 +367,14 @@ export const inventoryController: RequestHandler = async (request, response) => 
             item.Details.HasCollar = true;
         }
     }
+    if (petsHaveIntegrity(buildVersion)) {
+        for (const pet of inventory.KubrowPets) {
+            pet.Details.Integrity ??= 10;
+            pet.Details.Loyalty ??= 10;
+            pet.Details.InteractionBonusCap ??= 3;
+        }
+    }
+    migratePetSlots(inventory, account.BuildLabel ? buildVersionToInt(account.BuildLabel) : buildVersion);
     await handleTauMemories(inventory);
 
     if (
@@ -939,6 +979,10 @@ export const getInventoryResponse = async (
     }
     for (const pr of inventoryResponse.PendingRecipes) {
         toLegacyDate(pr.CompletionDate);
+    }
+    for (const pet of inventoryResponse.KubrowPets) {
+        if (pet.Details?.HatchDate) toLegacyDate(pet.Details.HatchDate);
+        if (pet.Details?.AvailableDate) toLegacyDate(pet.Details.AvailableDate);
     }
     toLegacyDate(inventoryResponse.TrainingDate);
     toLegacyDate(inventoryResponse.NextRefill!);

@@ -154,7 +154,9 @@
     "doubleDailySynthesisEndoReward": true,
     "tylRegorDropsTwoEquinoxParts": true,
     "railjackExtraResourceBundlesReward": true,
-    "railjackSteelEssencesReward": true
+    "railjackSteelEssencesReward": true,
+    "instantPetStasisRecovery": true,
+    "noPetStatDecay": null
   },
   "inventoryDefaults": {},
   "tunables": {

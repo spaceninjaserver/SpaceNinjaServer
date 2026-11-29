@@ -195,6 +195,8 @@ export interface IInventoryDatabase
     duviriSeedRefresh?: Date;
     HybridFusionTreasures: IHybridFusionTreasure[]; // SNS-specific in-database format to support both modern & legacy clients
     receivedThousandYearFishDeco?: true; // placed decos are not in inventory, hence this boolean
+    petsInStasisSlots?: boolean; // SNS-specific: whether pets currently occupy PetBin (< U28) instead of SentinelBin
+    convertedStasisSlots?: number; // SNS-specific: stasis slot capacity that was converted into SentinelBin
     pendingPremiumCredits?: number;
 
     Created: Date;

@@ -1,13 +1,14 @@
 import { getJSONfromString } from "../../helpers/stringHelpers.ts";
 import { getInventory, updateCurrency } from "../../services/inventoryService.ts";
-import { getAccountIdForRequest } from "../../services/loginService.ts";
+import { getAccountForRequest, getBuildVersion } from "../../services/loginService.ts";
+import gameToBuildVersionInt from "../../constants/gameToBuildVersionInt.ts";
 import { broadcastInventoryUpdate } from "../../services/wsService.ts";
 import type { IInventoryChanges } from "../../types/purchaseTypes.ts";
 import type { RequestHandler } from "express";
 
 export const renamePetController: RequestHandler = async (req, res) => {
-    const accountId = await getAccountIdForRequest(req);
-    const inventory = await getInventory(accountId, "KubrowPets PremiumCredits PremiumCreditsFree");
+    const account = await getAccountForRequest(req);
+    const inventory = await getInventory(account._id, "KubrowPets PremiumCredits PremiumCreditsFree");
     const data = getJSONfromString<IRenamePetRequest>(String(req.body));
     const details = inventory.KubrowPets.id(data.petId)!.Details;
 
@@ -15,7 +16,12 @@ export const renamePetController: RequestHandler = async (req, res) => {
 
     const inventoryChanges: IInventoryChanges = {};
     if (!("webui" in req.query)) {
-        updateCurrency(inventory, 15, true, inventoryChanges);
+        updateCurrency(
+            inventory,
+            getBuildVersion(req, account) < gameToBuildVersionInt["23.10.0"] ? 25 : 15,
+            true,
+            inventoryChanges
+        );
     }
 
     await inventory.save();

@@ -190,6 +190,10 @@ dict = {
 
     detailedView_umbraEchoesDescription: `Введение этой жидкости в варфрейм позволит ему автономно сражаться бок о бок с оператором.`,
     detailedView_umbraEchoesExpiryLabel: `Срок действия Эха (необязательно)`,
+    detailedView_petStatsLabel: `Состояние компаньона`,
+    detailedView_petStatsIntegrityLabel: `Стабильность ДНК (%)`,
+    detailedView_petStatsLoyaltyLabel: `Лояльность (%)`,
+    detailedView_petStatsInteractionsLabel: `Взаимодействия`,
 
     mods_addRiven: `Добавить мод Разлома`,
     mods_fingerprint: `Отпечаток`,
@@ -209,6 +213,8 @@ dict = {
     cheats_qol_tylRegorDropsTwoEquinoxParts: `С Тила Регора падают две части Эквинокс`,
     cheats_qol_railjackExtraResourceBundlesReward: `Дополнительные наборы ресурсов за миссии Рейлджека`,
     cheats_qol_railjackSteelEssencesReward: `Стальная эссенция за миссии Рейлджека на Стальном Пути`,
+    cheats_qol_instantPetStasisRecovery: `Мгновенное восстановление питомца из стазиса`,
+    cheats_qol_noPetStatDecay: `Без падения DNA и лояльности питомцев`,
     cheats_skipTutorial: `Пропустить обучение`,
     cheats_skipAllDialogue: `Пропустить все диалоги`,
     cheats_skipAllPopups: `Пропустить все всплывающие окна`,

@@ -1141,6 +1141,10 @@ const detailsSchema = new Schema<IKubrowPetDetailsDatabase>(
         PrintsRemaining: Number,
         Status: String,
         HatchDate: Date,
+        AvailableDate: Date,
+        Loyalty: Number,
+        Integrity: Number,
+        InteractionBonusCap: Number,
         DominantTraits: traitsSchema,
         RecessiveTraits: traitsSchema,
         IsMale: Boolean,
@@ -1158,6 +1162,9 @@ detailsSchema.set("toJSON", {
 
         if (db.HatchDate) {
             client.HatchDate = toMongoDate(db.HatchDate);
+        }
+        if (db.AvailableDate) {
+            client.AvailableDate = toMongoDate(db.AvailableDate);
         }
     }
 });
@@ -1875,6 +1882,8 @@ const inventorySchema = new Schema<IInventoryDatabase, InventoryDocumentProps>(
         // /Lotus/Types/Items/ShipDecos/
         ShipDecorations: [typeCountSchema],
         receivedThousandYearFishDeco: Boolean,
+        petsInStasisSlots: Boolean,
+        convertedStasisSlots: Number,
 
         //Railjack/Components(https://warframe.fandom.com/wiki/Railjack/Components)
         CrewShipRawSalvage: [typeCountSchema],
@@ -2175,6 +2184,8 @@ inventorySchema.set("toJSON", {
         delete returnedObject.duviriSeedRefresh;
         delete returnedObject.HybridFusionTreasures;
         delete returnedObject.receivedThousandYearFishDeco;
+        delete returnedObject.petsInStasisSlots;
+        delete returnedObject.convertedStasisSlots;
 
         const inventoryDatabase = returnedObject as Partial<IInventoryDatabase>;
         const inventoryResponse = returnedObject as IInventoryClient;
