@@ -5803,7 +5803,8 @@ export const getLatestDojoResearch = (recipeType: string): IDojoResearch | undef
     let recipe = latestDojoResearchCache.get(recipeType);
     if (recipe === undefined) {
         recipe = null;
-        for (const snapshot of getLegacyDojoRecipesIndex("research").toReversed()) {
+        // last entry has no file - from that build on, PE+ applies.
+        for (const snapshot of getLegacyDojoRecipesIndex("research").slice(0, -1).toReversed()) {
             const candidate = getLegacyDojoRecipes("research", snapshot.label)[recipeType] as IDojoResearch | undefined;
             if (candidate) {
                 recipe = candidate;
