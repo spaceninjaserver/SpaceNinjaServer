@@ -45,6 +45,7 @@ import {
     getKeyChainItems,
     getPowerSuit,
     getSyndicate,
+    getCreditBundle,
     supplementalKeys,
     supplementalRecipes,
     supplementalUpgrades,
@@ -61,7 +62,6 @@ import {
     ExportBoosters,
     ExportBundles,
     ExportChallenges,
-    ExportCreditBundles,
     ExportCustoms,
     ExportDrones,
     ExportEmailItems,
@@ -958,8 +958,9 @@ export const addItem = async (
             };
         }
     }
-    if (typeName in ExportCreditBundles) {
-        const creditsTotal = ExportCreditBundles[typeName].credits * quantity;
+    const creditBundle = getCreditBundle(typeName);
+    if (creditBundle) {
+        const creditsTotal = creditBundle.credits * quantity;
         inventory.RegularCredits += creditsTotal;
         return {
             RegularCredits: creditsTotal

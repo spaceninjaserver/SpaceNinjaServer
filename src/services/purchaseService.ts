@@ -22,19 +22,13 @@ import type {
 import { ePurchaseSource } from "../types/purchaseTypes.ts";
 import { logger } from "../utils/logger.ts";
 import { getWorldState } from "./worldStateService.ts";
-import {
-    ExportBoosters,
-    ExportBundles,
-    ExportCreditBundles,
-    ExportGear,
-    ExportResources,
-    ExportVendors
-} from "warframe-public-export-plus";
+import { ExportBoosters, ExportBundles, ExportGear, ExportResources, ExportVendors } from "warframe-public-export-plus";
 import type { TInventoryDatabaseDocument } from "../models/inventoryModels/inventoryModel.ts";
 import {
     fromStoreItem,
     getBoosterPack,
     getBundle,
+    getCreditBundle,
     getPrice,
     getSyndicate,
     getVendor,
@@ -742,8 +736,9 @@ const handleCreditBundlePurchase = async (
     typeName: string,
     inventory: TInventoryDatabaseDocument
 ): Promise<IPurchaseResponse> => {
-    if (typeName && typeName in ExportCreditBundles) {
-        const creditsAmount = ExportCreditBundles[typeName].credits;
+    const creditBundle = getCreditBundle(typeName);
+    if (creditBundle) {
+        const creditsAmount = creditBundle.credits;
 
         inventory.RegularCredits += creditsAmount;
         await inventory.save();

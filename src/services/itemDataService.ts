@@ -3,6 +3,7 @@ import type {
     IBoosterPack,
     IBoosterPackComponent,
     IBundle,
+    ICreditBundle,
     IDefaultUpgrade,
     IInboxMessage,
     IKey,
@@ -1672,6 +1673,255 @@ const preU42YinYangRewards: TMissionDeck = [
 ];
 
 const supplementalMissionDecks: Record<string, TMissionDeck> = {};
+
+export const eidolonIncursionRewards: TMissionDeck = [
+    [
+        { type: "/Lotus/StoreItems/Types/PickUps/Credits/1000Credits", itemCount: 1, probability: 0.1265 },
+        { type: "/Lotus/StoreItems/Types/PickUps/Credits/1500Credits", itemCount: 1, probability: 0.1265 },
+        {
+            type: "/Lotus/StoreItems/Types/Gameplay/Eidolon/Resources/IraditeItem",
+            itemCount: 5,
+            probability: 0.1265
+        },
+        {
+            type: "/Lotus/StoreItems/Types/Gameplay/Eidolon/Resources/GrokdrulItem",
+            itemCount: 5,
+            probability: 0.1265
+        },
+        {
+            type: "/Lotus/StoreItems/Types/Gameplay/Eidolon/Resources/NistlebrushItem",
+            itemCount: 5,
+            probability: 0.1265
+        },
+        {
+            type: "/Lotus/StoreItems/Types/Gameplay/Eidolon/Resources/EidolonFruitItem",
+            itemCount: 1,
+            probability: 0.0201
+        },
+        {
+            type: "/Lotus/StoreItems/Upgrades/Mods/FusionBundles/CommonFusionBundle",
+            itemCount: 1,
+            probability: 0.1265
+        },
+        {
+            type: "/Lotus/StoreItems/Weapons/Tenno/Melee/MeleeTrees/DualDaggerCmbThreeMeleeTree",
+            itemCount: 1,
+            probability: 0.0201
+        },
+        {
+            type: "/Lotus/StoreItems/Weapons/Tenno/Melee/MeleeTrees/SwordShieldCmbOneMeleeTree",
+            itemCount: 1,
+            probability: 0.0201
+        },
+        {
+            type: "/Lotus/StoreItems/Weapons/Tenno/Melee/MeleeTrees/AxeCmbThreeMeleeTree",
+            itemCount: 1,
+            probability: 0.0101
+        },
+        { type: "/Lotus/StoreItems/Upgrades/Mods/Melee/WeaponFireDamageMod", itemCount: 1, probability: 0.0201 },
+        { type: "/Lotus/StoreItems/Upgrades/Mods/Melee/WeaponFreezeDamageMod", itemCount: 1, probability: 0.0201 },
+        {
+            type: "/Lotus/StoreItems/Upgrades/Mods/Melee/WeaponElectricityDamageMod",
+            itemCount: 1,
+            probability: 0.0201
+        },
+        { type: "/Lotus/StoreItems/Upgrades/Mods/Melee/WeaponToxinDamageMod", itemCount: 1, probability: 0.0201 },
+        { type: "/Lotus/StoreItems/Upgrades/Mods/Pistol/WeaponFireDamageMod", itemCount: 1, probability: 0.0201 },
+        { type: "/Lotus/StoreItems/Upgrades/Mods/Pistol/WeaponFreezeDamageMod", itemCount: 1, probability: 0.0201 },
+        {
+            type: "/Lotus/StoreItems/Upgrades/Mods/Pistol/WeaponElectricityDamageMod",
+            itemCount: 1,
+            probability: 0.0201
+        },
+        { type: "/Lotus/StoreItems/Upgrades/Mods/Pistol/WeaponToxinDamageMod", itemCount: 1, probability: 0.0201 },
+        {
+            type: "/Lotus/StoreItems/Upgrades/Mods/Rifle/SniperHeadshotMultiplierMod",
+            itemCount: 1,
+            probability: 0.0101
+        }
+    ],
+    [
+        { type: "/Lotus/StoreItems/Types/PickUps/Credits/2000Credits", itemCount: 1, probability: 0.1265 },
+        { type: "/Lotus/StoreItems/Types/PickUps/Credits/2500Credits", itemCount: 1, probability: 0.1265 },
+        {
+            type: "/Lotus/StoreItems/Upgrades/Mods/FusionBundles/UncommonFusionBundle",
+            itemCount: 1,
+            probability: 0.1265
+        },
+        {
+            type: "/Lotus/StoreItems/Types/Gameplay/Eidolon/Resources/NistlebrushItem",
+            itemCount: 10,
+            probability: 0.1265
+        },
+        {
+            type: "/Lotus/StoreItems/Types/Gameplay/Eidolon/Resources/IraditeItem",
+            itemCount: 10,
+            probability: 0.1265
+        },
+        {
+            type: "/Lotus/StoreItems/Types/Gameplay/Eidolon/Resources/GrokdrulItem",
+            itemCount: 10,
+            probability: 0.1265
+        },
+        {
+            type: "/Lotus/StoreItems/Types/Gameplay/Eidolon/Resources/EidolonFruitItem",
+            itemCount: 2,
+            probability: 0.0184
+        },
+        {
+            type: "/Lotus/StoreItems/Weapons/Tenno/Melee/MeleeTrees/DaggerCmbOneMeleeTree",
+            itemCount: 1,
+            probability: 0.0184
+        },
+        {
+            type: "/Lotus/StoreItems/Weapons/Tenno/Melee/MeleeTrees/MacheteCmbOneMeleeTree",
+            itemCount: 1,
+            probability: 0.0184
+        },
+        {
+            type: "/Lotus/StoreItems/Weapons/Tenno/Melee/MeleeTrees/TonfaCmbTwoMeleeTree",
+            itemCount: 1,
+            probability: 0.0184
+        },
+        {
+            type: "/Lotus/StoreItems/Weapons/Tenno/Melee/MeleeTrees/GunbladeCmbTwoMeleeTree",
+            itemCount: 1,
+            probability: 0.0101
+        },
+        { type: "/Lotus/StoreItems/Upgrades/Mods/Rifle/WeaponFireDamageMod", itemCount: 1, probability: 0.0184 },
+        { type: "/Lotus/StoreItems/Upgrades/Mods/Rifle/WeaponFreezeDamageMod", itemCount: 1, probability: 0.0184 },
+        {
+            type: "/Lotus/StoreItems/Upgrades/Mods/Rifle/WeaponElectricityDamageMod",
+            itemCount: 1,
+            probability: 0.0184
+        },
+        { type: "/Lotus/StoreItems/Upgrades/Mods/Rifle/WeaponToxinDamageMod", itemCount: 1, probability: 0.0184 },
+        { type: "/Lotus/StoreItems/Upgrades/Mods/Shotgun/WeaponFireDamageMod", itemCount: 1, probability: 0.0184 },
+        {
+            type: "/Lotus/StoreItems/Upgrades/Mods/Shotgun/WeaponFreezeDamageMod",
+            itemCount: 1,
+            probability: 0.0184
+        },
+        {
+            type: "/Lotus/StoreItems/Upgrades/Mods/Shotgun/WeaponElectricityDamageMod",
+            itemCount: 1,
+            probability: 0.0184
+        },
+        { type: "/Lotus/StoreItems/Upgrades/Mods/Shotgun/WeaponToxinDamageMod", itemCount: 1, probability: 0.0184 },
+        {
+            type: "/Lotus/StoreItems/Upgrades/Mods/Syndicate/MeleeRangeOnProcMod",
+            itemCount: 1,
+            probability: 0.0101
+        }
+    ],
+    [
+        { type: "/Lotus/StoreItems/Types/PickUps/Credits/3000Credits", itemCount: 1, probability: 0.1265 },
+        { type: "/Lotus/StoreItems/Types/PickUps/Credits/4000Credits", itemCount: 1, probability: 0.1265 },
+        {
+            type: "/Lotus/StoreItems/Upgrades/Mods/FusionBundles/RareFusionBundle",
+            itemCount: 1,
+            probability: 0.1265
+        },
+        {
+            type: "/Lotus/StoreItems/Weapons/Tenno/Melee/MeleeTrees/KatanaCmbThreeMeleeTree",
+            itemCount: 1,
+            probability: 0.0276
+        },
+        {
+            type: "/Lotus/StoreItems/Weapons/Tenno/Melee/MeleeTrees/HammerCmbOneMeleeTree",
+            itemCount: 1,
+            probability: 0.0276
+        },
+        {
+            type: "/Lotus/StoreItems/Weapons/Tenno/Melee/MeleeTrees/NunchakuCmbOneMeleeTree",
+            itemCount: 1,
+            probability: 0.0276
+        },
+        {
+            type: "/Lotus/StoreItems/Weapons/Tenno/Melee/MeleeTrees/RapierCmbOneMeleeTree",
+            itemCount: 1,
+            probability: 0.0029
+        },
+        {
+            type: "/Lotus/StoreItems/Upgrades/Mods/Archwing/Melee/ArchwingWeaponFireDamageMod",
+            itemCount: 1,
+            probability: 0.0276
+        },
+        {
+            type: "/Lotus/StoreItems/Upgrades/Mods/Archwing/Melee/ArchwingWeaponFreezeDamageMod",
+            itemCount: 1,
+            probability: 0.0276
+        },
+        {
+            type: "/Lotus/StoreItems/Upgrades/Mods/Archwing/Melee/ArchwingWeaponElectricityDamageMod",
+            itemCount: 1,
+            probability: 0.0276
+        },
+        {
+            type: "/Lotus/StoreItems/Upgrades/Mods/Archwing/Melee/ArchwingWeaponToxinDamageMod",
+            itemCount: 1,
+            probability: 0.0276
+        },
+        {
+            type: "/Lotus/StoreItems/Upgrades/Mods/Archwing/Rifle/ArchwingWeaponFireDamageMod",
+            itemCount: 1,
+            probability: 0.0276
+        },
+        {
+            type: "/Lotus/StoreItems/Upgrades/Mods/Archwing/Rifle/ArchwingWeaponFreezeDamageMod",
+            itemCount: 1,
+            probability: 0.1265
+        },
+        {
+            type: "/Lotus/StoreItems/Upgrades/Mods/Archwing/Rifle/ArchwingWeaponElectricityDamageMod",
+            itemCount: 1,
+            probability: 0.1265
+        },
+        {
+            type: "/Lotus/StoreItems/Upgrades/Mods/Archwing/Rifle/ArchwingWeaponToxinDamageMod",
+            itemCount: 1,
+            probability: 0.1265
+        },
+        {
+            type: "/Lotus/StoreItems/Upgrades/Mods/Archwing/Suit/ArchwingDamageToEnergyMod",
+            itemCount: 1,
+            probability: 0.0029
+        },
+        {
+            type: "/Lotus/StoreItems/Types/Recipes/Lens/AttackLensOstronBlueprint",
+            itemCount: 1,
+            probability: 0.0029
+        },
+        {
+            type: "/Lotus/StoreItems/Types/Recipes/Lens/DefenseLensOstronBlueprint",
+            itemCount: 1,
+            probability: 0.0029
+        },
+        {
+            type: "/Lotus/StoreItems/Types/Recipes/Lens/PowerLensOstronBlueprint",
+            itemCount: 1,
+            probability: 0.0029
+        },
+        {
+            type: "/Lotus/StoreItems/Types/Recipes/Lens/TacticLensOstronBlueprint",
+            itemCount: 1,
+            probability: 0.0029
+        },
+        {
+            type: "/Lotus/StoreItems/Types/Recipes/Lens/WardLensOstronBlueprint",
+            itemCount: 1,
+            probability: 0.0029
+        }
+    ]
+];
+
+const supplementalCreditBundles: Record<string, ICreditBundle> = {
+    "/Lotus/Types/PickUps/Credits/1000Credits": {
+        name: "/Lotus/Language/Items/1000CreditsName",
+        icon: "/Lotus/Interface/Icons/Store/CreditsLarge.png",
+        credits: 1000
+    }
+};
 
 // U26 added parazon and its mods, older versions dosen't like when there new things in rewards
 const preU26SpyMissionDecks: Record<string, TMissionDeck> = {
@@ -5468,6 +5718,10 @@ export const getMissionDeck = (uniqueName: string, buildVersion: number): Readon
     return ExportRewards[uniqueName] ?? supplementalMissionDecks[uniqueName];
 };
 
+export const getCreditBundle = (uniqueName: string): ICreditBundle | undefined => {
+    return ExportCreditBundles[uniqueName] ?? supplementalCreditBundles[uniqueName];
+};
+
 export const getPowerSuit = (uniqueName: string): IPowersuit | undefined => {
     return ExportWarframes[uniqueName] ?? supplementalSuits[uniqueName];
 };
@@ -5587,6 +5841,7 @@ export const getPrice = (
         const categories = [
             ExportBundles,
             ExportCreditBundles,
+            supplementalCreditBundles,
             ExportCustoms,
             ExportFlavour,
             ExportGear,
