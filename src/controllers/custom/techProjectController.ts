@@ -10,9 +10,9 @@ import {
     processGuildTechProjectContributionsUpdate,
     processCompletedGuildTechProject
 } from "../../services/guildService.ts";
-import { ExportDojoRecipes } from "warframe-public-export-plus";
 import { eGuildPermission } from "../../types/guildTypes.ts";
 import { GuildMember } from "../../models/guildModel.ts";
+import { getLatestDojoResearch } from "../../services/itemDataService.ts";
 import { broadcastGuildUpdate } from "../../services/wsService.ts";
 
 export const addTechProjectController: RequestHandler = async (req, res) => {
@@ -25,7 +25,7 @@ export const addTechProjectController: RequestHandler = async (req, res) => {
     }
     guild.TechProjects ??= [];
     for (const request of requests) {
-        const recipe = ExportDojoRecipes.research[request.ItemType];
+        const recipe = getLatestDojoResearch(request.ItemType)!;
         if (!guild.TechProjects.find(x => x.ItemType == request.ItemType)) {
             const techProject =
                 guild.TechProjects[
@@ -86,11 +86,14 @@ export const fundTechProjectController: RequestHandler = async (req, res) => {
         const techProject = guild.TechProjects!.find(x => x.ItemType == request.ItemType)!;
 
         guildMember.RegularCreditsContributed ??= 0;
-        guildMember.RegularCreditsContributed += techProject.ReqCredits;
+        guildMember.RegularCreditsContributed += Math.ceil(techProject.ReqCredits);
         techProject.ReqCredits = 0;
 
         for (const reqItem of techProject.ReqItems) {
-            addGuildMemberMiscItemContribution(guildMember, reqItem);
+            addGuildMemberMiscItemContribution(guildMember, {
+                ItemType: reqItem.ItemType,
+                ItemCount: Math.ceil(reqItem.ItemCount)
+            });
             reqItem.ItemCount = 0;
         }
 

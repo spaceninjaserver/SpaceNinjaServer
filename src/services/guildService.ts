@@ -27,8 +27,8 @@ import type {
 import { eGuildPermission } from "../types/guildTypes.ts";
 import { toMongoDate, toMongoDate2, toOid2 } from "../helpers/inventoryHelpers.ts";
 import type { Types } from "mongoose";
-import type { IDojoBuild, IDojoResearch } from "warframe-public-export-plus";
-import { ExportDojoRecipes, ExportRegions, ExportResources } from "warframe-public-export-plus";
+import type { IDojoResearch } from "warframe-public-export-plus";
+import { ExportRegions, ExportResources } from "warframe-public-export-plus";
 import { logger } from "../utils/logger.ts";
 import { config } from "./configService.ts";
 import { getRandomInt, SRng } from "./rngService.ts";
@@ -46,7 +46,15 @@ import type { ITypeCount } from "../types/commonTypes.ts";
 import type { IMissionInventoryUpdateRequest } from "../types/requestTypes.ts";
 import { KAHL_EPOCH, unixTimesInMs } from "../constants/timeConstants.ts";
 import gameToBuildVersionInt from "../constants/gameToBuildVersionInt.ts";
-import { getItemCategoryByUniqueName } from "./itemDataService.ts";
+import type { TDojoDecoData } from "./itemDataService.ts";
+import {
+    getDojoDeco,
+    getDojoResearch,
+    getLatestDojoResearch,
+    getDojoRoom,
+    getItemCategoryByUniqueName
+} from "./itemDataService.ts";
+import { BV_LATEST } from "../constants/gameVersions.ts";
 
 export const getGuildForRequest = async (
     req: Request,
@@ -519,26 +527,30 @@ export const getNewTierFromPrefab = (pf: string): number | null => {
 };
 
 const guildTierScalingFactors = [0.01, 0.03, 0.1, 0.3, 1];
-export const scaleRequiredCount = (tier: number, count: number, disableScaling?: boolean): number => {
-    if (disableScaling) {
+export const scaleRequiredCount = (tier: number | undefined, count: number, disableScaling?: boolean): number => {
+    if (tier === undefined || disableScaling) {
         return count;
     }
 
     return Math.max(1, Math.trunc(count * guildTierScalingFactors[tier - 1]));
 };
 
-export const removeDojoRoom = (guild: TGuildDatabaseDocument, componentId: Types.ObjectId | string): void => {
+export const removeDojoRoom = (
+    guild: TGuildDatabaseDocument,
+    componentId: Types.ObjectId | string,
+    buildVersion: number = BV_LATEST
+): void => {
     const component = guild.DojoComponents.splice(
         guild.DojoComponents.findIndex(x => x._id.equals(componentId)),
         1
     )[0];
-    const meta = Object.values(ExportDojoRecipes.rooms).find(x => x.resultType == component.pf);
+    const meta = getDojoRoom(component.pf, buildVersion);
     if (meta) {
         guild.DojoCapacity -= meta.capacity;
         guild.DojoEnergy -= meta.energy;
     }
     moveResourcesToVault(guild, component);
-    component.Decos?.forEach(deco => refundDojoDeco(guild, component, deco));
+    component.Decos?.forEach(deco => refundDojoDeco(guild, component, deco, buildVersion));
 
     if (guild.RoomChanges) {
         const index = guild.RoomChanges.findIndex(x => x.componentId.equals(component._id));
@@ -551,14 +563,15 @@ export const removeDojoRoom = (guild: TGuildDatabaseDocument, componentId: Types
 export const removeDojoDeco = (
     guild: TGuildDatabaseDocument,
     componentId: Types.ObjectId | string,
-    decoId: Types.ObjectId | string
+    decoId: Types.ObjectId | string,
+    buildVersion: number = BV_LATEST
 ): void => {
     const component = guild.DojoComponents.id(componentId)!;
     const deco = component.Decos!.splice(
         component.Decos!.findIndex(x => x._id.equals(decoId)),
         1
     )[0];
-    refundDojoDeco(guild, component, deco);
+    refundDojoDeco(guild, component, deco, buildVersion);
 };
 
 export const removeVaultPendingRecipe = (
@@ -577,9 +590,10 @@ export const removeVaultPendingRecipe = (
 export const refundDojoDeco = (
     guild: TGuildDatabaseDocument,
     component: IDojoComponentDatabase,
-    deco: IDojoDecoDatabase
+    deco: IDojoDecoDatabase,
+    buildVersion: number = BV_LATEST
 ): void => {
-    const meta = Object.values(ExportDojoRecipes.decos).find(x => x.resultType == deco.Type);
+    const meta = getDojoDeco(deco.Type, buildVersion);
     if (meta) {
         if (meta.capacityCost) {
             component.DecoCapacity! += meta.capacityCost;
@@ -964,7 +978,10 @@ export const addGuildMemberShipDecoContribution = (guildMember: IGuildMemberData
     }
 };
 
-export const processDojoBuildMaterialsGathered = (guild: TGuildDatabaseDocument, build: IDojoBuild): void => {
+export const processDojoBuildMaterialsGathered = (
+    guild: TGuildDatabaseDocument,
+    build: Pick<TDojoDecoData, "resultType" | "guildXpValue">
+): void => {
     if (build.guildXpValue) {
         guild.ClaimedXP ??= [];
         if (guild.ClaimedXP.indexOf(build.resultType) == -1) {
@@ -1078,8 +1095,165 @@ export const processGuildTechProjectContributionsUpdate = async (
             await removePigmentsFromGuildMembers(guild._id);
         }
 
-        const recipe = ExportDojoRecipes.research[techProject.ItemType];
+        const recipe = getLatestDojoResearch(techProject.ItemType)!;
         processFundedGuildTechProject(guild, techProject, recipe);
+    }
+};
+
+export interface ITechProjectReqs {
+    ReqCredits: number;
+    ReqItems: ITypeCount[];
+}
+
+type TTechProjectReqsDatabase = Pick<ITechProjectDatabase, "ItemType" | "ReqCredits" | "ReqItems">;
+
+const getRecipesForClient = (
+    itemType: string,
+    buildVersion: number
+): { latest: IDojoResearch; client: IDojoResearch } | undefined => {
+    const latest = getLatestDojoResearch(itemType);
+    const client = getDojoResearch(itemType, buildVersion);
+    if (
+        !latest ||
+        !client ||
+        (latest.price == client.price &&
+            latest.ingredients.length == client.ingredients.length &&
+            latest.ingredients.every(
+                (x, i) => x.ItemType == client.ingredients[i].ItemType && x.ItemCount == client.ingredients[i].ItemCount
+            ))
+    ) {
+        return undefined;
+    }
+    return { latest, client };
+};
+
+export const getTechProjectReqsForClient = (
+    project: TTechProjectReqsDatabase,
+    buildVersion: number,
+    guildTier?: number
+): ITechProjectReqs => {
+    const toClientCount = (count: number): number => Math.max(0, Math.ceil(count - 1e-6));
+    const recipes = getRecipesForClient(project.ItemType, buildVersion);
+    if (!recipes) {
+        return {
+            ReqCredits: toClientCount(project.ReqCredits),
+            ReqItems: project.ReqItems.map(x => ({ ItemType: x.ItemType, ItemCount: toClientCount(x.ItemCount) }))
+        };
+    }
+    const { latest, client } = recipes;
+
+    // Unpaid share of an ingredient (1 = nothing paid, 0 = done).
+    const remainingFraction = (itemType: string): number => {
+        const total = scaleRequiredCount(guildTier, latest.ingredients.find(x => x.ItemType == itemType)!.ItemCount);
+        const remaining = project.ReqItems.find(x => x.ItemType == itemType)?.ItemCount ?? 0;
+        return total == 0 ? 0 : remaining / total;
+    };
+    const averageFraction = (ingredients: readonly ITypeCount[]): number =>
+        ingredients.reduce((sum, x) => sum + remainingFraction(x.ItemType), 0) / ingredients.length;
+
+    // Old ingredients show the progress of their replacement, or are done if they were dropped.
+    const unmatched = latest.ingredients.filter(x => !client.ingredients.some(y => y.ItemType == x.ItemType));
+    const fallback = unmatched.length != 0 ? averageFraction(unmatched) : 0;
+
+    const creditsFraction =
+        latest.price != 0
+            ? project.ReqCredits / scaleRequiredCount(guildTier, latest.price)
+            : latest.ingredients.length != 0
+              ? averageFraction(latest.ingredients)
+              : 0;
+
+    // Unpaid share -> client's count.
+    const toRemaining = (fraction: number, clientTotal: number): number => {
+        const total = scaleRequiredCount(guildTier, clientTotal);
+        return Math.min(total, toClientCount(fraction * total));
+    };
+    return {
+        ReqCredits: toRemaining(creditsFraction, client.price),
+        ReqItems: client.ingredients.map(ingredient => ({
+            ItemType: ingredient.ItemType,
+            ItemCount: toRemaining(
+                latest.ingredients.some(x => x.ItemType == ingredient.ItemType)
+                    ? remainingFraction(ingredient.ItemType)
+                    : fallback,
+                ingredient.ItemCount
+            )
+        }))
+    };
+};
+
+export const applyTechProjectContribution = (
+    project: TTechProjectReqsDatabase,
+    before: ITechProjectReqs,
+    after: ITechProjectReqs,
+    buildVersion: number,
+    guildTier?: number
+): void => {
+    const subtractPaid = (remaining: number, paid: number, done: boolean): number => {
+        const result = remaining - paid;
+        return done || result < 1e-6 ? 0 : result;
+    };
+    const recipes = getRecipesForClient(project.ItemType, buildVersion);
+    if (!recipes) {
+        project.ReqCredits = subtractPaid(
+            project.ReqCredits,
+            before.ReqCredits - after.ReqCredits,
+            after.ReqCredits == 0
+        );
+        for (const item of after.ReqItems) {
+            const stored = project.ReqItems.find(x => x.ItemType == item.ItemType);
+            const itemBefore = before.ReqItems.find(x => x.ItemType == item.ItemType);
+            if (stored && itemBefore) {
+                stored.ItemCount = subtractPaid(
+                    stored.ItemCount,
+                    itemBefore.ItemCount - item.ItemCount,
+                    item.ItemCount == 0
+                );
+            }
+        }
+        return;
+    }
+    const { latest, client } = recipes;
+
+    const remainingAfter = (itemType: string): number =>
+        after.ReqItems.find(x => x.ItemType == itemType)?.ItemCount ?? 0;
+    const paidFraction = (itemType: string): number => {
+        const total = scaleRequiredCount(guildTier, client.ingredients.find(x => x.ItemType == itemType)!.ItemCount);
+        const paid = (before.ReqItems.find(x => x.ItemType == itemType)?.ItemCount ?? 0) - remainingAfter(itemType);
+        return total == 0 ? 0 : paid / total;
+    };
+
+    project.ReqCredits = subtractPaid(
+        project.ReqCredits,
+        client.price == 0
+            ? 0
+            : ((before.ReqCredits - after.ReqCredits) / scaleRequiredCount(guildTier, client.price)) *
+                  scaleRequiredCount(guildTier, latest.price),
+        after.ReqCredits == 0
+    );
+
+    // New ingredients progress with the ones they replaced, or with the whole recipe if nothing was replaced.
+    const unmatched = client.ingredients.filter(x => !latest.ingredients.some(y => y.ItemType == x.ItemType));
+    const pool = unmatched.length != 0 ? unmatched : client.ingredients;
+    const poolPaid = pool.length == 0 ? 0 : pool.reduce((sum, x) => sum + paidFraction(x.ItemType), 0) / pool.length;
+    const poolDone = pool.every(x => remainingAfter(x.ItemType) == 0);
+    for (const ingredient of latest.ingredients) {
+        const stored = project.ReqItems.find(x => x.ItemType == ingredient.ItemType);
+        if (!stored) {
+            continue;
+        }
+        if (client.ingredients.some(x => x.ItemType == ingredient.ItemType)) {
+            stored.ItemCount = subtractPaid(
+                stored.ItemCount,
+                paidFraction(ingredient.ItemType) * scaleRequiredCount(guildTier, ingredient.ItemCount),
+                remainingAfter(ingredient.ItemType) == 0
+            );
+        } else {
+            stored.ItemCount = subtractPaid(
+                stored.ItemCount,
+                poolPaid * scaleRequiredCount(guildTier, ingredient.ItemCount),
+                poolDone
+            );
+        }
     }
 };
 
@@ -1148,14 +1322,14 @@ export const setGuildTier = async (guild: TGuildDatabaseDocument, newTier: numbe
                 continue;
             }
 
-            const meta = ExportDojoRecipes.research[project.ItemType];
+            const meta = getLatestDojoResearch(project.ItemType)!;
 
             {
                 const numContributed = scaleRequiredCount(oldTier, meta.price) - project.ReqCredits;
                 project.ReqCredits = scaleRequiredCount(newTier, meta.price) - numContributed;
                 if (project.ReqCredits < 0) {
                     guild.VaultRegularCredits ??= 0;
-                    guild.VaultRegularCredits += project.ReqCredits * -1;
+                    guild.VaultRegularCredits += Math.floor(-project.ReqCredits);
                     project.ReqCredits = 0;
                 }
             }
@@ -1166,8 +1340,10 @@ export const setGuildTier = async (guild: TGuildDatabaseDocument, newTier: numbe
                 project.ReqItems[i].ItemCount =
                     scaleRequiredCount(newTier, meta.ingredients[i].ItemCount) - numContributed;
                 if (project.ReqItems[i].ItemCount < 0) {
-                    project.ReqItems[i].ItemCount *= -1;
-                    addVaultMiscItems(guild, [project.ReqItems[i]]);
+                    const refund = Math.floor(-project.ReqItems[i].ItemCount);
+                    if (refund > 0) {
+                        addVaultMiscItems(guild, [{ ItemType: project.ReqItems[i].ItemType, ItemCount: refund }]);
+                    }
                     project.ReqItems[i].ItemCount = 0;
                 }
             }

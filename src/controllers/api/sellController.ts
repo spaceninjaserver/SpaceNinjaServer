@@ -1,5 +1,6 @@
 import type { RequestHandler } from "express";
-import { getAccountIdForRequest } from "../../services/loginService.ts";
+import { getAccountForRequest, getBuildVersion } from "../../services/loginService.ts";
+import { getDojoRecipes } from "../../services/itemDataService.ts";
 import {
     getInventory,
     addMods,
@@ -14,7 +15,6 @@ import {
     addFusionTreasures
 } from "../../services/inventoryService.ts";
 import { eInventorySlot } from "../../types/inventoryTypes/inventoryTypes.ts";
-import { ExportDojoRecipes } from "warframe-public-export-plus";
 import type { IInventoryChanges } from "../../types/purchaseTypes.ts";
 import type { TInventoryDatabaseDocument } from "../../models/inventoryModels/inventoryModel.ts";
 import { broadcastInventoryUpdate } from "../../services/wsService.ts";
@@ -24,7 +24,9 @@ import { logger } from "../../utils/logger.ts";
 export const sellController: RequestHandler = async (req, res) => {
     const payload = JSON.parse(String(req.body)) as ISellRequest;
     logger.trace("sell request:", payload);
-    const accountId = await getAccountIdForRequest(req);
+    const account = await getAccountForRequest(req);
+    const accountId = account._id.toString();
+    const buildVersion = getBuildVersion(req, account);
     const requiredFields = new Set<keyof TInventoryDatabaseDocument>();
     let sellCurrency = "SC_RegularCredits";
     if (payload.SellCurrency) {
@@ -252,7 +254,8 @@ export const sellController: RequestHandler = async (req, res) => {
                                 refundPartialBuildCosts(
                                     inventory,
                                     inventory.CrewShipWeapons[index].ItemType,
-                                    inventoryChanges
+                                    inventoryChanges,
+                                    buildVersion
                                 );
                             }
                             inventory.CrewShipWeapons.splice(index, 1);
@@ -279,7 +282,8 @@ export const sellController: RequestHandler = async (req, res) => {
                                 refundPartialBuildCosts(
                                     inventory,
                                     inventory.CrewShipWeaponSkins[index].ItemType,
-                                    inventoryChanges
+                                    inventoryChanges,
+                                    buildVersion
                                 );
                             }
                             inventory.CrewShipWeaponSkins.splice(index, 1);
@@ -389,10 +393,11 @@ interface ISellItem {
 const refundPartialBuildCosts = (
     inventory: TInventoryDatabaseDocument,
     itemType: string,
-    inventoryChanges: IInventoryChanges
+    inventoryChanges: IInventoryChanges,
+    buildVersion: number
 ): void => {
     // House versions
-    const research = Object.values(ExportDojoRecipes.research).find(x => x.resultType == itemType);
+    const research = Object.values(getDojoRecipes("research", buildVersion)).find(x => x.resultType == itemType);
     if (research) {
         const miscItemChanges = research.ingredients.map(x => ({
             ItemType: x.ItemType,
@@ -404,7 +409,7 @@ const refundPartialBuildCosts = (
     }
 
     // Sigma versions
-    const recipe = Object.values(ExportDojoRecipes.fabrications).find(x => x.resultType == itemType);
+    const recipe = Object.values(getDojoRecipes("fabrications", buildVersion)).find(x => x.resultType == itemType);
     if (recipe) {
         const miscItemChanges = recipe.ingredients.map(x => ({
             ItemType: x.ItemType,

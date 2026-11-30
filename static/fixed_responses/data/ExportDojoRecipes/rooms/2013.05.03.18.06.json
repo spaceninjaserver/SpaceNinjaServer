@@ -1,0 +1,44 @@
+{
+    "/Lotus/Levels/ClanDojo/ComponentRecipes/JunctionConnectorRecipe": {
+        "resultType": "/Lotus/Levels/ClanDojo/JunctionConnector1.level",
+        "price": 0,
+        "time": 300,
+        "skipTimePrice": 0,
+        "ingredients": [],
+        "destructionTime": 600,
+        "capacity": 0,
+        "energy": 0,
+        "decoCapacity": 200
+    },
+    "/Lotus/Levels/ClanDojo/ComponentRecipes/StraightConnectorRecipe": {
+        "resultType": "/Lotus/Levels/ClanDojo/StraightConnector1.level",
+        "price": 0,
+        "time": 300,
+        "skipTimePrice": 0,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 5
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 3
+            }
+        ],
+        "destructionTime": 600,
+        "capacity": 0,
+        "energy": 0,
+        "decoCapacity": 200
+    },
+    "/Lotus/Levels/ClanDojo/ComponentRecipes/StraightConnectorTierTestRecipe": {
+        "resultType": "/Lotus/Levels/ClanDojo/StraightConnectorTierTest.level",
+        "price": 0,
+        "time": 600,
+        "skipTimePrice": 0,
+        "ingredients": [],
+        "destructionTime": 600,
+        "capacity": 0,
+        "energy": 0,
+        "decoCapacity": 200
+    }
+}

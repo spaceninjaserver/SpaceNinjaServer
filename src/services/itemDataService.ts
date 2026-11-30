@@ -3,7 +3,11 @@ import type {
     IBoosterPack,
     IBoosterPackComponent,
     IBundle,
+    IDojoResearch,
     IDefaultUpgrade,
+    IDojoDeco,
+    IDojoRoom,
+    IExportDojoRecipes,
     IInboxMessage,
     IKey,
     IMissionReward,
@@ -77,7 +81,7 @@ import { logger } from "../utils/logger.ts";
 import vorsPrizePreU40Rewards from "../../static/fixed_responses/vorsPrizePreU40Rewards.json" with { type: "json" };
 import gameToBuildVersionInt from "../constants/gameToBuildVersionInt.ts";
 import { getWorldState } from "./worldStateService.ts";
-import { promises as fs } from "fs";
+import { promises as fs, readFileSync } from "fs";
 import path from "path";
 import { BV_LATEST } from "../constants/gameVersions.ts";
 import type { TInventorySlot } from "../types/inventoryTypes/inventoryTypes.ts";
@@ -5710,4 +5714,114 @@ export const getVendor = (uniqueName: string): IVendor | undefined => {
 export const isModularPartKnownToBuild = (partType: string, buildVersion: number): boolean => {
     const entry = Object.entries(modularPartIntroductions).find(([prefix]) => partType.startsWith(prefix));
     return !entry || buildVersion >= entry[1];
+};
+
+type TLegacyDojoBuild<T> = Omit<T, "name" | "description" | "icon">;
+export type TDojoRoomData = TLegacyDojoBuild<IDojoRoom>;
+export type TDojoDecoData = TLegacyDojoBuild<IDojoDeco>;
+interface ILegacyDojoRecipes {
+    research: Record<string, IDojoResearch>;
+    fabrications: IExportDojoRecipes["fabrications"];
+    rooms: Record<string, TDojoRoomData>;
+    decos: Record<string, TDojoDecoData>;
+}
+type TDojoSection = keyof ILegacyDojoRecipes;
+
+const legacyDojoRecipesDir = "./static/fixed_responses/data/ExportDojoRecipes";
+const legacyDojoRecipesIndex = new Map<TDojoSection, { label: string; version: number }[]>();
+const legacyDojoRecipesCache = new Map<string, ILegacyDojoRecipes[TDojoSection]>();
+
+const getLegacyDojoRecipesIndex = (section: TDojoSection): { label: string; version: number }[] => {
+    let index = legacyDojoRecipesIndex.get(section);
+    if (!index) {
+        index = (
+            JSON.parse(readFileSync(path.join(legacyDojoRecipesDir, section, "index.json"), "utf-8")) as string[]
+        ).map(label => ({ label, version: buildLabelToVersionInt(label) }));
+        legacyDojoRecipesIndex.set(section, index);
+    }
+    return index;
+};
+
+const getLegacyDojoRecipes = <S extends TDojoSection>(section: S, label: string): ILegacyDojoRecipes[S] => {
+    const key = `${section}:${label}`;
+    let data = legacyDojoRecipesCache.get(key) as ILegacyDojoRecipes[S] | undefined;
+    if (!data) {
+        data = JSON.parse(
+            readFileSync(path.join(legacyDojoRecipesDir, section, `${label}.json`), "utf-8")
+        ) as ILegacyDojoRecipes[S];
+        legacyDojoRecipesCache.set(key, data);
+        logger.trace(`Cached ${label} data for ExportDojoRecipes/${section}`);
+    }
+    return data;
+};
+
+const getLegacyDojoSnapshot = (
+    section: TDojoSection,
+    buildVersion: number
+): { label: string; version: number } | undefined => {
+    const index = getLegacyDojoRecipesIndex(section);
+    const snapshot = index.findLast(x => x.version <= buildVersion);
+    // last entry has no file - from that build on, PE+ applies.
+    return snapshot === index[index.length - 1] ? undefined : snapshot;
+};
+
+export const getDojoRecipes = <S extends TDojoSection>(section: S, buildVersion: number): ILegacyDojoRecipes[S] => {
+    const snapshot = getLegacyDojoSnapshot(section, buildVersion);
+    return snapshot ? getLegacyDojoRecipes(section, snapshot.label) : ExportDojoRecipes[section];
+};
+
+export const getDojoRoom = (resultType: string, buildVersion: number): TDojoRoomData | undefined => {
+    return (
+        Object.values(getDojoRecipes("rooms", buildVersion)).find(x => x.resultType == resultType) ??
+        Object.values(ExportDojoRecipes.rooms).find(x => x.resultType == resultType)
+    );
+};
+
+export const getDojoDeco = (resultType: string, buildVersion: number): TDojoDecoData | undefined => {
+    return (
+        Object.values(getDojoRecipes("decos", buildVersion)).find(x => x.resultType == resultType) ??
+        Object.values(ExportDojoRecipes.decos).find(x => x.resultType == resultType)
+    );
+};
+
+export const getDojoFabrication = (
+    recipeType: string,
+    buildVersion: number
+): IExportDojoRecipes["fabrications"][string] | undefined => {
+    return (
+        (getDojoRecipes("fabrications", buildVersion)[recipeType] as
+            | IExportDojoRecipes["fabrications"][string]
+            | undefined) ?? ExportDojoRecipes.fabrications[recipeType]
+    );
+};
+
+const latestDojoResearchCache = new Map<string, IDojoResearch | null>();
+export const getLatestDojoResearch = (recipeType: string): IDojoResearch | undefined => {
+    if (recipeType in ExportDojoRecipes.research) {
+        return ExportDojoRecipes.research[recipeType];
+    }
+    let recipe = latestDojoResearchCache.get(recipeType);
+    if (recipe === undefined) {
+        recipe = null;
+        for (const snapshot of getLegacyDojoRecipesIndex("research").toReversed()) {
+            const candidate = getLegacyDojoRecipes("research", snapshot.label)[recipeType] as IDojoResearch | undefined;
+            if (candidate) {
+                recipe = candidate;
+                break;
+            }
+        }
+        latestDojoResearchCache.set(recipeType, recipe);
+    }
+    return recipe ?? undefined;
+};
+
+export const getDojoResearch = (recipeType: string, buildVersion: number = BV_LATEST): IDojoResearch | undefined => {
+    const snapshot = getLegacyDojoSnapshot("research", buildVersion);
+    if (snapshot) {
+        const recipe = getLegacyDojoRecipes("research", snapshot.label)[recipeType] as IDojoResearch | undefined;
+        if (recipe) {
+            return recipe;
+        }
+    }
+    return getLatestDojoResearch(recipeType);
 };

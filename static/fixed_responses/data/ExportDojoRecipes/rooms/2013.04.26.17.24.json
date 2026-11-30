@@ -1,0 +1,24 @@
+{
+    "/Lotus/Levels/ClanDojo/ComponentRecipes/JunctionConnectorRecipe": {
+        "resultType": "/Lotus/Levels/ClanDojo/JunctionConnector1.level",
+        "price": 0,
+        "time": 300,
+        "skipTimePrice": 25,
+        "ingredients": [],
+        "destructionTime": 0,
+        "capacity": 0,
+        "energy": 0,
+        "decoCapacity": 200
+    },
+    "/Lotus/Levels/ClanDojo/ComponentRecipes/StraightConnectorRecipe": {
+        "resultType": "/Lotus/Levels/ClanDojo/StraightConnector1.level",
+        "price": 0,
+        "time": 300,
+        "skipTimePrice": 25,
+        "ingredients": [],
+        "destructionTime": 0,
+        "capacity": 0,
+        "energy": 0,
+        "decoCapacity": 200
+    }
+}

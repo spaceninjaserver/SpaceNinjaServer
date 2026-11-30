@@ -1,3 +1,4 @@
+import { getTechProjectReqsForClient } from "../../services/guildService.ts";
 import type { Request, RequestHandler } from "express";
 import { getAccountForRequest, getBuildVersion } from "../../services/loginService.ts";
 import type { TInventoryDatabaseDocument } from "../../models/inventoryModels/inventoryModel.ts";
@@ -467,6 +468,9 @@ export const getInventoryResponse = async (
         PendingTrade.find({ $or: [{ a: inventory.accountOwnerId }, { b: inventory.accountOwnerId }] })
     ]);
     const inventoryResponse = inventoryWithLoadOutPresets.toJSON<IInventoryClient>();
+    for (const project of inventoryResponse.PersonalTechProjects) {
+        Object.assign(project, getTechProjectReqsForClient(project, buildVersion));
+    }
     if (buildVersion >= gameToBuildVersionInt["23.10.0"]) {
         delete inventoryResponse.TennoOperator;
     }

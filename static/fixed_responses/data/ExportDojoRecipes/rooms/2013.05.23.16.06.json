@@ -1,0 +1,567 @@
+{
+    "/Lotus/Levels/ClanDojo/ComponentRecipes/ClanConnectorElbowARecipe": {
+        "resultType": "/Lotus/Levels/ClanDojo/ClanConnectorElbowA.level",
+        "price": 50000,
+        "time": 43200,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 65000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 35000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 120000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Forma",
+                "ItemCount": 5
+            }
+        ],
+        "destructionTime": 7200,
+        "capacity": -1,
+        "energy": -1,
+        "decoCapacity": 200
+    },
+    "/Lotus/Levels/ClanDojo/ComponentRecipes/ClanConnectorPlusARecipe": {
+        "resultType": "/Lotus/Levels/ClanDojo/ClanConnectorPlusA.level",
+        "price": 50000,
+        "time": 43200,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 65000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 35000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 120000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Forma",
+                "ItemCount": 5
+            }
+        ],
+        "destructionTime": 7200,
+        "capacity": -10,
+        "energy": -3,
+        "decoCapacity": 200
+    },
+    "/Lotus/Levels/ClanDojo/ComponentRecipes/ClanConnectorSmallARecipe": {
+        "resultType": "/Lotus/Levels/ClanDojo/ClanConnectorSmallA.level",
+        "price": 50000,
+        "time": 43200,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 65000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 35000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 120000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Forma",
+                "ItemCount": 5
+            }
+        ],
+        "destructionTime": 7200,
+        "capacity": -1,
+        "energy": -1,
+        "decoCapacity": 200
+    },
+    "/Lotus/Levels/ClanDojo/ComponentRecipes/ClanConnectorTJunctionARecipe": {
+        "resultType": "/Lotus/Levels/ClanDojo/ClanConnectorTJunctionA.level",
+        "price": 50000,
+        "time": 43200,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 65000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 35000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 120000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Forma",
+                "ItemCount": 5
+            }
+        ],
+        "destructionTime": 7200,
+        "capacity": -5,
+        "energy": -2,
+        "decoCapacity": 200
+    },
+    "/Lotus/Levels/ClanDojo/ComponentRecipes/ClanElevatorARecipe": {
+        "resultType": "/Lotus/Levels/ClanDojo/ClanElevatorA.level",
+        "price": 50000,
+        "time": 43200,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 65000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 35000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 120000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Forma",
+                "ItemCount": 5
+            }
+        ],
+        "destructionTime": 7200,
+        "capacity": -2,
+        "energy": -2,
+        "decoCapacity": 200
+    },
+    "/Lotus/Levels/ClanDojo/ComponentRecipes/ClanGreatHallARecipe": {
+        "resultType": "/Lotus/Levels/ClanDojo/ClanGreatHallA.level",
+        "price": 100000,
+        "time": 86400,
+        "skipTimePrice": 1500,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 15000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 60000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Forma",
+                "ItemCount": 25
+            }
+        ],
+        "destructionTime": 7200,
+        "capacity": 200,
+        "energy": -2,
+        "decoCapacity": 200
+    },
+    "/Lotus/Levels/ClanDojo/ComponentRecipes/ClanHallARecipe": {
+        "resultType": "/Lotus/Levels/ClanDojo/ClanHallA.level",
+        "price": 1000000,
+        "time": 86400,
+        "skipTimePrice": 1500,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 65000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 35000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 35000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Forma",
+                "ItemCount": 15
+            }
+        ],
+        "destructionTime": 7200,
+        "capacity": 100,
+        "energy": 5,
+        "decoCapacity": 200
+    },
+    "/Lotus/Levels/ClanDojo/ComponentRecipes/ClanPowerRoomARecipe": {
+        "resultType": "/Lotus/Levels/ClanDojo/ClanPowerRoomA.level",
+        "price": 50000,
+        "time": 43200,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 65000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 35000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 15000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Forma",
+                "ItemCount": 5
+            }
+        ],
+        "destructionTime": 7200,
+        "capacity": -5,
+        "energy": 25,
+        "decoCapacity": 200
+    },
+    "/Lotus/Levels/ClanDojo/ComponentRecipes/ClanStorageARecipe": {
+        "resultType": "/Lotus/Levels/ClanDojo/ClanStorageA.level",
+        "price": 50000,
+        "time": 43200,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 65000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 35000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 120000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Forma",
+                "ItemCount": 5
+            }
+        ],
+        "destructionTime": 7200,
+        "capacity": -2,
+        "energy": -2,
+        "decoCapacity": 200,
+        "hidden": true
+    },
+    "/Lotus/Levels/ClanDojo/ComponentRecipes/FabricatorBaseRecipe": {
+        "resultType": "/Lotus/Levels/ClanDojo/FabricatorBase.level",
+        "price": 100000,
+        "time": 86400,
+        "skipTimePrice": 1500,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 65000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 35000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 35000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Forma",
+                "ItemCount": 15
+            }
+        ],
+        "destructionTime": 7200,
+        "capacity": -2,
+        "energy": -5,
+        "decoCapacity": 200,
+        "hidden": true
+    },
+    "/Lotus/Levels/ClanDojo/ComponentRecipes/FabricatorCorpusRecipe": {
+        "resultType": "/Lotus/Levels/ClanDojo/FabricatorCorpus.level",
+        "price": 100000,
+        "time": 86400,
+        "skipTimePrice": 1500,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 65000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 35000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 35000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Forma",
+                "ItemCount": 15
+            }
+        ],
+        "destructionTime": 7200,
+        "capacity": -2,
+        "energy": -5,
+        "decoCapacity": 200,
+        "hidden": true
+    },
+    "/Lotus/Levels/ClanDojo/ComponentRecipes/FabricatorGrineerRecipe": {
+        "resultType": "/Lotus/Levels/ClanDojo/FabricatorGrineer.level",
+        "price": 100000,
+        "time": 86400,
+        "skipTimePrice": 1500,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 65000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 35000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 35000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Forma",
+                "ItemCount": 15
+            }
+        ],
+        "destructionTime": 7200,
+        "capacity": -2,
+        "energy": -5,
+        "decoCapacity": 200,
+        "hidden": true
+    },
+    "/Lotus/Levels/ClanDojo/ComponentRecipes/FabricatorInfestedRecipe": {
+        "resultType": "/Lotus/Levels/ClanDojo/FabricatorInfested.level",
+        "price": 100000,
+        "time": 86400,
+        "skipTimePrice": 1500,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 65000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 35000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 35000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Forma",
+                "ItemCount": 15
+            }
+        ],
+        "destructionTime": 7200,
+        "capacity": -2,
+        "energy": -5,
+        "decoCapacity": 200,
+        "hidden": true
+    },
+    "/Lotus/Levels/ClanDojo/ComponentRecipes/OroDojoRoomARecipe": {
+        "resultType": "/Lotus/Levels/ClanDojo/ClanDuelRoomA.level",
+        "price": 75000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 65000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 35000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 120000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Forma",
+                "ItemCount": 10
+            }
+        ],
+        "destructionTime": 7200,
+        "capacity": -10,
+        "energy": -10,
+        "decoCapacity": 200
+    },
+    "/Lotus/Levels/ClanDojo/ComponentRecipes/OroDojoRoomBRecipe": {
+        "resultType": "/Lotus/Levels/ClanDojo/ClanDuelRoomB.level",
+        "price": 75000,
+        "time": 129600,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 80000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 35000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 17500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Forma",
+                "ItemCount": 15
+            }
+        ],
+        "destructionTime": 7200,
+        "capacity": -10,
+        "energy": -10,
+        "decoCapacity": 200
+    },
+    "/Lotus/Levels/ClanDojo/ComponentRecipes/OroDojoRoomCRecipe": {
+        "resultType": "/Lotus/Levels/ClanDojo/ClanDuelRoomC.level",
+        "price": 100000,
+        "time": 259200,
+        "skipTimePrice": 1500,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 100000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 35000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 25000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Forma",
+                "ItemCount": 20
+            }
+        ],
+        "destructionTime": 7200,
+        "capacity": -10,
+        "energy": -10,
+        "decoCapacity": 200
+    },
+    "/Lotus/Levels/ClanDojo/ComponentRecipes/ResearchLabBaseRecipe": {
+        "resultType": "/Lotus/Levels/ClanDojo/ResearchLabBase.level",
+        "price": 100000,
+        "time": 86400,
+        "skipTimePrice": 1500,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 65000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 35000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 35000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Forma",
+                "ItemCount": 15
+            }
+        ],
+        "destructionTime": 7200,
+        "capacity": -2,
+        "energy": -5,
+        "decoCapacity": 200
+    },
+    "/Lotus/Levels/ClanDojo/ComponentRecipes/ResearchLabCorpusRecipe": {
+        "resultType": "/Lotus/Levels/ClanDojo/ResearchLabCorpus.level",
+        "price": 100000,
+        "time": 86400,
+        "skipTimePrice": 1500,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 65000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 35000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 35000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Forma",
+                "ItemCount": 15
+            }
+        ],
+        "destructionTime": 7200,
+        "capacity": -2,
+        "energy": -5,
+        "decoCapacity": 200
+    },
+    "/Lotus/Levels/ClanDojo/ComponentRecipes/ResearchLabGrineerRecipe": {
+        "resultType": "/Lotus/Levels/ClanDojo/ResearchLabGrineer.level",
+        "price": 100000,
+        "time": 86400,
+        "skipTimePrice": 1500,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 65000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 35000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 35000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Forma",
+                "ItemCount": 15
+            }
+        ],
+        "destructionTime": 7200,
+        "capacity": -2,
+        "energy": -5,
+        "decoCapacity": 200
+    },
+    "/Lotus/Levels/ClanDojo/ComponentRecipes/ResearchLabInfestedRecipe": {
+        "resultType": "/Lotus/Levels/ClanDojo/ResearchLabInfested.level",
+        "price": 100000,
+        "time": 86400,
+        "skipTimePrice": 1500,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 65000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 35000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 35000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Forma",
+                "ItemCount": 15
+            }
+        ],
+        "destructionTime": 7200,
+        "capacity": -2,
+        "energy": -5,
+        "decoCapacity": 200
+    }
+}

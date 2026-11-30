@@ -10,8 +10,8 @@ import { getInventory2, updatePlatinum } from "../../services/inventoryService.t
 import { getAccountForRequest, getBuildVersion } from "../../services/loginService.ts";
 import { eDojoRequestStatus, type IDojoContributable } from "../../types/guildTypes.ts";
 import type { RequestHandler, Request, Response } from "express";
-import type { IDojoBuild } from "warframe-public-export-plus";
-import { ExportDojoRecipes } from "warframe-public-export-plus";
+import type { TDojoDecoData } from "../../services/itemDataService.ts";
+import { getDojoDeco, getDojoRoom } from "../../services/itemDataService.ts";
 
 export const dojoComponentRushGetController: RequestHandler = (req, res) => {
     return processDojoComponentRush(
@@ -57,6 +57,7 @@ const processDojoComponentRush = async (
     vaultAmount: number
 ): Promise<void> => {
     const account = await getAccountForRequest(req);
+    const buildVersion = getBuildVersion(req, account);
     const inventory = await getInventory2(
         account._id,
         "LevelKeys",
@@ -82,10 +83,10 @@ const processDojoComponentRush = async (
 
     if (decoId) {
         const deco = component.Decos!.find(x => x._id.equals(decoId))!;
-        const meta = Object.values(ExportDojoRecipes.decos).find(x => x.resultType == deco.Type)!;
+        const meta = getDojoDeco(deco.Type, buildVersion)!;
         processContribution(guild, deco, meta, platinumDonated);
     } else {
-        const meta = Object.values(ExportDojoRecipes.rooms).find(x => x.resultType == component.pf)!;
+        const meta = getDojoRoom(component.pf, buildVersion)!;
         processContribution(guild, component, meta, platinumDonated);
 
         const entry = guild.RoomChanges?.find(x => x.componentId.equals(component._id));
@@ -103,7 +104,6 @@ const processDojoComponentRush = async (
 
     await Promise.all([guild.save(), inventory.save(), guildMember.save()]);
 
-    const buildVersion = getBuildVersion(req, account);
     res.json({
         ...(await getDojoClient(guild, eDojoRequestStatus.VALID_REQUEST, component._id, buildVersion)),
         InventoryChanges: inventoryChanges
@@ -113,7 +113,7 @@ const processDojoComponentRush = async (
 const processContribution = (
     guild: TGuildDatabaseDocument,
     component: IDojoContributable,
-    meta: IDojoBuild,
+    meta: Pick<TDojoDecoData, "time" | "skipTimePrice">,
     platinumDonated: number
 ): void => {
     const fullPlatinumCost = scaleRequiredCount(guild.Tier, meta.skipTimePrice);

@@ -17,6 +17,7 @@ export const destroyDojoDecoController: RequestHandler = async (req, res) => {
     const inventory = await getInventory(account._id, "GuildId LevelKeys");
     const guild = await getGuildForRequestEx(req, inventory);
     const request = JSON.parse(String(req.body)) as IDestroyDojoDecoRequest | IClearObstacleCourseRequest;
+    const buildVersion = getBuildVersion(req, account);
     if (
         !hasAccessToDojo(inventory) ||
         !(await hasPermissionToDecorateComponent(guild, account._id.toString(), request.ComponentId))
@@ -25,12 +26,12 @@ export const destroyDojoDecoController: RequestHandler = async (req, res) => {
         return;
     }
     if ("DecoType" in request) {
-        removeDojoDeco(guild, request.ComponentId, request.DecoId);
+        removeDojoDeco(guild, request.ComponentId, request.DecoId, buildVersion);
     } else if (request.Act == "cObst") {
         const component = guild.DojoComponents.id(request.ComponentId)!;
         if (component.Decos) {
             for (const deco of component.Decos) {
-                refundDojoDeco(guild, component, deco);
+                refundDojoDeco(guild, component, deco, buildVersion);
             }
             component.Decos.splice(0, component.Decos.length);
         }
@@ -39,7 +40,6 @@ export const destroyDojoDecoController: RequestHandler = async (req, res) => {
     }
 
     await guild.save();
-    const buildVersion = getBuildVersion(req, account);
     res.json(await getDojoClient(guild, eDojoRequestStatus.VALID_REQUEST, request.ComponentId, buildVersion));
 };
 

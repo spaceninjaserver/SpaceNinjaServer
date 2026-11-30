@@ -1,0 +1,882 @@
+{
+    "/Lotus/Types/Recipes/Railjack/RailjackEngineABlueprint": {
+        "resultType": "/Lotus/Upgrades/Skins/RailJack/NimbleEngines",
+        "price": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/NullstonesRailjackItem",
+                "ItemCount": 1
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/IsosRailjackItem",
+                "ItemCount": 75
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
+                "ItemCount": 2500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/PustrelsRailjackItem",
+                "ItemCount": 1500
+            }
+        ]
+    },
+    "/Lotus/Types/Recipes/Railjack/RailjackEngineBBlueprint": {
+        "resultType": "/Lotus/Upgrades/Skins/RailJack/ThrustEngines",
+        "price": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/BracoidRailjackItem",
+                "ItemCount": 3
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/AsteriteRailjackItem",
+                "ItemCount": 150
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CopernicsRailjackItem",
+                "ItemCount": 4000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
+                "ItemCount": 3000
+            }
+        ]
+    },
+    "/Lotus/Types/Recipes/Railjack/RailjackEngineCBlueprint": {
+        "resultType": "/Lotus/Upgrades/Skins/RailJack/EnginesClanC",
+        "price": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
+                "ItemCount": 7
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/TrachonsRailjackItem",
+                "ItemCount": 300
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
+                "ItemCount": 6000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CopernicsRailjackItem",
+                "ItemCount": 5000
+            }
+        ]
+    },
+    "/Lotus/Types/Recipes/Railjack/RailjackShieldsABlueprint": {
+        "resultType": "/Lotus/Upgrades/Skins/RailJack/ShieldArrayA",
+        "price": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/NullstonesRailjackItem",
+                "ItemCount": 1
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/IsosRailjackItem",
+                "ItemCount": 75
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
+                "ItemCount": 2500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/PustrelsRailjackItem",
+                "ItemCount": 1500
+            }
+        ]
+    },
+    "/Lotus/Types/Recipes/Railjack/RailjackShieldsBBlueprint": {
+        "resultType": "/Lotus/Upgrades/Skins/RailJack/ShieldArrayB",
+        "price": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/BracoidRailjackItem",
+                "ItemCount": 3
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/AsteriteRailjackItem",
+                "ItemCount": 150
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CopernicsRailjackItem",
+                "ItemCount": 4000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
+                "ItemCount": 3000
+            }
+        ]
+    },
+    "/Lotus/Types/Recipes/Railjack/RailjackShieldsCBlueprint": {
+        "resultType": "/Lotus/Upgrades/Skins/RailJack/ShieldArrayC",
+        "price": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
+                "ItemCount": 7
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/TrachonsRailjackItem",
+                "ItemCount": 300
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
+                "ItemCount": 6000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CopernicsRailjackItem",
+                "ItemCount": 5000
+            }
+        ]
+    },
+    "/Lotus/Types/Recipes/Railjack/Reactors/RailjackReactorABlueprint": {
+        "resultType": "/Lotus/Upgrades/Skins/RailJack/ReactorClanA",
+        "price": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/NullstonesRailjackItem",
+                "ItemCount": 1
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/IsosRailjackItem",
+                "ItemCount": 75
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
+                "ItemCount": 2500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/PustrelsRailjackItem",
+                "ItemCount": 1500
+            }
+        ]
+    },
+    "/Lotus/Types/Recipes/Railjack/Reactors/RailjackReactorBBlueprint": {
+        "resultType": "/Lotus/Upgrades/Skins/RailJack/ReactorClanB",
+        "price": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/BracoidRailjackItem",
+                "ItemCount": 3
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/AsteriteRailjackItem",
+                "ItemCount": 150
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CopernicsRailjackItem",
+                "ItemCount": 4000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
+                "ItemCount": 3000
+            }
+        ]
+    },
+    "/Lotus/Types/Recipes/Railjack/Reactors/RailjackReactorCBlueprint": {
+        "resultType": "/Lotus/Upgrades/Skins/RailJack/ReactorClanC",
+        "price": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
+                "ItemCount": 7
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/TrachonsRailjackItem",
+                "ItemCount": 300
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
+                "ItemCount": 6000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CopernicsRailjackItem",
+                "ItemCount": 5000
+            }
+        ]
+    },
+    "/Lotus/Types/Recipes/Railjack/Weapons/AutoCannonBBlueprint": {
+        "resultType": "/Lotus/Weapons/CrewShip/MassDriver/AutoCannon/AutoCannonTierB",
+        "price": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/BracoidRailjackItem",
+                "ItemCount": 3
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/AsteriteRailjackItem",
+                "ItemCount": 150
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CopernicsRailjackItem",
+                "ItemCount": 4000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
+                "ItemCount": 3000
+            }
+        ]
+    },
+    "/Lotus/Types/Recipes/Railjack/Weapons/AutoCannonCBlueprint": {
+        "resultType": "/Lotus/Weapons/CrewShip/MassDriver/AutoCannon/AutoCannonTierC",
+        "price": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
+                "ItemCount": 7
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/TrachonsRailjackItem",
+                "ItemCount": 300
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
+                "ItemCount": 6000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CopernicsRailjackItem",
+                "ItemCount": 5000
+            }
+        ]
+    },
+    "/Lotus/Types/Recipes/Railjack/Weapons/AutocannonABlueprint": {
+        "resultType": "/Lotus/Weapons/CrewShip/MassDriver/AutoCannon/AutoCannonTierA",
+        "price": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/NullstonesRailjackItem",
+                "ItemCount": 1
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/IsosRailjackItem",
+                "ItemCount": 75
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
+                "ItemCount": 2500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/PustrelsRailjackItem",
+                "ItemCount": 1500
+            }
+        ]
+    },
+    "/Lotus/Types/Recipes/Railjack/Weapons/BlasterABlueprint": {
+        "resultType": "/Lotus/Weapons/CrewShip/Laser/Blaster/BlasterTierA",
+        "price": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/NullstonesRailjackItem",
+                "ItemCount": 1
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/IsosRailjackItem",
+                "ItemCount": 75
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
+                "ItemCount": 2500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/PustrelsRailjackItem",
+                "ItemCount": 1500
+            }
+        ]
+    },
+    "/Lotus/Types/Recipes/Railjack/Weapons/BlasterBBlueprint": {
+        "resultType": "/Lotus/Weapons/CrewShip/Laser/Blaster/BlasterTierB",
+        "price": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/BracoidRailjackItem",
+                "ItemCount": 3
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/AsteriteRailjackItem",
+                "ItemCount": 150
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CopernicsRailjackItem",
+                "ItemCount": 4000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
+                "ItemCount": 3000
+            }
+        ]
+    },
+    "/Lotus/Types/Recipes/Railjack/Weapons/BlasterBlueprint": {
+        "resultType": "/Lotus/Weapons/CrewShip/Laser/Blaster/Blaster",
+        "price": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/NullstonesRailjackItem",
+                "ItemCount": 1
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/IsosRailjackItem",
+                "ItemCount": 75
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
+                "ItemCount": 2500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/PustrelsRailjackItem",
+                "ItemCount": 1500
+            }
+        ]
+    },
+    "/Lotus/Types/Recipes/Railjack/Weapons/BlasterCBlueprint": {
+        "resultType": "/Lotus/Weapons/CrewShip/Laser/Blaster/BlasterTierC",
+        "price": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
+                "ItemCount": 7
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/TrachonsRailjackItem",
+                "ItemCount": 300
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
+                "ItemCount": 6000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CopernicsRailjackItem",
+                "ItemCount": 5000
+            }
+        ]
+    },
+    "/Lotus/Types/Recipes/Railjack/Weapons/BlasterShotgunABlueprint": {
+        "resultType": "/Lotus/Weapons/CrewShip/Laser/Blaster/BlasterShotgunTierA",
+        "price": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/NullstonesRailjackItem",
+                "ItemCount": 1
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/IsosRailjackItem",
+                "ItemCount": 75
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
+                "ItemCount": 2500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/PustrelsRailjackItem",
+                "ItemCount": 1500
+            }
+        ]
+    },
+    "/Lotus/Types/Recipes/Railjack/Weapons/BlasterShotgunBBlueprint": {
+        "resultType": "/Lotus/Weapons/CrewShip/Laser/Blaster/BlasterShotgunTierB",
+        "price": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/BracoidRailjackItem",
+                "ItemCount": 3
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/AsteriteRailjackItem",
+                "ItemCount": 150
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CopernicsRailjackItem",
+                "ItemCount": 4000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
+                "ItemCount": 3000
+            }
+        ]
+    },
+    "/Lotus/Types/Recipes/Railjack/Weapons/BlasterShotgunBlueprint": {
+        "resultType": "/Lotus/Weapons/CrewShip/Laser/Blaster/BlasterShotgun",
+        "price": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/NullstonesRailjackItem",
+                "ItemCount": 1
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/IsosRailjackItem",
+                "ItemCount": 75
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
+                "ItemCount": 2500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/PustrelsRailjackItem",
+                "ItemCount": 1500
+            }
+        ]
+    },
+    "/Lotus/Types/Recipes/Railjack/Weapons/BlasterShotgunCBlueprint": {
+        "resultType": "/Lotus/Weapons/CrewShip/Laser/Blaster/BlasterShotgunTierC",
+        "price": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
+                "ItemCount": 7
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/TrachonsRailjackItem",
+                "ItemCount": 300
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
+                "ItemCount": 6000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CopernicsRailjackItem",
+                "ItemCount": 5000
+            }
+        ]
+    },
+    "/Lotus/Types/Recipes/Railjack/Weapons/MissileLauncherBlueprint": {
+        "resultType": "/Lotus/Weapons/CrewShip/Missiles/MissleLauncherWeapon",
+        "price": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/NullstonesRailjackItem",
+                "ItemCount": 100
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/PustrelsRailjackItem",
+                "ItemCount": 100
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
+                "ItemCount": 100
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/TrachonsRailjackItem",
+                "ItemCount": 100
+            }
+        ]
+    },
+    "/Lotus/Types/Recipes/Railjack/Weapons/MissileLauncherEMPBlueprint": {
+        "resultType": "/Lotus/Weapons/CrewShip/Missiles/MissleLauncherEMPWeapon",
+        "price": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/BracoidRailjackItem",
+                "ItemCount": 5
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
+                "ItemCount": 250
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
+                "ItemCount": 6000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/PustrelsRailjackItem",
+                "ItemCount": 5000
+            }
+        ]
+    },
+    "/Lotus/Types/Recipes/Railjack/Weapons/MissileLauncherEMPTierABlueprint": {
+        "resultType": "/Lotus/Weapons/CrewShip/Missiles/MissleLauncherEMPWeapon",
+        "price": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/AucruxRailjackItem",
+                "ItemCount": 3
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/IsosRailjackItem",
+                "ItemCount": 150
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
+                "ItemCount": 4000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/PustrelsRailjackItem",
+                "ItemCount": 3000
+            }
+        ]
+    },
+    "/Lotus/Types/Recipes/Railjack/Weapons/MissileLauncherEMPTierBBlueprint": {
+        "resultType": "/Lotus/Weapons/CrewShip/Missiles/MissleLauncherEMPWeapon",
+        "price": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/BracoidRailjackItem",
+                "ItemCount": 5
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
+                "ItemCount": 250
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
+                "ItemCount": 6000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/PustrelsRailjackItem",
+                "ItemCount": 5000
+            }
+        ]
+    },
+    "/Lotus/Types/Recipes/Railjack/Weapons/MissileLauncherEMPTierCBlueprint": {
+        "resultType": "/Lotus/Weapons/CrewShip/Missiles/MissleLauncherEMPWeapon",
+        "price": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
+                "ItemCount": 10
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/TrachonsRailjackItem",
+                "ItemCount": 450
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
+                "ItemCount": 7500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
+                "ItemCount": 6500
+            }
+        ]
+    },
+    "/Lotus/Types/Recipes/Railjack/Weapons/MissileLauncherTierABlueprint": {
+        "resultType": "/Lotus/Weapons/CrewShip/Missiles/MissleLauncherWeaponTierA",
+        "price": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/AucruxRailjackItem",
+                "ItemCount": 3
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/IsosRailjackItem",
+                "ItemCount": 150
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
+                "ItemCount": 4000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/PustrelsRailjackItem",
+                "ItemCount": 3000
+            }
+        ]
+    },
+    "/Lotus/Types/Recipes/Railjack/Weapons/MissileLauncherTierBBlueprint": {
+        "resultType": "/Lotus/Weapons/CrewShip/Missiles/MissleLauncherWeaponTierB",
+        "price": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/BracoidRailjackItem",
+                "ItemCount": 5
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
+                "ItemCount": 250
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
+                "ItemCount": 6000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/PustrelsRailjackItem",
+                "ItemCount": 5000
+            }
+        ]
+    },
+    "/Lotus/Types/Recipes/Railjack/Weapons/MissileLauncherTierCBlueprint": {
+        "resultType": "/Lotus/Weapons/CrewShip/Missiles/MissleLauncherWeaponTierC",
+        "price": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
+                "ItemCount": 10
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/TrachonsRailjackItem",
+                "ItemCount": 450
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
+                "ItemCount": 7500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
+                "ItemCount": 6500
+            }
+        ]
+    },
+    "/Lotus/Types/Recipes/Railjack/Weapons/MultiMissileLauncherBlueprint": {
+        "resultType": "/Lotus/Weapons/CrewShip/Missiles/MultiMissileLauncherWeapon",
+        "price": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
+                "ItemCount": 10
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/TrachonsRailjackItem",
+                "ItemCount": 450
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
+                "ItemCount": 7500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
+                "ItemCount": 6500
+            }
+        ]
+    },
+    "/Lotus/Types/Recipes/Railjack/Weapons/MultiMissileLauncherTierABlueprint": {
+        "resultType": "/Lotus/Weapons/CrewShip/Missiles/MultiMissileLauncherWeaponTierA",
+        "price": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/AucruxRailjackItem",
+                "ItemCount": 3
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/IsosRailjackItem",
+                "ItemCount": 150
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
+                "ItemCount": 4000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/PustrelsRailjackItem",
+                "ItemCount": 3000
+            }
+        ]
+    },
+    "/Lotus/Types/Recipes/Railjack/Weapons/MultiMissileLauncherTierBBlueprint": {
+        "resultType": "/Lotus/Weapons/CrewShip/Missiles/MultiMissileLauncherWeaponTierB",
+        "price": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/BracoidRailjackItem",
+                "ItemCount": 5
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
+                "ItemCount": 250
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
+                "ItemCount": 6000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/PustrelsRailjackItem",
+                "ItemCount": 5000
+            }
+        ]
+    },
+    "/Lotus/Types/Recipes/Railjack/Weapons/MultiMissileLauncherTierCBlueprint": {
+        "resultType": "/Lotus/Weapons/CrewShip/Missiles/MultiMissileLauncherWeaponTierC",
+        "price": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
+                "ItemCount": 10
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/TrachonsRailjackItem",
+                "ItemCount": 450
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
+                "ItemCount": 7500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
+                "ItemCount": 6500
+            }
+        ]
+    },
+    "/Lotus/Types/Recipes/Railjack/Weapons/PulseLaserABlueprint": {
+        "resultType": "/Lotus/Weapons/CrewShip/Laser/PulseLaser/PulseLaserTierA",
+        "price": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/NullstonesRailjackItem",
+                "ItemCount": 1
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/IsosRailjackItem",
+                "ItemCount": 75
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
+                "ItemCount": 2500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/PustrelsRailjackItem",
+                "ItemCount": 1500
+            }
+        ]
+    },
+    "/Lotus/Types/Recipes/Railjack/Weapons/PulseLaserBBlueprint": {
+        "resultType": "/Lotus/Weapons/CrewShip/Laser/PulseLaser/PulseLaserTierB",
+        "price": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/BracoidRailjackItem",
+                "ItemCount": 3
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/AsteriteRailjackItem",
+                "ItemCount": 150
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CopernicsRailjackItem",
+                "ItemCount": 4000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
+                "ItemCount": 3000
+            }
+        ]
+    },
+    "/Lotus/Types/Recipes/Railjack/Weapons/PulseLaserBlueprint": {
+        "resultType": "/Lotus/Weapons/CrewShip/Laser/PulseLaser/PulseLaserTierA",
+        "price": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/NullstonesRailjackItem",
+                "ItemCount": 1
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/IsosRailjackItem",
+                "ItemCount": 75
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
+                "ItemCount": 2500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/PustrelsRailjackItem",
+                "ItemCount": 1500
+            }
+        ]
+    },
+    "/Lotus/Types/Recipes/Railjack/Weapons/PulseLaserCBlueprint": {
+        "resultType": "/Lotus/Weapons/CrewShip/Laser/PulseLaser/PulseLaserTierC",
+        "price": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
+                "ItemCount": 7
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/TrachonsRailjackItem",
+                "ItemCount": 300
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
+                "ItemCount": 6000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CopernicsRailjackItem",
+                "ItemCount": 5000
+            }
+        ]
+    },
+    "/Lotus/Types/Recipes/Railjack/Weapons/RailjackBeamWeaponABlueprint": {
+        "resultType": "/Lotus/Weapons/CrewShip/Laser/Beam/RailJackBeamWeaponTierA",
+        "price": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/NullstonesRailjackItem",
+                "ItemCount": 1
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/IsosRailjackItem",
+                "ItemCount": 75
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
+                "ItemCount": 2500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/PustrelsRailjackItem",
+                "ItemCount": 1500
+            }
+        ]
+    },
+    "/Lotus/Types/Recipes/Railjack/Weapons/RailjackBeamWeaponBBlueprint": {
+        "resultType": "/Lotus/Weapons/CrewShip/Laser/Beam/RailJackBeamWeaponTierB",
+        "price": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/BracoidRailjackItem",
+                "ItemCount": 3
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/AsteriteRailjackItem",
+                "ItemCount": 150
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CopernicsRailjackItem",
+                "ItemCount": 4000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
+                "ItemCount": 3000
+            }
+        ]
+    },
+    "/Lotus/Types/Recipes/Railjack/Weapons/RailjackBeamWeaponBlueprint": {
+        "resultType": "/Lotus/Weapons/CrewShip/Laser/Beam/RailJackBeamWeapon",
+        "price": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/NullstonesRailjackItem",
+                "ItemCount": 1
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/IsosRailjackItem",
+                "ItemCount": 75
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
+                "ItemCount": 2500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/PustrelsRailjackItem",
+                "ItemCount": 1500
+            }
+        ]
+    },
+    "/Lotus/Types/Recipes/Railjack/Weapons/RailjackBeamWeaponCBlueprint": {
+        "resultType": "/Lotus/Weapons/CrewShip/Laser/Beam/RailJackBeamWeaponTierC",
+        "price": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
+                "ItemCount": 7
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/TrachonsRailjackItem",
+                "ItemCount": 300
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
+                "ItemCount": 6000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/RailjackMiscItems/CopernicsRailjackItem",
+                "ItemCount": 5000
+            }
+        ]
+    }
+}

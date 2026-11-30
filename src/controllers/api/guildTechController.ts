@@ -4,6 +4,8 @@ import {
     getGuildForRequestEx,
     getGuildVault,
     hasAccessToDojo,
+    applyTechProjectContribution,
+    getTechProjectReqsForClient,
     hasGuildPermission,
     processCompletedGuildTechProject,
     processFundedGuildTechProject,
@@ -12,7 +14,8 @@ import {
     scaleRequiredCount,
     setGuildTechLogState
 } from "../../services/guildService.ts";
-import { ExportDojoRecipes, ExportRailjackWeapons } from "warframe-public-export-plus";
+import { ExportRailjackWeapons } from "warframe-public-export-plus";
+import { getDojoFabrication, getDojoResearch, getLatestDojoResearch } from "../../services/itemDataService.ts";
 import { getAccountForRequest, getBuildVersion } from "../../services/loginService.ts";
 import {
     addCrewShipWeaponSkin,
@@ -54,8 +57,7 @@ export const guildTechController: RequestHandler = async (req, res) => {
             for (const project of guild.TechProjects) {
                 const techProject: ITechProjectClient = {
                     ItemType: project.ItemType,
-                    ReqCredits: project.ReqCredits,
-                    ReqItems: project.ReqItems,
+                    ...getTechProjectReqsForClient(project, buildVersion, guild.Tier),
                     State: project.State
                 };
                 if (project.CompletionDate) {
@@ -86,7 +88,7 @@ export const guildTechController: RequestHandler = async (req, res) => {
             const recipeType: string = (data.RecipeType ??
                 data.ResearchId ??
                 (req.query.researchId as string | undefined))!;
-            const recipe = ExportDojoRecipes.research[recipeType];
+            const recipe = getLatestDojoResearch(recipeType)!;
             guild.TechProjects ??= [];
             if (!guild.TechProjects.find(x => x.ItemType == recipeType)) {
                 const techProject =
@@ -122,7 +124,7 @@ export const guildTechController: RequestHandler = async (req, res) => {
                 "CrewShipSalvagedWeaponSkins",
                 "PersonalTechProjects"
             );
-            const recipe = ExportDojoRecipes.research[data.RecipeType!];
+            const recipe = getLatestDojoResearch(data.RecipeType!)!;
             if (data.TechProductCategory) {
                 if (
                     data.TechProductCategory != "CrewShipWeapons" &&
@@ -151,7 +153,10 @@ export const guildTechController: RequestHandler = async (req, res) => {
             res.json({
                 isPersonal: true,
                 action: "Start",
-                personalTech: techProject.toJSON()
+                personalTech: {
+                    ...techProject.toJSON(),
+                    ...getTechProjectReqsForClient(techProject, getBuildVersion(req, account))
+                }
             });
         }
     } else if (data.Action == "Contribute") {
@@ -167,13 +172,16 @@ export const guildTechController: RequestHandler = async (req, res) => {
                 "MiscItems"
             );
             const techProject = inventory.PersonalTechProjects.id(data.ResearchId!)!;
+            const buildVersion = getBuildVersion(req, account);
+            const reqs = getTechProjectReqsForClient(techProject, buildVersion);
+            const reqsBefore = structuredClone(reqs);
 
-            techProject.ReqCredits -= data.RegularCredits;
+            reqs.ReqCredits -= data.RegularCredits;
             const inventoryChanges: IInventoryChanges = updateCredits(inventory, data.RegularCredits);
 
             const miscItemChanges = [];
             for (const miscItem of data.MiscItems) {
-                const reqItem = techProject.ReqItems.find(x => x.ItemType == miscItem.ItemType);
+                const reqItem = reqs.ReqItems.find(x => x.ItemType == miscItem.ItemType);
                 if (reqItem) {
                     if (miscItem.ItemCount > reqItem.ItemCount) {
                         miscItem.ItemCount = reqItem.ItemCount;
@@ -187,12 +195,13 @@ export const guildTechController: RequestHandler = async (req, res) => {
             }
             addMiscItems(inventory, miscItemChanges);
             inventoryChanges.MiscItems = miscItemChanges;
+            applyTechProjectContribution(techProject, reqsBefore, reqs, buildVersion);
 
             techProject.HasContributions = true;
 
             if (techProject.ReqCredits == 0 && !techProject.ReqItems.find(x => x.ItemCount > 0)) {
                 techProject.State = 1;
-                const recipe = ExportDojoRecipes.research[techProject.ItemType];
+                const recipe = getLatestDojoResearch(techProject.ItemType)!;
                 techProject.CompletionDate = new Date(Date.now() + recipe.time * 1000);
             }
 
@@ -225,26 +234,29 @@ export const guildTechController: RequestHandler = async (req, res) => {
                 data.ResearchId ??
                 (req.query.researchId as string | undefined))!;
             const techProject = guild.TechProjects!.find(x => x.ItemType == recipeType)!;
+            const buildVersion = getBuildVersion(req, account);
+            const reqs = getTechProjectReqsForClient(techProject, buildVersion, guild.Tier);
+            const reqsBefore = structuredClone(reqs);
 
             if (data.VaultCredits) {
-                if (data.VaultCredits > techProject.ReqCredits) {
-                    data.VaultCredits = techProject.ReqCredits;
+                if (data.VaultCredits > reqs.ReqCredits) {
+                    data.VaultCredits = reqs.ReqCredits;
                 }
-                techProject.ReqCredits -= data.VaultCredits;
+                reqs.ReqCredits -= data.VaultCredits;
                 guild.VaultRegularCredits! -= data.VaultCredits;
             }
 
-            if (data.RegularCredits > techProject.ReqCredits) {
-                data.RegularCredits = techProject.ReqCredits;
+            if (data.RegularCredits > reqs.ReqCredits) {
+                data.RegularCredits = reqs.ReqCredits;
             }
-            techProject.ReqCredits -= data.RegularCredits;
+            reqs.ReqCredits -= data.RegularCredits;
 
             guildMember.RegularCreditsContributed ??= 0;
             guildMember.RegularCreditsContributed += data.RegularCredits;
 
             if (data.VaultMiscItems?.length) {
                 for (const miscItem of data.VaultMiscItems) {
-                    const reqItem = techProject.ReqItems.find(x => x.ItemType == miscItem.ItemType);
+                    const reqItem = reqs.ReqItems.find(x => x.ItemType == miscItem.ItemType);
                     if (reqItem) {
                         if (miscItem.ItemCount > reqItem.ItemCount) {
                             miscItem.ItemCount = reqItem.ItemCount;
@@ -259,7 +271,7 @@ export const guildTechController: RequestHandler = async (req, res) => {
 
             const miscItemChanges = [];
             for (const miscItem of data.MiscItems) {
-                const reqItem = techProject.ReqItems.find(x => x.ItemType == miscItem.ItemType);
+                const reqItem = reqs.ReqItems.find(x => x.ItemType == miscItem.ItemType);
                 if (reqItem) {
                     if (miscItem.ItemCount > reqItem.ItemCount) {
                         miscItem.ItemCount = reqItem.ItemCount;
@@ -276,12 +288,12 @@ export const guildTechController: RequestHandler = async (req, res) => {
             addMiscItems(inventory, miscItemChanges);
             const inventoryChanges: IInventoryChanges = updateCredits(inventory, data.RegularCredits);
             inventoryChanges.MiscItems = miscItemChanges;
+            applyTechProjectContribution(techProject, reqsBefore, reqs, buildVersion, guild.Tier);
 
             // Check if research is fully funded now.
             await processGuildTechProjectContributionsUpdate(guild, techProject);
 
             await Promise.all([guild.save(), inventory.save(), guildMember.save()]);
-            const buildVersion = getBuildVersion(req, account);
             res.json({
                 InventoryChanges: inventoryChanges,
                 Vault: await getGuildVault(guild, buildVersion)
@@ -318,7 +330,10 @@ export const guildTechController: RequestHandler = async (req, res) => {
                 }
             ];
             addRecipes(inventory, recipeChanges);
-            const currencyChanges = updateCredits(inventory, ExportDojoRecipes.research[recipeType].replicatePrice);
+            const currencyChanges = updateCredits(
+                inventory,
+                getDojoResearch(recipeType, getBuildVersion(req, account))!.replicatePrice
+            );
             await inventory.save();
             // Not a mistake: This response uses `inventoryChanges` instead of `InventoryChanges`.
             res.json({
@@ -350,7 +365,7 @@ export const guildTechController: RequestHandler = async (req, res) => {
             res.status(400).send("-1").end();
             return;
         }
-        const recipe = ExportDojoRecipes.fabrications[data.RecipeType!];
+        const recipe = getDojoFabrication(data.RecipeType!, getBuildVersion(req, account))!;
         const inventoryChanges: IInventoryChanges = updateCredits(inventory, recipe.price);
         inventoryChanges.MiscItems = recipe.ingredients.map(x => ({
             ItemType: x.ItemType,
@@ -400,12 +415,14 @@ export const guildTechController: RequestHandler = async (req, res) => {
         const personalTechProject = inventory.PersonalTechProjects[personalTechProjectIndex];
         inventory.PersonalTechProjects.splice(personalTechProjectIndex, 1);
 
-        const meta = ExportDojoRecipes.research[personalTechProject.ItemType];
-        const contributedCredits = meta.price - personalTechProject.ReqCredits;
+        const buildVersion = getBuildVersion(req, account);
+        const meta = getDojoResearch(personalTechProject.ItemType, buildVersion)!;
+        const reqs = getTechProjectReqsForClient(personalTechProject, buildVersion);
+        const contributedCredits = meta.price - reqs.ReqCredits;
         const inventoryChanges = updateCredits(inventory, contributedCredits * -1);
         inventoryChanges.MiscItems = [];
         for (const ingredient of meta.ingredients) {
-            const reqItem = personalTechProject.ReqItems.find(x => x.ItemType == ingredient.ItemType);
+            const reqItem = reqs.ReqItems.find(x => x.ItemType == ingredient.ItemType);
             if (reqItem) {
                 const contributedItems = ingredient.ItemCount - reqItem.ItemCount;
                 inventoryChanges.MiscItems.push({
@@ -501,10 +518,11 @@ interface IGuildTechContributeRequest {
 }
 
 const isPersonalResearch = (uniqueName: string): boolean | null => {
-    if (!(uniqueName in ExportDojoRecipes.research)) {
+    const recipe = getDojoResearch(uniqueName);
+    if (!recipe) {
         return null;
     }
-    return !!ExportDojoRecipes.research[uniqueName].resultType;
+    return !!recipe.resultType;
 };
 
 const getSalvageCategory = (

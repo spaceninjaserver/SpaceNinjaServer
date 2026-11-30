@@ -1,0 +1,4109 @@
+{
+    "/Lotus/Types/Game/SolarRails/BasicSolarRailBlueprint": {
+        "price": 1000000,
+        "time": 86400,
+        "skipTimePrice": 0,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 60000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 75000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Forma",
+                "ItemCount": 50
+            }
+        ],
+        "guildXpValue": 5000
+    },
+    "/Lotus/Types/Game/SpectreArmies/BronzeSpectreArmyBlueprint": {
+        "price": 1000000,
+        "time": 259200,
+        "skipTimePrice": 0,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 500000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 500000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 500000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Forma",
+                "ItemCount": 50
+            }
+        ],
+        "guildXpValue": 3000
+    },
+    "/Lotus/Types/Game/SpectreArmies/GoldSpectreArmyBlueprint": {
+        "price": 1500000,
+        "time": 259200,
+        "skipTimePrice": 0,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 60000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 75000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Forma",
+                "ItemCount": 50
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Types/Game/SpectreArmies/SilverSpectreArmyBlueprint"
+    },
+    "/Lotus/Types/Game/SpectreArmies/PlatinumSpectreArmyBlueprint": {
+        "price": 2000000,
+        "time": 259200,
+        "skipTimePrice": 0,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 600000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 75000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/ArgonCrystal",
+                "ItemCount": 50
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Types/Game/SpectreArmies/GoldSpectreArmyBlueprint"
+    },
+    "/Lotus/Types/Game/SpectreArmies/SilverSpectreArmyBlueprint": {
+        "price": 1000000,
+        "time": 259200,
+        "skipTimePrice": 0,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 60000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 750000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/ArgonCrystal",
+                "ItemCount": 50
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Types/Game/SpectreArmies/BronzeSpectreArmyBlueprint"
+    },
+    "/Lotus/Types/Items/RelayRebuild/PhaseOneClanItemBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Gallium",
+                "ItemCount": 100
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 5000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 30000
+            }
+        ],
+        "guildXpValue": 3000
+    },
+    "/Lotus/Types/Items/RelayRebuild/PhaseThreeClanItemBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Gallium",
+                "ItemCount": 100
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 5000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 30000
+            }
+        ],
+        "guildXpValue": 3000
+    },
+    "/Lotus/Types/Items/RelayRebuild/PhaseTwoClanItemBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Gallium",
+                "ItemCount": 100
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 5000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 30000
+            }
+        ],
+        "guildXpValue": 3000
+    },
+    "/Lotus/Types/Items/Research/BioComponentBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/BioFragment",
+                "ItemCount": 500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 15000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 10000
+            }
+        ],
+        "guildXpValue": 2000
+    },
+    "/Lotus/Types/Items/Research/ChemComponentBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/ChemFragment",
+                "ItemCount": 500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 25000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 10000
+            }
+        ],
+        "guildXpValue": 2000
+    },
+    "/Lotus/Types/Items/Research/DojoColors/DojoColorEarthA": {
+        "price": 1000000,
+        "time": 129600,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/DojoColors/GenericDojoColorPigment",
+                "ItemCount": 25000
+            }
+        ],
+        "guildXpValue": 1000
+    },
+    "/Lotus/Types/Items/Research/DojoColors/DojoColorEarthB": {
+        "price": 1000000,
+        "time": 129600,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/DojoColors/GenericDojoColorPigment",
+                "ItemCount": 45000
+            }
+        ],
+        "guildXpValue": 1000
+    },
+    "/Lotus/Types/Items/Research/DojoColors/DojoColorEarthC": {
+        "price": 1000000,
+        "time": 129600,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/DojoColors/GenericDojoColorPigment",
+                "ItemCount": 35000
+            }
+        ],
+        "guildXpValue": 1000
+    },
+    "/Lotus/Types/Items/Research/DojoColors/DojoColorEarthD": {
+        "price": 1000000,
+        "time": 129600,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/DojoColors/GenericDojoColorPigment",
+                "ItemCount": 50000
+            }
+        ],
+        "guildXpValue": 1000
+    },
+    "/Lotus/Types/Items/Research/DojoColors/DojoColorEarthE": {
+        "price": 1000000,
+        "time": 129600,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/DojoColors/GenericDojoColorPigment",
+                "ItemCount": 1000
+            }
+        ],
+        "guildXpValue": 1000
+    },
+    "/Lotus/Types/Items/Research/DojoColors/DojoColorFallDojoA": {
+        "price": 1000000,
+        "time": 129600,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/DojoColors/GenericDojoColorPigment",
+                "ItemCount": 15000
+            }
+        ],
+        "guildXpValue": 1000
+    },
+    "/Lotus/Types/Items/Research/DojoColors/DojoColorFallDojoB": {
+        "price": 1000000,
+        "time": 129600,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/DojoColors/GenericDojoColorPigment",
+                "ItemCount": 20000
+            }
+        ],
+        "guildXpValue": 1000
+    },
+    "/Lotus/Types/Items/Research/DojoColors/DojoColorFallDojoC": {
+        "price": 1000000,
+        "time": 129600,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/DojoColors/GenericDojoColorPigment",
+                "ItemCount": 30000
+            }
+        ],
+        "guildXpValue": 1000
+    },
+    "/Lotus/Types/Items/Research/DojoColors/DojoColorFallDojoD": {
+        "price": 1000000,
+        "time": 129600,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/DojoColors/GenericDojoColorPigment",
+                "ItemCount": 500
+            }
+        ],
+        "guildXpValue": 1000
+    },
+    "/Lotus/Types/Items/Research/DojoColors/DojoColorFallDojoE": {
+        "price": 1000000,
+        "time": 129600,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/DojoColors/GenericDojoColorPigment",
+                "ItemCount": 55000
+            }
+        ],
+        "guildXpValue": 1000
+    },
+    "/Lotus/Types/Items/Research/DojoColors/DojoColorIcePlanetA": {
+        "price": 1000000,
+        "time": 129600,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/DojoColors/GenericDojoColorPigment",
+                "ItemCount": 20000
+            }
+        ],
+        "guildXpValue": 1000
+    },
+    "/Lotus/Types/Items/Research/DojoColors/DojoColorIcePlanetB": {
+        "price": 1000000,
+        "time": 129600,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/DojoColors/GenericDojoColorPigment",
+                "ItemCount": 5000
+            }
+        ],
+        "guildXpValue": 1000
+    },
+    "/Lotus/Types/Items/Research/DojoColors/DojoColorIcePlanetC": {
+        "price": 1000000,
+        "time": 129600,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/DojoColors/GenericDojoColorPigment",
+                "ItemCount": 35000
+            }
+        ],
+        "guildXpValue": 1000
+    },
+    "/Lotus/Types/Items/Research/DojoColors/DojoColorIcePlanetD": {
+        "price": 1000000,
+        "time": 129600,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/DojoColors/GenericDojoColorPigment",
+                "ItemCount": 1000
+            }
+        ],
+        "guildXpValue": 1000
+    },
+    "/Lotus/Types/Items/Research/DojoColors/DojoColorIcePlanetE": {
+        "price": 1000000,
+        "time": 129600,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/DojoColors/GenericDojoColorPigment",
+                "ItemCount": 25000
+            }
+        ],
+        "guildXpValue": 1000
+    },
+    "/Lotus/Types/Items/Research/DojoColors/DojoColorInfestedA": {
+        "price": 1000000,
+        "time": 129600,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/DojoColors/GenericDojoColorPigment",
+                "ItemCount": 1000
+            }
+        ],
+        "guildXpValue": 1000
+    },
+    "/Lotus/Types/Items/Research/DojoColors/DojoColorInfestedB": {
+        "price": 1000000,
+        "time": 129600,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/DojoColors/GenericDojoColorPigment",
+                "ItemCount": 15000
+            }
+        ],
+        "guildXpValue": 1000
+    },
+    "/Lotus/Types/Items/Research/DojoColors/DojoColorInfestedC": {
+        "price": 1000000,
+        "time": 129600,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/DojoColors/GenericDojoColorPigment",
+                "ItemCount": 40000
+            }
+        ],
+        "guildXpValue": 1000
+    },
+    "/Lotus/Types/Items/Research/DojoColors/DojoColorInfestedD": {
+        "price": 1000000,
+        "time": 129600,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/DojoColors/GenericDojoColorPigment",
+                "ItemCount": 18000
+            }
+        ],
+        "guildXpValue": 1000
+    },
+    "/Lotus/Types/Items/Research/DojoColors/DojoColorInfestedE": {
+        "price": 1000000,
+        "time": 129600,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/DojoColors/GenericDojoColorPigment",
+                "ItemCount": 55000
+            }
+        ],
+        "guildXpValue": 1000
+    },
+    "/Lotus/Types/Items/Research/DojoColors/DojoColorMarsAttacksA": {
+        "price": 1000000,
+        "time": 129600,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/DojoColors/GenericDojoColorPigment",
+                "ItemCount": 2000
+            }
+        ],
+        "guildXpValue": 1000
+    },
+    "/Lotus/Types/Items/Research/DojoColors/DojoColorMarsAttacksB": {
+        "price": 1000000,
+        "time": 129600,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/DojoColors/GenericDojoColorPigment",
+                "ItemCount": 48000
+            }
+        ],
+        "guildXpValue": 1000
+    },
+    "/Lotus/Types/Items/Research/DojoColors/DojoColorMarsAttacksC": {
+        "price": 1000000,
+        "time": 129600,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/DojoColors/GenericDojoColorPigment",
+                "ItemCount": 22000
+            }
+        ],
+        "guildXpValue": 1000
+    },
+    "/Lotus/Types/Items/Research/DojoColors/DojoColorMarsAttacksD": {
+        "price": 1000000,
+        "time": 129600,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/DojoColors/GenericDojoColorPigment",
+                "ItemCount": 42000
+            }
+        ],
+        "guildXpValue": 1000
+    },
+    "/Lotus/Types/Items/Research/DojoColors/DojoColorMarsAttacksE": {
+        "price": 1000000,
+        "time": 129600,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/DojoColors/GenericDojoColorPigment",
+                "ItemCount": 30000
+            }
+        ],
+        "guildXpValue": 1000
+    },
+    "/Lotus/Types/Items/Research/EnergyComponentBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/EnergyFragment",
+                "ItemCount": 500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 20000
+            }
+        ],
+        "guildXpValue": 2000
+    },
+    "/Lotus/Types/Items/ShipFeatureItems/EidolonArchwingFoundryUpgradeFeatureBlueprint": {
+        "price": 2000000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Tellurium",
+                "ItemCount": 200
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 500000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Cryotic",
+                "ItemCount": 80000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/OxiumAlloy",
+                "ItemCount": 60000
+            }
+        ],
+        "guildXpValue": 6000
+    },
+    "/Lotus/Types/Items/ShipFeatureItems/FoundryVesselUpgradeFeatureBlueprint": {
+        "price": 2000000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Morphic",
+                "ItemCount": 200
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 500000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 160000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 600000
+            }
+        ],
+        "guildXpValue": 6000
+    },
+    "/Lotus/Types/Items/ShipFeatureItems/GeneticFoundryCatbrowUpgradeFeatureBlueprint": {
+        "price": 2000000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Neurode",
+                "ItemCount": 200
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 600000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Cryotic",
+                "ItemCount": 90000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 55000
+            }
+        ],
+        "guildXpValue": 6000
+    },
+    "/Lotus/Types/Items/ShipFeatureItems/GeneticFoundryUpgradeFeatureBlueprint": {
+        "price": 2000000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Tellurium",
+                "ItemCount": 200
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 500000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Cryotic",
+                "ItemCount": 80000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/OxiumAlloy",
+                "ItemCount": 60000
+            }
+        ],
+        "guildXpValue": 6000
+    },
+    "/Lotus/Types/Recipes/ArchwingRecipes/DemolitionArchwing/DemolitionArchwingBlueprint": {
+        "price": 1000000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Gallium",
+                "ItemCount": 200
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/Research/BioComponent",
+                "ItemCount": 25
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/Research/ChemComponent",
+                "ItemCount": 25
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/Research/EnergyComponent",
+                "ItemCount": 25
+            }
+        ],
+        "guildXpValue": 3000
+    },
+    "/Lotus/Types/Recipes/ArchwingRecipes/DemolitionArchwing/DemolitionArchwingChassisBlueprint": {
+        "price": 1000000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/ChemComponent",
+                "ItemCount": 25
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 565000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 450000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Tellurium",
+                "ItemCount": 100
+            }
+        ],
+        "guildXpValue": 1500,
+        "techPrereq": "/Lotus/Types/Recipes/ArchwingRecipes/DemolitionArchwing/DemolitionArchwingBlueprint"
+    },
+    "/Lotus/Types/Recipes/ArchwingRecipes/DemolitionArchwing/DemolitionArchwingSystemsBlueprint": {
+        "price": 1000000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/BioComponent",
+                "ItemCount": 1
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 620000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 115000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Tellurium",
+                "ItemCount": 100
+            }
+        ],
+        "guildXpValue": 1500,
+        "techPrereq": "/Lotus/Types/Recipes/ArchwingRecipes/DemolitionArchwing/DemolitionArchwingBlueprint"
+    },
+    "/Lotus/Types/Recipes/ArchwingRecipes/DemolitionArchwing/DemolitionArchwingWingsBlueprint": {
+        "price": 1000000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/EnergyComponent",
+                "ItemCount": 25
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Cryotic",
+                "ItemCount": 645000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 1250000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Tellurium",
+                "ItemCount": 100
+            }
+        ],
+        "guildXpValue": 1500,
+        "techPrereq": "/Lotus/Types/Recipes/ArchwingRecipes/DemolitionArchwing/DemolitionArchwingBlueprint"
+    },
+    "/Lotus/Types/Recipes/ArchwingRecipes/StealthArchwing/StealthArchwingBlueprint": {
+        "price": 1000000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Tellurium",
+                "ItemCount": 200
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/Research/BioComponent",
+                "ItemCount": 25
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/Research/ChemComponent",
+                "ItemCount": 25
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/Research/EnergyComponent",
+                "ItemCount": 25
+            }
+        ],
+        "guildXpValue": 3000
+    },
+    "/Lotus/Types/Recipes/ArchwingRecipes/StealthArchwing/StealthArchwingChassisBlueprint": {
+        "price": 400000,
+        "time": 129600,
+        "skipTimePrice": 400,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/ChemComponent",
+                "ItemCount": 25
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 550000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/OxiumAlloy",
+                "ItemCount": 25000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Tellurium",
+                "ItemCount": 100
+            }
+        ],
+        "guildXpValue": 1500,
+        "techPrereq": "/Lotus/Types/Recipes/ArchwingRecipes/StealthArchwing/StealthArchwingBlueprint"
+    },
+    "/Lotus/Types/Recipes/ArchwingRecipes/StealthArchwing/StealthArchwingSystemsBlueprint": {
+        "price": 550000,
+        "time": 129600,
+        "skipTimePrice": 400,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/BioComponent",
+                "ItemCount": 25
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 7250000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/OxiumAlloy",
+                "ItemCount": 375000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Tellurium",
+                "ItemCount": 100
+            }
+        ],
+        "guildXpValue": 1500,
+        "techPrereq": "/Lotus/Types/Recipes/ArchwingRecipes/StealthArchwing/StealthArchwingBlueprint"
+    },
+    "/Lotus/Types/Recipes/ArchwingRecipes/StealthArchwing/StealthArchwingWingsBlueprint": {
+        "price": 450000,
+        "time": 129600,
+        "skipTimePrice": 400,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/EnergyComponent",
+                "ItemCount": 25
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/OxiumAlloy",
+                "ItemCount": 375000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 640000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Tellurium",
+                "ItemCount": 100
+            }
+        ],
+        "guildXpValue": 1500,
+        "techPrereq": "/Lotus/Types/Recipes/ArchwingRecipes/StealthArchwing/StealthArchwingBlueprint"
+    },
+    "/Lotus/Types/Recipes/ArchwingRecipes/SupportArchwing/SupportArchwingBlueprint": {
+        "price": 1000000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Alertium",
+                "ItemCount": 200
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/Research/BioComponent",
+                "ItemCount": 25
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/Research/ChemComponent",
+                "ItemCount": 25
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/Research/EnergyComponent",
+                "ItemCount": 25
+            }
+        ],
+        "guildXpValue": 3000
+    },
+    "/Lotus/Types/Recipes/ArchwingRecipes/SupportArchwing/SupportArchwingChassisBlueprint": {
+        "price": 1000000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/ChemComponent",
+                "ItemCount": 25
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 620000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Cryotic",
+                "ItemCount": 125000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Tellurium",
+                "ItemCount": 100
+            }
+        ],
+        "guildXpValue": 1500,
+        "techPrereq": "/Lotus/Types/Recipes/ArchwingRecipes/SupportArchwing/SupportArchwingBlueprint"
+    },
+    "/Lotus/Types/Recipes/ArchwingRecipes/SupportArchwing/SupportArchwingSystemsBlueprint": {
+        "price": 1000000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/BioComponent",
+                "ItemCount": 25
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 565000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/OxiumAlloy",
+                "ItemCount": 220000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Tellurium",
+                "ItemCount": 100
+            }
+        ],
+        "guildXpValue": 1500,
+        "techPrereq": "/Lotus/Types/Recipes/ArchwingRecipes/SupportArchwing/SupportArchwingBlueprint"
+    },
+    "/Lotus/Types/Recipes/ArchwingRecipes/SupportArchwing/SupportArchwingWingsBlueprint": {
+        "price": 1000000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/EnergyComponent",
+                "ItemCount": 25
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 725000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 135000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Tellurium",
+                "ItemCount": 100
+            }
+        ],
+        "guildXpValue": 1500,
+        "techPrereq": "/Lotus/Types/Recipes/ArchwingRecipes/SupportArchwing/SupportArchwingBlueprint"
+    },
+    "/Lotus/Types/Recipes/EidolonRecipes/InfestedEventClanIngredientBlueprint": {
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 100,
+        "replicatePrice": 5000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Neurode",
+                "ItemCount": 1400
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 1150000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 2150000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 1950000
+            }
+        ],
+        "guildXpValue": 2000
+    },
+    "/Lotus/Types/Recipes/WarframeRecipes/BansheeBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 35000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/BioComponent",
+                "ItemCount": 25
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/Research/ChemComponent",
+                "ItemCount": 25
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/Research/EnergyComponent",
+                "ItemCount": 25
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/OrokinCell",
+                "ItemCount": 50
+            }
+        ],
+        "guildXpValue": 5000
+    },
+    "/Lotus/Types/Recipes/WarframeRecipes/BansheeChassisBlueprint": {
+        "price": 1000000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/BioComponent",
+                "ItemCount": 25
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/ControlModule",
+                "ItemCount": 100
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 100000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 50000
+            }
+        ],
+        "guildXpValue": 1500,
+        "techPrereq": "/Lotus/Types/Recipes/WarframeRecipes/BansheeBlueprint"
+    },
+    "/Lotus/Types/Recipes/WarframeRecipes/BansheeHelmetBlueprint": {
+        "price": 1000000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/ChemComponent",
+                "ItemCount": 25
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/NeuralSensor",
+                "ItemCount": 100
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 100000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 50000
+            }
+        ],
+        "guildXpValue": 1500,
+        "techPrereq": "/Lotus/Types/Recipes/WarframeRecipes/BansheeBlueprint"
+    },
+    "/Lotus/Types/Recipes/WarframeRecipes/BansheeSystemsBlueprint": {
+        "price": 1000000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/EnergyComponent",
+                "ItemCount": 25
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Morphic",
+                "ItemCount": 100
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 100000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 50000
+            }
+        ],
+        "guildXpValue": 1500,
+        "techPrereq": "/Lotus/Types/Recipes/WarframeRecipes/BansheeBlueprint"
+    },
+    "/Lotus/Types/Recipes/WarframeRecipes/NezhaBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 35000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/BioComponent",
+                "ItemCount": 25
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/Research/ChemComponent",
+                "ItemCount": 25
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/Research/EnergyComponent",
+                "ItemCount": 25
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/OrokinCell",
+                "ItemCount": 50
+            }
+        ],
+        "guildXpValue": 5000
+    },
+    "/Lotus/Types/Recipes/WarframeRecipes/NezhaChassisBlueprint": {
+        "price": 1000000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/BioComponent",
+                "ItemCount": 25
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/NeuralSensor",
+                "ItemCount": 100
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 100000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 50000
+            }
+        ],
+        "guildXpValue": 1500,
+        "techPrereq": "/Lotus/Types/Recipes/WarframeRecipes/NezhaBlueprint"
+    },
+    "/Lotus/Types/Recipes/WarframeRecipes/NezhaHelmetBlueprint": {
+        "price": 1000000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/ChemComponent",
+                "ItemCount": 25
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Neurode",
+                "ItemCount": 100
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 100000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 50000
+            }
+        ],
+        "guildXpValue": 1500,
+        "techPrereq": "/Lotus/Types/Recipes/WarframeRecipes/NezhaBlueprint"
+    },
+    "/Lotus/Types/Recipes/WarframeRecipes/NezhaSystemsBlueprint": {
+        "price": 1000000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/EnergyComponent",
+                "ItemCount": 25
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Gallium",
+                "ItemCount": 100
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 100000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Cryotic",
+                "ItemCount": 50000
+            }
+        ],
+        "guildXpValue": 1500,
+        "techPrereq": "/Lotus/Types/Recipes/WarframeRecipes/NezhaBlueprint"
+    },
+    "/Lotus/Types/Recipes/WarframeRecipes/TenguBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 35000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/OxiumAlloy",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/Research/BioComponent",
+                "ItemCount": 25
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/Research/ChemComponent",
+                "ItemCount": 25
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/Research/EnergyComponent",
+                "ItemCount": 25
+            }
+        ],
+        "guildXpValue": 5000
+    },
+    "/Lotus/Types/Recipes/WarframeRecipes/TenguChassisBlueprint": {
+        "price": 1000000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/BioComponent",
+                "ItemCount": 25
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/ControlModule",
+                "ItemCount": 100
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 100000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/OxiumAlloy",
+                "ItemCount": 2000
+            }
+        ],
+        "guildXpValue": 1500,
+        "techPrereq": "/Lotus/Types/Recipes/WarframeRecipes/TenguBlueprint"
+    },
+    "/Lotus/Types/Recipes/WarframeRecipes/TenguHelmetBlueprint": {
+        "price": 1000000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/ChemComponent",
+                "ItemCount": 25
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/NeuralSensor",
+                "ItemCount": 100
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 100000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/OxiumAlloy",
+                "ItemCount": 2000
+            }
+        ],
+        "guildXpValue": 1500,
+        "techPrereq": "/Lotus/Types/Recipes/WarframeRecipes/TenguBlueprint"
+    },
+    "/Lotus/Types/Recipes/WarframeRecipes/TenguSystemsBlueprint": {
+        "price": 1000000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/EnergyComponent",
+                "ItemCount": 25
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Morphic",
+                "ItemCount": 100
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 100000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/OxiumAlloy",
+                "ItemCount": 2000
+            }
+        ],
+        "guildXpValue": 1500,
+        "techPrereq": "/Lotus/Types/Recipes/WarframeRecipes/TenguBlueprint"
+    },
+    "/Lotus/Types/Recipes/WarframeRecipes/VOLTBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 35000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/BioComponent",
+                "ItemCount": 25
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/Research/ChemComponent",
+                "ItemCount": 25
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/Research/EnergyComponent",
+                "ItemCount": 25
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/OrokinCell",
+                "ItemCount": 50
+            }
+        ],
+        "guildXpValue": 5000
+    },
+    "/Lotus/Types/Recipes/WarframeRecipes/VOLTChassisBlueprint": {
+        "price": 1000000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/BioComponent",
+                "ItemCount": 25
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/ControlModule",
+                "ItemCount": 100
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 100000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 50000
+            }
+        ],
+        "guildXpValue": 1500,
+        "techPrereq": "/Lotus/Types/Recipes/WarframeRecipes/VOLTBlueprint"
+    },
+    "/Lotus/Types/Recipes/WarframeRecipes/VOLTHelmetBlueprint": {
+        "price": 1000000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/ChemComponent",
+                "ItemCount": 25
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/NeuralSensor",
+                "ItemCount": 100
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 100000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 50000
+            }
+        ],
+        "guildXpValue": 1500,
+        "techPrereq": "/Lotus/Types/Recipes/WarframeRecipes/VOLTBlueprint"
+    },
+    "/Lotus/Types/Recipes/WarframeRecipes/VOLTSystemsBlueprint": {
+        "price": 1000000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/EnergyComponent",
+                "ItemCount": 25
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Morphic",
+                "ItemCount": 100
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 100000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 50000
+            }
+        ],
+        "guildXpValue": 1500,
+        "techPrereq": "/Lotus/Types/Recipes/WarframeRecipes/VOLTBlueprint"
+    },
+    "/Lotus/Types/Recipes/WarframeRecipes/WukongBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 35000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Alertium",
+                "ItemCount": 500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 2500000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 900000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/OrokinCell",
+                "ItemCount": 50
+            }
+        ],
+        "guildXpValue": 5000
+    },
+    "/Lotus/Types/Recipes/WarframeRecipes/WukongChassisBlueprint": {
+        "price": 1000000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Alertium",
+                "ItemCount": 300
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/ControlModule",
+                "ItemCount": 100
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 100000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 50000
+            }
+        ],
+        "guildXpValue": 1500,
+        "techPrereq": "/Lotus/Types/Recipes/WarframeRecipes/WukongBlueprint"
+    },
+    "/Lotus/Types/Recipes/WarframeRecipes/WukongHelmetBlueprint": {
+        "price": 1000000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Alertium",
+                "ItemCount": 100
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/NeuralSensor",
+                "ItemCount": 100
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 100000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 50000
+            }
+        ],
+        "guildXpValue": 1500,
+        "techPrereq": "/Lotus/Types/Recipes/WarframeRecipes/WukongBlueprint"
+    },
+    "/Lotus/Types/Recipes/WarframeRecipes/WukongSystemsBlueprint": {
+        "price": 1000000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Alertium",
+                "ItemCount": 200
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Morphic",
+                "ItemCount": 100
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 100000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 50000
+            }
+        ],
+        "guildXpValue": 1500,
+        "techPrereq": "/Lotus/Types/Recipes/WarframeRecipes/WukongBlueprint"
+    },
+    "/Lotus/Types/Recipes/Weapons/ArchRailgunBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/ControlModule",
+                "ItemCount": 100
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 5000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 25000
+            }
+        ],
+        "guildXpValue": 3000
+    },
+    "/Lotus/Types/Recipes/Weapons/ArchRocketCrossbowBlueprint": {
+        "price": 1000000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/OxiumAlloy",
+                "ItemCount": 5000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Gallium",
+                "ItemCount": 400
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 35000
+            }
+        ],
+        "guildXpValue": 3000
+    },
+    "/Lotus/Types/Recipes/Weapons/AsymetricalBowBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Neurode",
+                "ItemCount": 100
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 5000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 30000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Types/Recipes/Weapons/TennoUziBlueprint"
+    },
+    "/Lotus/Types/Recipes/Weapons/CorpusRailgunBlueprint": {
+        "price": 1000000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/EnergyFragment",
+                "ItemCount": 80000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 350000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 55000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/OxiumAlloy",
+                "ItemCount": 50000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Weapons/ClanTech/Energy/ChainLightningRifleBlueprint"
+    },
+    "/Lotus/Types/Recipes/Weapons/CrpChargeGunBlueprint": {
+        "price": 750000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/EnergyFragment",
+                "ItemCount": 9000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Gallium",
+                "ItemCount": 1500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 1500000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Weapons/ClanTech/Energy/LaserPistolBlueprint"
+    },
+    "/Lotus/Types/Recipes/Weapons/CutlassPoignardBlueprint": {
+        "price": 500000,
+        "time": 172800,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Neurode",
+                "ItemCount": 100
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 5000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 30000
+            }
+        ],
+        "guildXpValue": 3000
+    },
+    "/Lotus/Types/Recipes/Weapons/DarkSwordDaggerHybridBlueprint": {
+        "price": 1000000,
+        "time": 172800,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Tellurium",
+                "ItemCount": 100
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 80000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 6200
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/Research/BioFragment",
+                "ItemCount": 2000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Types/Recipes/Weapons/CutlassPoignardBlueprint"
+    },
+    "/Lotus/Types/Recipes/Weapons/DjinnMacheteBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Neurode",
+                "ItemCount": 200
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 5000
+            }
+        ],
+        "guildXpValue": 3000
+    },
+    "/Lotus/Types/Recipes/Weapons/DualCorpusMinigunBlueprint": {
+        "price": 800000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/EnergyFragment",
+                "ItemCount": 1000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 15000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 40000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Types/Items/Research/EnergyComponentBlueprint"
+    },
+    "/Lotus/Types/Recipes/Weapons/DualRazaBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Gallium",
+                "ItemCount": 50
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 40000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 3000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 25000
+            }
+        ],
+        "guildXpValue": 3000
+    },
+    "/Lotus/Types/Recipes/Weapons/FlowerPowerPolearmBlueprint": {
+        "price": 500000,
+        "time": 172800,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Morphic",
+                "ItemCount": 100
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/OxiumAlloy",
+                "ItemCount": 2000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 30000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Types/Recipes/Weapons/CutlassPoignardBlueprint"
+    },
+    "/Lotus/Types/Recipes/Weapons/GrineerJetPolearmBlueprint": {
+        "price": 900000,
+        "time": 345600,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/ChemFragment",
+                "ItemCount": 1500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 35000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Types/Items/Research/ChemComponentBlueprint"
+    },
+    "/Lotus/Types/Recipes/Weapons/InfestedShotgunBlueprint": {
+        "price": 750000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/BioFragment",
+                "ItemCount": 1000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 45000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 55000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 20000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Types/Items/Research/BioComponentBlueprint"
+    },
+    "/Lotus/Types/Recipes/Weapons/KatanaBlueprint": {
+        "price": 500000,
+        "time": 172800,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/ArgonCrystal",
+                "ItemCount": 25
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/OxiumAlloy",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 15000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 30000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Types/Recipes/Weapons/TennoUziBlueprint"
+    },
+    "/Lotus/Types/Recipes/Weapons/ParisScytheBlueprint": {
+        "price": 500000,
+        "time": 172800,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Gallium",
+                "ItemCount": 100
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 5000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 30000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Types/Recipes/Weapons/TennoUziBlueprint"
+    },
+    "/Lotus/Types/Recipes/Weapons/StalkerMiosBlueprint": {
+        "price": 500000,
+        "time": 172800,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Morphic",
+                "ItemCount": 100
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 60000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 8000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 45000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Types/Recipes/Weapons/CutlassPoignardBlueprint"
+    },
+    "/Lotus/Types/Recipes/Weapons/TaserStarBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/ControlModule",
+                "ItemCount": 100
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 5000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 30000
+            }
+        ],
+        "guildXpValue": 3000
+    },
+    "/Lotus/Types/Recipes/Weapons/TennoClawsBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Gallium",
+                "ItemCount": 200
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 40000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 7500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 60000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Types/Recipes/Weapons/TennoLeverActionRifleBlueprint"
+    },
+    "/Lotus/Types/Recipes/Weapons/TennoHandShotgunBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/ControlModule",
+                "ItemCount": 100
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 5000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 30000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Types/Recipes/Weapons/TennoUziBlueprint"
+    },
+    "/Lotus/Types/Recipes/Weapons/TennoLeverActionRifleBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Morphic",
+                "ItemCount": 100
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 5000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 30000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Types/Recipes/Weapons/TennoUziBlueprint"
+    },
+    "/Lotus/Types/Recipes/Weapons/TennoSaisBlueprint": {
+        "price": 1000000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Gallium",
+                "ItemCount": 500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 550000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 16500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Cryotic",
+                "ItemCount": 325000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Types/Recipes/Weapons/CutlassPoignardBlueprint"
+    },
+    "/Lotus/Types/Recipes/Weapons/TennoSwordShieldBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Gallium",
+                "ItemCount": 200
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 6000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 30000
+            }
+        ],
+        "guildXpValue": 3000
+    },
+    "/Lotus/Types/Recipes/Weapons/TennoUziBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Gallium",
+                "ItemCount": 100
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 5000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 30000
+            }
+        ],
+        "guildXpValue": 3000
+    },
+    "/Lotus/Types/Recipes/Weapons/ThreeLeafBlueprint": {
+        "price": 1000000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Morphic",
+                "ItemCount": 500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/OxiumAlloy",
+                "ItemCount": 4000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 750000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 250000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Types/Recipes/Weapons/CutlassPoignardBlueprint"
+    },
+    "/Lotus/Types/Recipes/Weapons/TnBardRifleBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Morphic",
+                "ItemCount": 2500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/OxiumAlloy",
+                "ItemCount": 60000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 300000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 550000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Types/Recipes/Weapons/TennoLeverActionRifleBlueprint"
+    },
+    "/Lotus/Types/Recipes/Weapons/TnGuandaoPistolBlueprint": {
+        "price": 1000000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Gallium",
+                "ItemCount": 300
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 225000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/OxiumAlloy",
+                "ItemCount": 200000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 550000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Types/Recipes/Weapons/TennoUziBlueprint"
+    },
+    "/Lotus/Types/Recipes/Weapons/TnGuandaoPolearmBlueprint": {
+        "price": 1000000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Morphic",
+                "ItemCount": 500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 125000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Cryotic",
+                "ItemCount": 250000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 450000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Types/Recipes/Weapons/CutlassPoignardBlueprint"
+    },
+    "/Lotus/Types/Recipes/Weapons/TnHalberdPolearmWeaponBlueprint": {
+        "price": 1000000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Gallium",
+                "ItemCount": 200
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 150000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 97500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 315000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Types/Recipes/Weapons/ParisScytheBlueprint"
+    },
+    "/Lotus/Types/Recipes/Weapons/TnPriestSpeargunBlueprint": {
+        "price": 1000000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Morphic",
+                "ItemCount": 300
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/OxiumAlloy",
+                "ItemCount": 450000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 725000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 975000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Types/Recipes/Weapons/FlowerPowerPolearmBlueprint"
+    },
+    "/Lotus/Types/Recipes/Weapons/TnSMGWeaponBlueprint": {
+        "price": 1000000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 150000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Morphic",
+                "ItemCount": 500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 175000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 30000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Types/Recipes/Weapons/TennoUziBlueprint"
+    },
+    "/Lotus/Types/Recipes/Weapons/TnoNunchakuBlueprint": {
+        "price": 500000,
+        "time": 172800,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Neurode",
+                "ItemCount": 1000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 1750000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 500000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 1100000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Types/Recipes/Weapons/CutlassPoignardBlueprint"
+    },
+    "/Lotus/Types/Recipes/Weapons/TnoPrmryXbowBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Morphic",
+                "ItemCount": 100
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 5000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 30000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Types/Recipes/Weapons/TennoUziBlueprint"
+    },
+    "/Lotus/Types/Recipes/Weapons/U18ThrowingKnivesBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/ControlModule",
+                "ItemCount": 100
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 65000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Cryotic",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 40000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Types/Recipes/Weapons/TaserStarBlueprint"
+    },
+    "/Lotus/Types/Recipes/Weapons/WarfanBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Morphic",
+                "ItemCount": 1000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 1550000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 1150000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 145000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Types/Recipes/Weapons/TennoClawsBlueprint"
+    },
+    "/Lotus/Types/StoreItems/Consumables/Restoratives/DamageDebuffKeyBlueprint": {
+        "price": 10000,
+        "time": 3600,
+        "skipTimePrice": 15,
+        "replicatePrice": 500,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/VoidTearDrop",
+                "ItemCount": 100
+            }
+        ],
+        "guildXpValue": 3000
+    },
+    "/Lotus/Types/StoreItems/Consumables/Restoratives/HealthDebuffKeyBlueprint": {
+        "price": 10000,
+        "time": 3600,
+        "skipTimePrice": 15,
+        "replicatePrice": 500,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/VoidTearDrop",
+                "ItemCount": 100
+            }
+        ],
+        "guildXpValue": 3000
+    },
+    "/Lotus/Types/StoreItems/Consumables/Restoratives/InfestedSyringeBlueprint": {
+        "price": 500000,
+        "time": 300,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/EnergyFragment",
+                "ItemCount": 1000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/SyringeComponent",
+                "ItemCount": 60000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 75000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 40000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Weapons/ClanTech/Energy/ClanTeamEnergyBlueprint"
+    },
+    "/Lotus/Types/StoreItems/Consumables/Restoratives/NpcBuffs/ArmorBuffSpeedDebuffBlueprint": {
+        "price": 10000,
+        "time": 3600,
+        "skipTimePrice": 15,
+        "replicatePrice": 5000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Eventium",
+                "ItemCount": 300
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 1000000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 3000000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 500000
+            }
+        ],
+        "guildXpValue": 3000
+    },
+    "/Lotus/Types/StoreItems/Consumables/Restoratives/NpcBuffs/CloakingBuffBlueprint": {
+        "price": 10000,
+        "time": 3600,
+        "skipTimePrice": 15,
+        "replicatePrice": 5000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Eventium",
+                "ItemCount": 300
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 1000000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 3000000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 500000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Types/StoreItems/Consumables/Restoratives/NpcBuffs/SpeedBuffArmorDebuffBlueprint"
+    },
+    "/Lotus/Types/StoreItems/Consumables/Restoratives/NpcBuffs/ReviveBuffBlueprint": {
+        "price": 10000,
+        "time": 3600,
+        "skipTimePrice": 15,
+        "replicatePrice": 5000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Eventium",
+                "ItemCount": 300
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 1000000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 3000000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 500000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Types/StoreItems/Consumables/Restoratives/NpcBuffs/SpeedBuffArmorDebuffBlueprint"
+    },
+    "/Lotus/Types/StoreItems/Consumables/Restoratives/NpcBuffs/SpeedBuffArmorDebuffBlueprint": {
+        "price": 10000,
+        "time": 3600,
+        "skipTimePrice": 15,
+        "replicatePrice": 5000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Eventium",
+                "ItemCount": 300
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 1000000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 3000000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 500000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Types/StoreItems/Consumables/Restoratives/NpcBuffs/ArmorBuffSpeedDebuffBlueprint"
+    },
+    "/Lotus/Types/StoreItems/Consumables/Restoratives/ShieldDebuffKeyBlueprint": {
+        "price": 10000,
+        "time": 3600,
+        "skipTimePrice": 15,
+        "replicatePrice": 500,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/VoidTearDrop",
+                "ItemCount": 100
+            }
+        ],
+        "guildXpValue": 3000
+    },
+    "/Lotus/Types/StoreItems/Consumables/Restoratives/SpeedDebuffKeyBlueprint": {
+        "price": 10000,
+        "time": 3600,
+        "skipTimePrice": 15,
+        "replicatePrice": 500,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/VoidTearDrop",
+                "ItemCount": 100
+            }
+        ],
+        "guildXpValue": 3000
+    },
+    "/Lotus/Weapons/ClanTech/Bio/AcidDartPistolBlueprint": {
+        "price": 750000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/BioFragment",
+                "ItemCount": 1000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 15000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 100000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 50000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Weapons/ClanTech/Bio/BioWeaponBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Bio/BioWeaponBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/BioFragment",
+                "ItemCount": 1000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 75000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 40000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Types/Items/Research/BioComponentBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Bio/ClanTeamHealBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 5000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/BioFragment",
+                "ItemCount": 3000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 75000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 40000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Types/Items/Research/BioComponentBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Bio/ClanTenTeamHealBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 250000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/BioFragment",
+                "ItemCount": 3000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 75000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 40000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Weapons/ClanTech/Bio/ClanTeamHealBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Bio/EmbolistScytheBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 50000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/BioFragment",
+                "ItemCount": 3000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 60000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 400000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 120000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Weapons/ClanTech/Bio/InfestedPistolBioWeaponBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Bio/InfCrpShockSwarmRifleBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 50000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/BioFragment",
+                "ItemCount": 3000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 40000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 400000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 80000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Weapons/ClanTech/Bio/InfestedPistolBioWeaponBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Bio/InfProximityStarsBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/BioFragment",
+                "ItemCount": 2000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 90000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 25000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Weapons/ClanTech/Bio/InfVomitPistolBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Bio/InfQuantaRifleBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 50000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/BioFragment",
+                "ItemCount": 3000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 40000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 400000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 80000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Weapons/ClanTech/Bio/InfCrpShockSwarmRifleBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Bio/InfVomitPistolBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/BioFragment",
+                "ItemCount": 2000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 75000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Cryotic",
+                "ItemCount": 40000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Weapons/ClanTech/Bio/AcidDartPistolBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Bio/InfestedBurstRifleBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/BioFragment",
+                "ItemCount": 500000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 1000000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 4500000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Neurode",
+                "ItemCount": 5000
+            }
+        ],
+        "guildXpValue": 10000,
+        "techPrereq": "/Lotus/Weapons/ClanTech/Bio/BioWeaponBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Bio/InfestedDualAxesBioWeaponBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 50000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/BioFragment",
+                "ItemCount": 2500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 40000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 900000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 80000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Weapons/ClanTech/Bio/BioWeaponBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Bio/InfestedPistolBioWeaponBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 50000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/BioFragment",
+                "ItemCount": 3000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 40000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 400000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 80000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Weapons/ClanTech/Bio/AcidDartPistolBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Bio/InfestedRifleBioWeaponBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 50000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/BioFragment",
+                "ItemCount": 6500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 80000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 300000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 120000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Weapons/ClanTech/Bio/InfestedPistolBioWeaponBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Bio/InfestedSentinelWeaponBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 50000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/BioFragment",
+                "ItemCount": 6000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 80000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 950000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 120000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Weapons/ClanTech/Bio/InfestedDualAxesBioWeaponBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Bio/InfestedWhipWeaponBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 50000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/BioFragment",
+                "ItemCount": 2500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 40000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 900000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 80000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Weapons/ClanTech/Bio/BioWeaponBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Bio/MiosBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 50000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/BioFragment",
+                "ItemCount": 3000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 40000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 900000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 80000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Weapons/ClanTech/Bio/InfestedWhipWeaponBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Bio/PunctureGlaiveWeaponBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 50000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/BioFragment",
+                "ItemCount": 2500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 60000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Cryotic",
+                "ItemCount": 120000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 80000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Weapons/ClanTech/Bio/InfestedWhipWeaponBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Chemical/ArchGrnAAGunBlueprint": {
+        "price": 750000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/ChemFragment",
+                "ItemCount": 1000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 54000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/OxiumAlloy",
+                "ItemCount": 39000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 21000
+            }
+        ],
+        "guildXpValue": 5000,
+        "techPrereq": "/Lotus/Weapons/ClanTech/Chemical/RocketLauncherBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Chemical/ClanTeamAmmoBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 5000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/ChemFragment",
+                "ItemCount": 3500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 40000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 60000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 30000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Types/Items/Research/ChemComponentBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Chemical/ClanTenTeamAmmoBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 250000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/ChemFragment",
+                "ItemCount": 3500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 40000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 60000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 30000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Weapons/ClanTech/Chemical/ClanTeamAmmoBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Chemical/DualGrnEgyptSwdBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/ChemFragment",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Gallium",
+                "ItemCount": 400
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 325000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/OxiumAlloy",
+                "ItemCount": 30000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Weapons/ClanTech/Chemical/GrnTridentWeaponBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Chemical/FlameThrowerBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/ChemFragment",
+                "ItemCount": 1000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 40000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 15000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Types/Items/Research/ChemComponentBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Chemical/FlamethrowerWraithBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/ChemFragment",
+                "ItemCount": 100000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 400000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 250000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 200000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Weapons/ClanTech/Chemical/FlameThrowerBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Chemical/GLAPistolBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/ChemFragment",
+                "ItemCount": 1000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 65000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 12000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Types/Items/Research/ChemComponentBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Chemical/GLARifleBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/ChemFragment",
+                "ItemCount": 1000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 40000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 15000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Types/Items/Research/ChemComponentBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Chemical/GrnArchHandBlueprint": {
+        "price": 7500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Tellurium",
+                "ItemCount": 1000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Cryotic",
+                "ItemCount": 2000000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 1000000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 500000
+            }
+        ],
+        "guildXpValue": 5000,
+        "techPrereq": "/Lotus/Weapons/ClanTech/Chemical/RocketLauncherBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Chemical/GrnFlameSpearBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/ChemFragment",
+                "ItemCount": 100000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 400000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 200000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Weapons/ClanTech/Chemical/FlameThrowerBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Chemical/GrnGorgSniperRifleBlueprint": {
+        "price": 500000,
+        "time": 216000,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/ChemFragment",
+                "ItemCount": 1000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 15000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/ControlModule",
+                "ItemCount": 1000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Types/Items/Research/ChemComponentBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Chemical/GrnHalberdBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/ChemFragment",
+                "ItemCount": 1000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Kuva",
+                "ItemCount": 40000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 1300000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 900000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Weapons/ClanTech/Chemical/GrnTridentWeaponBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Chemical/GrnKohmPistolBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/ChemFragment",
+                "ItemCount": 1000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 40000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Gallium",
+                "ItemCount": 200
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Weapons/ClanTech/Chemical/GLAPistolBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Chemical/GrnKusarigamaWeaponBlueprint": {
+        "price": 750000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/ChemFragment",
+                "ItemCount": 75000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 240000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 1350000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 1000000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Types/Recipes/Weapons/GrineerJetPolearmBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Chemical/GrnLaserAimRifleBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/ChemFragment",
+                "ItemCount": 32500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/ControlModule",
+                "ItemCount": 1000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 52500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 200000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Weapons/ClanTech/Chemical/GLARifleBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Chemical/GrnMicrowavePistolBlueprint": {
+        "price": 500000,
+        "time": 302400,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/ChemFragment",
+                "ItemCount": 1000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 55000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Morphic",
+                "ItemCount": 200
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 11500
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Types/Items/Research/ChemComponentBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Chemical/GrnTridentWeaponBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Alertium",
+                "ItemCount": 500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 1650000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 1200000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 465000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Types/Items/Research/ChemComponentBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Chemical/RegorAxeShieldBlueprint": {
+        "price": 750000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/ChemFragment",
+                "ItemCount": 1000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 62000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 40000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 24000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Weapons/ClanTech/Chemical/RocketLauncherBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Chemical/RocketLauncherBlueprint": {
+        "price": 750000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/ChemFragment",
+                "ItemCount": 1000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 15000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Weapons/ClanTech/Chemical/FlameThrowerBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Energy/ChainLightningRifleBlueprint": {
+        "price": 750000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 50000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/EnergyFragment",
+                "ItemCount": 1500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 35000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 75000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 35000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Weapons/ClanTech/Energy/EnergyRifleBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Energy/ClanTeamEnergyBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 5000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/EnergyFragment",
+                "ItemCount": 2500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 8000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 20000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Types/Items/Research/EnergyComponentBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Energy/ClanTeamShieldBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 5000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/EnergyFragment",
+                "ItemCount": 3000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 20000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Types/Items/Research/EnergyComponentBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Energy/ClanTenTeamEnergyBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 250000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/EnergyFragment",
+                "ItemCount": 2500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 8000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 20000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Weapons/ClanTech/Energy/ClanTeamEnergyBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Energy/ClanTenTeamShieldBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 250000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/EnergyFragment",
+                "ItemCount": 3000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 20000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Weapons/ClanTech/Energy/ClanTeamShieldBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Energy/CorpusPolearmWeaponBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/EnergyFragment",
+                "ItemCount": 500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/NeuralSensor",
+                "ItemCount": 100
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Types/Items/Research/EnergyComponentBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Energy/CrpBFGBlueprint": {
+        "price": 1000000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/EnergyFragment",
+                "ItemCount": 1000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 25000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Gallium",
+                "ItemCount": 150
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Weapons/ClanTech/Energy/RailgunBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Energy/CrpBowBlueprint": {
+        "price": 750000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 50000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/EnergyFragment",
+                "ItemCount": 100000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 120000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 750000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Neurode",
+                "ItemCount": 5000
+            }
+        ],
+        "guildXpValue": 4000,
+        "techPrereq": "/Lotus/Weapons/ClanTech/Energy/ChainLightningRifleBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Energy/CrpElectroMagBlueprint": {
+        "price": 750000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 50000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/EnergyFragment",
+                "ItemCount": 3000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 80000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 75000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Tellurium",
+                "ItemCount": 100
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Weapons/ClanTech/Energy/ChainLightningRifleBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Energy/CrpFreezeRayRifleBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/EnergyFragment",
+                "ItemCount": 500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Cryotic",
+                "ItemCount": 250000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Gallium",
+                "ItemCount": 100
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Weapons/ClanTech/Energy/ChainLightningRifleBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Energy/CrpHeavyRifleBlueprint": {
+        "price": 1000000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/EnergyFragment",
+                "ItemCount": 1000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 25000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 50000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Weapons/ClanTech/Energy/ElectroProdBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Energy/CrpScopeGunBlueprint": {
+        "price": 750000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/EnergyFragment",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 300000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 1275000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/ControlModule",
+                "ItemCount": 1500
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Weapons/ClanTech/Energy/LaserPistolBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Energy/CrpShockRifleBlueprint": {
+        "price": 1000000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/EnergyFragment",
+                "ItemCount": 1000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 25000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/NeuralSensor",
+                "ItemCount": 350
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Weapons/ClanTech/Energy/ElectroProdBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Energy/CrpShotgunBlueprint": {
+        "price": 750000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/EnergyFragment",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 1200000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 375000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Gallium",
+                "ItemCount": 800
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Weapons/ClanTech/Energy/RailgunBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Energy/CrpSplitLaserBlueprint": {
+        "price": 1000000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/EnergyFragment",
+                "ItemCount": 2000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 130000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 45000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Gallium",
+                "ItemCount": 1200
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Weapons/ClanTech/Energy/RailgunBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Energy/ElectroProdBlueprint": {
+        "price": 500000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/EnergyFragment",
+                "ItemCount": 500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 20000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Types/Items/Research/EnergyComponentBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Energy/EnergyRifleBlueprint": {
+        "price": 750000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/EnergyFragment",
+                "ItemCount": 500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 25000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Weapons/ClanTech/Energy/ElectroProdBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Energy/HeliosSentinelBlueprint": {
+        "price": 750000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/EnergyFragment",
+                "ItemCount": 750
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/OxiumAlloy",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 75000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 35000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Weapons/ClanTech/Energy/RailgunBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Energy/LaserPistolBlueprint": {
+        "price": 750000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/EnergyFragment",
+                "ItemCount": 750
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 35000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 75000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 35000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Weapons/ClanTech/Energy/EnergyRifleBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Energy/LaserRifleBlueprint": {
+        "price": 750000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/EnergyFragment",
+                "ItemCount": 750
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 35000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 75000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 35000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Weapons/ClanTech/Energy/EnergyRifleBlueprint"
+    },
+    "/Lotus/Weapons/ClanTech/Energy/RailgunBlueprint": {
+        "price": 1000000,
+        "time": 259200,
+        "skipTimePrice": 750,
+        "replicatePrice": 15000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/Research/EnergyFragment",
+                "ItemCount": 1000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 25000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 50000
+            }
+        ],
+        "guildXpValue": 3000,
+        "techPrereq": "/Lotus/Weapons/ClanTech/Energy/EnergyRifleBlueprint"
+    }
+}

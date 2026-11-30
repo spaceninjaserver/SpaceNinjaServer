@@ -1,0 +1,1886 @@
+{
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/AridFearBronzeTrophyRecipe": {
+        "resultType": "/Lotus/Objects/Festivities/CorpusEspionageTrophy",
+        "price": 1000000,
+        "time": 86400,
+        "skipTimePrice": 1500,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 70000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 35000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 36000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Gallium",
+                "ItemCount": 16
+            }
+        ],
+        "capacityCost": 3,
+        "requiredInVault": true
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/AridFearGoldTrophyRecipe": {
+        "resultType": "/Lotus/Objects/Festivities/CorpusEspionageTrophyGold",
+        "price": 1000000,
+        "time": 86400,
+        "skipTimePrice": 1500,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 70000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 35000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 36000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Gallium",
+                "ItemCount": 16
+            }
+        ],
+        "capacityCost": 3,
+        "requiredInVault": true
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/AridFearSilverTrophyRecipe": {
+        "resultType": "/Lotus/Objects/Festivities/CorpusEspionageTrophySilver",
+        "price": 1000000,
+        "time": 86400,
+        "skipTimePrice": 1500,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 70000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 35000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 36000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Gallium",
+                "ItemCount": 16
+            }
+        ],
+        "capacityCost": 3,
+        "requiredInVault": true
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/BronzeStatueBuddhaRecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/BronzeStatueBuddhaDeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 13000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 12000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Gallium",
+                "ItemCount": 7
+            }
+        ],
+        "capacityCost": 3
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/BronzeStatueDragonRecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/BronzeStatueDragonDeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 12500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 12500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Gallium",
+                "ItemCount": 7
+            }
+        ],
+        "capacityCost": 3
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/BronzeStatueFooDogRecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/BronzeStatueFooDogDeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 12000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 13000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Gallium",
+                "ItemCount": 7
+            }
+        ],
+        "capacityCost": 3
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/BronzeStatueIncenseBurnerRecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/BronzeStatueIncenseBurnerDeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 15000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Gallium",
+                "ItemCount": 7
+            }
+        ],
+        "capacityCost": 3
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/BronzeStatueTurtleDragonRecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/BronzeStatueTurtleDragonDeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 15000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Gallium",
+                "ItemCount": 7
+            }
+        ],
+        "capacityCost": 3
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/DojoPlanterARecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/DojoPlanterADeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Neurode",
+                "ItemCount": 7
+            }
+        ],
+        "capacityCost": 3
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/FountainBambooARecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/ZenGarden/ZenBambooFountainADeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 12500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 12500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/ControlModule",
+                "ItemCount": 5
+            }
+        ],
+        "capacityCost": 3
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/FountainBambooBRecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/ZenGarden/ZenBambooFountainBDeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 13000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 12000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/ControlModule",
+                "ItemCount": 5
+            }
+        ],
+        "capacityCost": 3
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/FountainBambooCRecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/ZenGarden/ZenBambooFountainCDeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 14000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 11000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/ControlModule",
+                "ItemCount": 5
+            }
+        ],
+        "capacityCost": 3
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/FountainRockARecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/RockFountainDeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 25000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 15000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 15000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/ControlModule",
+                "ItemCount": 5
+            }
+        ],
+        "capacityCost": 3
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/FountainRockBaseRecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/ZenGarden/ZenGardenRockFountainDeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 25000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 15000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 15000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/ControlModule",
+                "ItemCount": 5
+            }
+        ],
+        "capacityCost": 3
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/FountainWoodenARecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/ZenGarden/ZenWoodFountainDeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 25000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 15000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 15000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/ControlModule",
+                "ItemCount": 7
+            }
+        ],
+        "capacityCost": 3
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/FusionMoaTrophyRecipe": {
+        "resultType": "/Lotus/Objects/Festivities/FusionMoaTrophy",
+        "price": 1000000,
+        "time": 86400,
+        "skipTimePrice": 1500,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 70000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 35000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 36000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Gallium",
+                "ItemCount": 16
+            }
+        ],
+        "capacityCost": 3,
+        "requiredInVault": true
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/GardenYinYangRecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/ZenGarden/ZenGardenYngYangDeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 15000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Morphic",
+                "ItemCount": 7
+            }
+        ],
+        "capacityCost": 3
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/GrineerArmouredStatueRecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/GrineerArmouredStatueBaseDeco",
+        "price": 750000,
+        "time": 86400,
+        "skipTimePrice": 1000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 40000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Gallium",
+                "ItemCount": 10
+            }
+        ],
+        "capacityCost": 3
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/GrineerFemaleStatueRecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/GrineerFemaleStatueBaseDeco",
+        "price": 750000,
+        "time": 86400,
+        "skipTimePrice": 1000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 40000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Gallium",
+                "ItemCount": 10
+            }
+        ],
+        "capacityCost": 3
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/GrineerMarineStatueRecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/GrineerMarineStatueBaseDeco",
+        "price": 750000,
+        "time": 86400,
+        "skipTimePrice": 1000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 40000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/OrokinCell",
+                "ItemCount": 10
+            }
+        ],
+        "capacityCost": 3
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/HammerBossStatueRecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/HammerBossStatueBaseDeco",
+        "price": 750000,
+        "time": 86400,
+        "skipTimePrice": 1000,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 27000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Morphic",
+                "ItemCount": 10
+            }
+        ],
+        "capacityCost": 3
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/LargeTopiaryBushRecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/ZenGarden/ZenGardenTopiaryBushBDeco",
+        "price": 60000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 35000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 15000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Neurode",
+                "ItemCount": 6
+            }
+        ],
+        "capacityCost": 1
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/MapleTreeARecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/ZenGarden/ZenJMapleTreeADeco",
+        "price": 75000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 15000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Neurode",
+                "ItemCount": 8
+            }
+        ],
+        "capacityCost": 3
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/MapleTreeBRecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/ZenGarden/ZenJMapleTreeBDeco",
+        "price": 75000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 15000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Neurode",
+                "ItemCount": 8
+            }
+        ],
+        "capacityCost": 3
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/MapleTreeCRecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/ZenGarden/ZenJMapleTreeCDeco",
+        "price": 75000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 25000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 25000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Neurode",
+                "ItemCount": 8
+            }
+        ],
+        "capacityCost": 3
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/ModPathLightARecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/ZenGarden/ZenModPathLightADeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 15000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/OrokinCell",
+                "ItemCount": 7
+            }
+        ],
+        "capacityCost": 3
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/RockStatueStonePileRecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/ZenGarden/ZenRockstatueADeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 15000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Gallium",
+                "ItemCount": 7
+            }
+        ],
+        "capacityCost": 3
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/SlingStoneTrophyRecipe": {
+        "resultType": "/Lotus/Objects/Festivities/SlingStoneTrophy",
+        "price": 1000000,
+        "time": 86400,
+        "skipTimePrice": 1500,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 70000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 35000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 36000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Gallium",
+                "ItemCount": 16
+            }
+        ],
+        "capacityCost": 3,
+        "requiredInVault": true
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/SmallPrunedBushRecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/ZenGarden/ZenGardenPrunedBushADeco",
+        "price": 45000,
+        "time": 64800,
+        "skipTimePrice": 500,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 25000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 15000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 7500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Neurode",
+                "ItemCount": 4
+            }
+        ],
+        "capacityCost": 2
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/SmallTopiaryBushRecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/ZenGarden/ZenGardenTopiaryBushADeco",
+        "price": 20000,
+        "time": 43200,
+        "skipTimePrice": 250,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 5000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Neurode",
+                "ItemCount": 3
+            }
+        ],
+        "capacityCost": 1
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/SpyDroneTrophyRecipe": {
+        "resultType": "/Lotus/Objects/Festivities/SpyDroneTrophy",
+        "price": 1000000,
+        "time": 86400,
+        "skipTimePrice": 1500,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 70000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 35000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 36000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Gallium",
+                "ItemCount": 16
+            }
+        ],
+        "capacityCost": 3,
+        "requiredInVault": true
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/StoneLanternARecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/ZenGarden/ZenLanternADeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 15000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/OrokinCell",
+                "ItemCount": 7
+            }
+        ],
+        "capacityCost": 3
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/StoneLanternBRecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/ZenGarden/ZenLanternBDeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 12500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 12500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/OrokinCell",
+                "ItemCount": 7
+            }
+        ],
+        "capacityCost": 3
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/SurvivalEventBronzeTrophyRecipe": {
+        "resultType": "/Lotus/Objects/Festivities/SurvivalTrophyBronze",
+        "price": 1000000,
+        "time": 86400,
+        "skipTimePrice": 1500,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 70000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 35000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 36000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Gallium",
+                "ItemCount": 16
+            }
+        ],
+        "capacityCost": 3,
+        "requiredInVault": true
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/SurvivalEventGoldTrophyRecipe": {
+        "resultType": "/Lotus/Objects/Festivities/SurvivalTrophyGold",
+        "price": 1000000,
+        "time": 86400,
+        "skipTimePrice": 1500,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 70000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 35000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 36000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Gallium",
+                "ItemCount": 16
+            }
+        ],
+        "capacityCost": 3,
+        "requiredInVault": true
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/SurvivalEventSilverTrophyRecipe": {
+        "resultType": "/Lotus/Objects/Festivities/SurvivalTrophySilver",
+        "price": 1000000,
+        "time": 86400,
+        "skipTimePrice": 1500,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 70000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 35000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 36000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Gallium",
+                "ItemCount": 16
+            }
+        ],
+        "capacityCost": 3,
+        "requiredInVault": true
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/TennoBannerARecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/TennoBannerStand",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Neurode",
+                "ItemCount": 7
+            }
+        ],
+        "capacityCost": 1
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/TennoBannerBRecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/TnoBannerBDeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Neurode",
+                "ItemCount": 7
+            }
+        ],
+        "capacityCost": 1
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/TennoBannerCRecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/TnoBannerCDeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Neurode",
+                "ItemCount": 7
+            }
+        ],
+        "capacityCost": 1
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/TennoBannerDRecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/TnoBannerDDeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Neurode",
+                "ItemCount": 7
+            }
+        ],
+        "capacityCost": 1
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/TennoBannerERecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/TnoBannerEDeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Neurode",
+                "ItemCount": 7
+            }
+        ],
+        "capacityCost": 1
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/TennoBannerFRecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/TnoBannerFDeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Neurode",
+                "ItemCount": 7
+            }
+        ],
+        "capacityCost": 1
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/TennoBannerGRecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/TnoBannerGDeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Neurode",
+                "ItemCount": 7
+            }
+        ],
+        "capacityCost": 1
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/TennoBannerHRecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/TnoBannerHDeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Neurode",
+                "ItemCount": 7
+            }
+        ],
+        "capacityCost": 1
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/TennoBannerIRecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/TnoBannerIDeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Neurode",
+                "ItemCount": 7
+            }
+        ],
+        "capacityCost": 1
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/TennoBannerJRecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/TnoBannerJDeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Neurode",
+                "ItemCount": 7
+            }
+        ],
+        "capacityCost": 1
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/TennoBannerKRecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/TnoBannerKDeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Neurode",
+                "ItemCount": 7
+            }
+        ],
+        "capacityCost": 1
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/TennoBannerLRecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/TnoBannerLDeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Neurode",
+                "ItemCount": 7
+            }
+        ],
+        "capacityCost": 1
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/TennoBannerMRecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/TnoBannerMDeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Neurode",
+                "ItemCount": 7
+            }
+        ],
+        "capacityCost": 1
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/TennoBannerNRecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/TnoBannerNDeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Neurode",
+                "ItemCount": 7
+            }
+        ],
+        "capacityCost": 1
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/TennoBannerORecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/TnoBannerODeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Neurode",
+                "ItemCount": 7
+            }
+        ],
+        "capacityCost": 1
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/TennoBannerPRecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/TnoBannerPDeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Neurode",
+                "ItemCount": 7
+            }
+        ],
+        "capacityCost": 1
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/TennoFloorMedallionEightLotusRecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/TennoFloorMedallionEightLotus",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Morphic",
+                "ItemCount": 7
+            }
+        ],
+        "capacityCost": 3
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/TennoFloorMedallionNineLotusRecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/TennoFloorMedallionNineLotus",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Nanospores",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Gallium",
+                "ItemCount": 7
+            }
+        ],
+        "capacityCost": 3
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/TennoFloorMedallionThreeBrainRecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/TennoFloorMedallionThreeBrain",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Neurode",
+                "ItemCount": 7
+            }
+        ],
+        "capacityCost": 3
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/TennoKoiPondRecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/TnoKoiPondDeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 15000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/OrokinCell",
+                "ItemCount": 7
+            }
+        ],
+        "capacityCost": 3
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/TennoStatueBaseRecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/TennoStatueBaseDeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/OrokinCell",
+                "ItemCount": 7
+            }
+        ],
+        "capacityCost": 3
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/TennoStatueBaseSmallRecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/TennoStatueBaseSmallDeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Neurode",
+                "ItemCount": 7
+            }
+        ],
+        "capacityCost": 3
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/TnoDojoLootCrateARecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/TnoDojoLootCrateADeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 35000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 11000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Morphic",
+                "ItemCount": 8
+            }
+        ],
+        "capacityCost": 3
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/TnoDojoShrineTotemARecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/TnoDojoShrineTotemADeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Morphic",
+                "ItemCount": 7
+            }
+        ],
+        "capacityCost": 3
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/TnoFloorPanelBRecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/TnoFloorPanelBDeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Morphic",
+                "ItemCount": 7
+            }
+        ],
+        "capacityCost": 1
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/TnoIncenseContainerRecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/TnoIncenseContainerDeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 15000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Gallium",
+                "ItemCount": 8
+            }
+        ],
+        "capacityCost": 3
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/TnoRockSculptureRecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/TnoFloorPanelDeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Morphic",
+                "ItemCount": 7
+            }
+        ],
+        "capacityCost": 3
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/TnoTaikoDrum1Recipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/TnoTaikoDrumCDeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Neurode",
+                "ItemCount": 7
+            }
+        ],
+        "capacityCost": 1
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/TnoTaikoDrum2Recipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/TnoTaikoDrumDDeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Neurode",
+                "ItemCount": 7
+            }
+        ],
+        "capacityCost": 1
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/TnoTaikoDrum3Recipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/TnoTaikoDrumEDeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Neurode",
+                "ItemCount": 7
+            }
+        ],
+        "capacityCost": 1
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/TnoTaikoDrum4Recipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/TnoTaikoDrumFDeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Neurode",
+                "ItemCount": 7
+            }
+        ],
+        "capacityCost": 1
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/TnoTaikoDrum5Recipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/TnoTaikoDrumGDeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Neurode",
+                "ItemCount": 7
+            }
+        ],
+        "capacityCost": 1
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/TnoTaikoDrum6Recipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/TnoTaikoDrumADeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Neurode",
+                "ItemCount": 7
+            }
+        ],
+        "capacityCost": 1
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/TnoTaikoDrum7Recipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/TnoTaikoDrumBDeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Neurode",
+                "ItemCount": 7
+            }
+        ],
+        "capacityCost": 1
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/TnoTaikoDrum8Recipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/TnoTaikoDrumCMinorDeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 30000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Circuits",
+                "ItemCount": 10000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Neurode",
+                "ItemCount": 7
+            }
+        ],
+        "capacityCost": 1
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/WoodenArchRecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/ZenGarden/ZenGardenArchDeco",
+        "price": 75000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 15000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Gallium",
+                "ItemCount": 8
+            }
+        ],
+        "capacityCost": 3
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/WoodenBenchRecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/ZenGarden/ZenBenchADeco",
+        "price": 50000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 40000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 12500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 12500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Morphic",
+                "ItemCount": 6
+            }
+        ],
+        "capacityCost": 3
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/WoodenBridgeRecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/ZenGarden/ZenBridgeLargeDeco",
+        "price": 75000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 60000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 17500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 17500
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Gallium",
+                "ItemCount": 7
+            }
+        ],
+        "capacityCost": 3
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/WoodenTotemRecipe": {
+        "resultType": "/Lotus/Objects/Tenno/Props/ZenGarden/ZenWoodTotemDeco",
+        "price": 75000,
+        "time": 86400,
+        "skipTimePrice": 750,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Salvage",
+                "ItemCount": 50000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Rubedo",
+                "ItemCount": 20000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Plastids",
+                "ItemCount": 15000
+            },
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Gallium",
+                "ItemCount": 8
+            }
+        ],
+        "capacityCost": 3
+    }
+}

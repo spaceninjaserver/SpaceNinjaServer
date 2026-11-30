@@ -11,12 +11,14 @@ import { getInventory } from "../../services/inventoryService.ts";
 import { getAccountForRequest, getBuildVersion } from "../../services/loginService.ts";
 import type { RequestHandler } from "express";
 import { Types } from "mongoose";
-import { ExportDojoRecipes, ExportResources } from "warframe-public-export-plus";
+import { ExportResources } from "warframe-public-export-plus";
+import { getDojoDeco, getDojoRoom } from "../../services/itemDataService.ts";
 import { eDojoRequestStatus } from "../../types/guildTypes.ts";
 
 export const placeDecoInComponentController: RequestHandler = async (req, res) => {
     const account = await getAccountForRequest(req);
     const accountId = account._id.toString();
+    const buildVersion = getBuildVersion(req, account);
     const inventory = await getInventory(accountId, "GuildId LevelKeys");
     const guild = await getGuildForRequestEx(req, inventory);
     const request = JSON.parse(String(req.body)) as IPlaceDecoInComponentRequest;
@@ -28,9 +30,7 @@ export const placeDecoInComponentController: RequestHandler = async (req, res) =
     const component = guild.DojoComponents.id(componentId)!;
 
     if (component.DecoCapacity === undefined) {
-        component.DecoCapacity = Object.values(ExportDojoRecipes.rooms).find(
-            x => x.resultType == component.pf
-        )!.decoCapacity;
+        component.DecoCapacity = getDojoRoom(component.pf, buildVersion)!.decoCapacity;
     }
 
     component.Decos ??= [];
@@ -52,7 +52,7 @@ export const placeDecoInComponentController: RequestHandler = async (req, res) =
                     Sockets: request.Sockets
                 }) - 1
             ];
-        const meta = Object.values(ExportDojoRecipes.decos).find(x => x.resultType == request.Type);
+        const meta = getDojoDeco(request.Type, buildVersion);
         if (meta) {
             if (meta.capacityCost) {
                 component.DecoCapacity -= meta.capacityCost;
@@ -121,7 +121,6 @@ export const placeDecoInComponentController: RequestHandler = async (req, res) =
     }
 
     await guild.save();
-    const buildVersion = getBuildVersion(req, account);
     res.json(await getDojoClient(guild, eDojoRequestStatus.VALID_REQUEST, component._id, buildVersion));
 };
 

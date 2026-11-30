@@ -7,6 +7,7 @@ import { Loadout } from "../../models/inventoryModels/loadoutModel.ts";
 import { Account } from "../../models/loginModel.ts";
 import { Stats } from "../../models/statsModel.ts";
 import { allDailyAffiliationKeys } from "../../services/inventoryService.ts";
+import { getTechProjectReqsForClient } from "../../services/guildService.ts";
 import type { IMongoDateWithLegacySupport, IOidWithLegacySupport } from "../../types/commonTypes.ts";
 import type {
     IAffiliation,
@@ -21,9 +22,8 @@ import type {
 import { eLoadoutIndex } from "../../types/inventoryTypes/inventoryTypes.ts";
 import type { RequestHandler } from "express";
 import { getJSONfromString } from "../../helpers/stringHelpers.ts";
-import { ExportDojoRecipes } from "warframe-public-export-plus";
 import type { IStatsClient } from "../../types/statTypes.ts";
-import { toStoreItem } from "../../services/itemDataService.ts";
+import { getDojoRecipes, toStoreItem } from "../../services/itemDataService.ts";
 import type { IEquipmentClient } from "../../types/equipmentTypes.ts";
 import type { ILoadoutConfigClient } from "../../types/saveLoadoutTypes.ts";
 import { skinLookupTable } from "../../helpers/skinLookupTable.ts";
@@ -209,14 +209,14 @@ export const getProfileViewingDataByGuildId = async (
     if (guild.ClaimedXP) {
         for (const componentName of guild.ClaimedXP) {
             if (componentName.endsWith(".level")) {
-                const [key] = Object.entries(ExportDojoRecipes.rooms).find(
+                const [key] = Object.entries(getDojoRecipes("rooms", buildVersion)).find(
                     ([_key, value]) => value.resultType == componentName
                 )!;
                 xpComponents.push({
                     StoreTypeName: toStoreItem(key)
                 });
             } else {
-                const [key] = Object.entries(ExportDojoRecipes.decos).find(
+                const [key] = Object.entries(getDojoRecipes("decos", buildVersion)).find(
                     ([_key, value]) => value.resultType == componentName
                 )!;
                 xpComponents.push({
@@ -231,6 +231,7 @@ export const getProfileViewingDataByGuildId = async (
         TechProjects:
             guild.TechProjects?.map(x => ({
                 ...x,
+                ...getTechProjectReqsForClient(x, buildVersion, guild.Tier),
                 CompletionDate: x.CompletionDate ? toMongoDate2(x.CompletionDate, buildVersion) : undefined
             })) ?? [],
         XpComponents: xpComponents,

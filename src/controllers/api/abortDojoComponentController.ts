@@ -70,7 +70,7 @@ const abortDojoComponent = async (
             return { DojoRequestStatus: eDojoRequestStatus.INVALID_PERMISSION };
         }
 
-        removeDojoDeco(guild, componentId, decoId);
+        removeDojoDeco(guild, componentId, decoId, buildVersion);
         await guild.save();
         return await getDojoClient(guild, eDojoRequestStatus.VALID_REQUEST, componentId, buildVersion);
     } else {
@@ -81,7 +81,7 @@ const abortDojoComponent = async (
             return { DojoRequestStatus: eDojoRequestStatus.INVALID_PERMISSION };
         }
 
-        removeDojoRoom(guild, componentId);
+        removeDojoRoom(guild, componentId, buildVersion);
         await guild.save();
         return await getDojoClient(guild, eDojoRequestStatus.VALID_REQUEST, undefined, buildVersion);
     }

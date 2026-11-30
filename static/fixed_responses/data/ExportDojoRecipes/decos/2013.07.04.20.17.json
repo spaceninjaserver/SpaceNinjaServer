@@ -1,0 +1,42 @@
+{
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/CouchTestRecipe": {
+        "resultType": "/Sandbox/ShaunC/OroCoverBenchADeco",
+        "price": 0,
+        "time": 60,
+        "skipTimePrice": 0,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 10
+            }
+        ],
+        "capacityCost": 3
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/ManTestRecipe": {
+        "resultType": "/Lotus/Objects/Gameplay/DeadGrineerLoot",
+        "price": 0,
+        "time": 60,
+        "skipTimePrice": 0,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 20
+            }
+        ],
+        "capacityCost": 2
+    },
+    "/Lotus/Levels/ClanDojo/ComponentPropRecipes/VaultTestRecipe": {
+        "resultType": "/Lotus/Types/Enemies/Corpus/BipedRobot/BipedStumpDeco",
+        "price": 0,
+        "time": 60,
+        "skipTimePrice": 0,
+        "ingredients": [
+            {
+                "ItemType": "/Lotus/Types/Items/MiscItems/Ferrite",
+                "ItemCount": 10
+            }
+        ],
+        "capacityCost": 3,
+        "requiredInVault": true
+    }
+}

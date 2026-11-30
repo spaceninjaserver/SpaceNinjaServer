@@ -1,17 +1,18 @@
 import { getJSONfromString } from "../../helpers/stringHelpers.ts";
 import { addMiscItems, freeUpSlot, getInventory2, updateCredits } from "../../services/inventoryService.ts";
-import { getAccountIdForRequest } from "../../services/loginService.ts";
+import { getAccountForRequest, getBuildVersion } from "../../services/loginService.ts";
+import { getDojoResearch } from "../../services/itemDataService.ts";
 import type { IOid } from "../../types/commonTypes.ts";
 import type { ICrewShipComponentFingerprint } from "../../types/inventoryTypes/inventoryTypes.ts";
 import { eInventorySlot } from "../../types/inventoryTypes/inventoryTypes.ts";
 import type { IInventoryChanges } from "../../types/purchaseTypes.ts";
 import type { RequestHandler } from "express";
-import { ExportCustoms, ExportDojoRecipes } from "warframe-public-export-plus";
+import { ExportCustoms } from "warframe-public-export-plus";
 
 export const crewShipFusionController: RequestHandler = async (req, res) => {
-    const accountId = await getAccountIdForRequest(req);
+    const account = await getAccountForRequest(req);
     const inventory = await getInventory2(
-        accountId,
+        account._id.toString(),
         "CrewShipWeapons",
         "CrewShipWeaponSkins",
         "CrewShipSalvagedWeapons",
@@ -35,7 +36,7 @@ export const crewShipFusionController: RequestHandler = async (req, res) => {
 
     // Charge partial repair cost if fusing with an identified but unrepaired part
     if (payload.SourceRecipe) {
-        const recipe = ExportDojoRecipes.research[payload.SourceRecipe];
+        const recipe = getDojoResearch(payload.SourceRecipe, getBuildVersion(req, account))!;
         updateCredits(inventory, Math.round(recipe.price * 0.4), inventoryChanges);
         const miscItemChanges = recipe.ingredients.map(x => ({ ...x, ItemCount: Math.round(x.ItemCount * -0.4) }));
         addMiscItems(inventory, miscItemChanges);

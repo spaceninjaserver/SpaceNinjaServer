@@ -17,8 +17,8 @@ import { eDojoRequestStatus, type IDojoContributable, type IGuildMemberDatabase 
 import type { IMiscItem } from "../../types/inventoryTypes/inventoryTypes.ts";
 import type { IInventoryChanges } from "../../types/purchaseTypes.ts";
 import type { RequestHandler } from "express";
-import type { IDojoBuild } from "warframe-public-export-plus";
-import { ExportDojoRecipes } from "warframe-public-export-plus";
+import type { TDojoDecoData } from "../../services/itemDataService.ts";
+import { getDojoDeco, getDojoRoom } from "../../services/itemDataService.ts";
 import { getRecipe } from "../../services/itemDataService.ts";
 
 interface IContributeToDojoComponentRequest {
@@ -81,10 +81,7 @@ export const contributeToDojoComponentController: RequestHandler = async (req, r
         }
 
         const recipe = getRecipe(cRecipe.RecipeType, buildVersion)!;
-        const meta: IDojoBuild = {
-            name: "",
-            description: "",
-            icon: "",
+        const meta: TDojoDecoData = {
             time: recipe.buildTime,
             price: recipe.buildPrice,
             ingredients: recipe.ingredients,
@@ -97,7 +94,7 @@ export const contributeToDojoComponentController: RequestHandler = async (req, r
         if (request.DecoId) {
             throw new Error("attempt to contribute to a deco in an unfinished room?!");
         }
-        const meta = Object.values(ExportDojoRecipes.rooms).find(x => x.resultType == component.pf)!;
+        const meta = getDojoRoom(component.pf, buildVersion)!;
         processContribution(guild, guildMember, request, inventory, inventoryChanges, meta, component);
         // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
         if (component.CompletionTime) {
@@ -107,7 +104,7 @@ export const contributeToDojoComponentController: RequestHandler = async (req, r
         // Room is past "Collecting Materials"
         if (request.DecoId) {
             const deco = component.Decos!.find(x => x._id.equals(request.DecoId))!;
-            const meta = Object.values(ExportDojoRecipes.decos).find(x => x.resultType == deco.Type)!;
+            const meta = getDojoDeco(deco.Type, buildVersion)!;
             processContribution(guild, guildMember, request, inventory, inventoryChanges, meta, deco);
         }
     }
@@ -126,7 +123,7 @@ const processContribution = (
     request: IContributeToDojoComponentRequest,
     inventory: Pick<TInventoryDatabaseDocument, "infiniteCredits" | "RegularCredits" | "MiscItems">,
     inventoryChanges: IInventoryChanges,
-    meta: IDojoBuild,
+    meta: TDojoDecoData,
     component: IDojoContributable,
     disableScaling?: boolean
 ): void => {
