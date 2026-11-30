@@ -5645,18 +5645,15 @@ export const getRegion = async (uniqueName: string, buildVersion: number): Promi
 };
 
 export const getRegions = async (buildVersion: number): Promise<Record<string, IRegion>> => {
-    // after U27.2.0 OriginSolarMapRedux moved to binary format, so we don't have data for it
-    if (buildVersion <= gameToBuildVersionInt["27.2.0"]) {
-        const target =
-            buildVersion < gameToBuildVersionInt["14.0.0"]
-                ? "SolStarChart"
-                : buildVersion < gameToBuildVersionInt["18.16.0"]
-                  ? "OriginSolarMap"
-                  : "OriginSolarMapRedux";
-        const version = await getLegacyDataVersion(target, buildVersion);
-        if (version) {
-            return await getLegacySolarMapData(target, version);
-        }
+    const target =
+        buildVersion < gameToBuildVersionInt["14.0.0"]
+            ? "SolStarChart"
+            : buildVersion < gameToBuildVersionInt["18.16.0"]
+              ? "OriginSolarMap"
+              : "OriginSolarMapRedux";
+    const version = await getLegacyDataVersion(target, buildVersion);
+    if (version) {
+        return await getLegacySolarMapData(target, version);
     }
     return ExportRegions;
 };
