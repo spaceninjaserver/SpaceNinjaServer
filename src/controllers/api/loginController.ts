@@ -62,7 +62,7 @@ export const loginController: RequestHandler = async (request, response) => {
     const buildLabel = getBuildLabelForUnauthenticatedRequest(request);
     const buildVersion = buildLabelToVersionInt(buildLabel);
 
-    if (buildVersion > buildLabelToVersionInt("2026.08.19.11.06") && !args.dev) {
+    if (buildVersion > 202610280954 && !args.dev) {
         response.status(400).json({ error: "I'm making a list and checking it twice" });
         return;
     }

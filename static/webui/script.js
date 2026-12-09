@@ -1800,12 +1800,13 @@ function fetchItemList() {
                 } else if (type == "WeaponSkins") {
                     let beardNumber = 1;
                     items.forEach(item => {
+                        const isBeard = item.uniqueName.includes("/Beards/");
+                        const beardIndex = isBeard ? beardNumber++ : 0;
                         if (item.name == "") {
-                            if (item.uniqueName.includes("/Beards/")) {
+                            if (isBeard) {
                                 item.name = getAddDict(
                                     "/Lotus/Language/Operator/TennoCustomization_DrifterBeardName"
-                                ).replaceAll("|INDEX|", beardNumber.toString().padStart(3, "0"));
-                                beardNumber++;
+                                ).replaceAll("|INDEX|", beardIndex.toString().padStart(3, "0"));
                             } else {
                                 item.name = item.uniqueName;
                             }
