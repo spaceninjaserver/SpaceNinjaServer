@@ -399,7 +399,7 @@ export const addMissionInventoryUpdates = async (
                 break;
             case "AffiliationChanges":
                 // Update 'Standing' and 'Title'. Associated alignment & limit bin updates are also provided by the client.
-                updateSyndicate(inventory, value);
+                await updateSyndicate(inventory, buildVersion, value);
                 break;
             // Incarnon Challenges
             case "EvolutionProgress": {

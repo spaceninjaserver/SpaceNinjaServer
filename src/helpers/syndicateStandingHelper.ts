@@ -22,6 +22,10 @@ export const getMinStanding = (syndicate: ISyndicate, title: number): number => 
     return syndicate.titles.find(x => x.level == title)!.minStanding;
 };
 
+export const getAbsoluteMinStanding = (syndicate: ISyndicate): number => {
+    return Math.min(0, ...(syndicate.titles ?? []).map(x => x.minStanding));
+};
+
 export const getTitleBounds = (
     syndicate: ISyndicate,
     title: number
