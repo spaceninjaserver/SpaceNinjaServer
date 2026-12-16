@@ -2,6 +2,7 @@ import type { TFaction, TMissionType } from "warframe-public-export-plus";
 import type { CalendarSeasonType, IConquest, IConquestMission, TConquestType } from "../types/worldStateTypes.ts";
 import { mixSeeds, SRng } from "./rngService.ts";
 import { EPOCH } from "../constants/timeConstants.ts";
+import gameToBuildVersionInt from "../constants/gameToBuildVersionInt.ts";
 
 const missionAndFactionTypes: Record<TConquestType, Partial<Record<TMissionType, TFaction[]>>> = {
     CT_LAB: {
@@ -347,7 +348,11 @@ const conquestStartingDay: Record<TConquestType, number> = {
 };
 
 // This function produces identical results to clients pre-40.0.0.
-const getFrameVariables = (conquestType: TConquestType, time: number): [string, string, string, string] => {
+const getFrameVariables = (
+    conquestType: TConquestType,
+    time: number,
+    buildVersion: number
+): [string, string, string, string] => {
     const day = Math.floor((time - 1391990400_000) / 86400_000) - conquestStartingDay[conquestType];
     const week = Math.floor(day / 7) + 1;
     const frameVariables = [
@@ -369,7 +374,10 @@ const getFrameVariables = (conquestType: TConquestType, time: number): [string, 
         "DecayingFlesh",
         "VoidEnergyOverload",
         "DullBlades",
-        "Undersupplied"
+        "Undersupplied",
+        ...(buildVersion >= gameToBuildVersionInt["44.0.0"]
+            ? ["AoeDebuff", "RangeDebuff", "ChannelDrain", "NoPets", "AnemicShields", "InfectedWounds"]
+            : [])
     ];
     const mag = Math.floor(frameVariables.length / 4);
     const rng = new SRng(conquestStartingDay[conquestType] + Math.floor(week / mag));
@@ -381,7 +389,8 @@ const getFrameVariables = (conquestType: TConquestType, time: number): [string, 
 export const getConquest = (
     conquestType: TConquestType,
     week: number,
-    season: CalendarSeasonType | null
+    season: CalendarSeasonType | null,
+    buildVersion: number
 ): IConquest => {
     const rng = new SRng(mixSeeds(conquestStartingDay[conquestType], week));
 
@@ -419,7 +428,7 @@ export const getConquest = (
         Expiry: { $date: { $numberLong: weekEnd.toString() } },
         Type: conquestType,
         Missions: missions,
-        Variables: getFrameVariables(conquestType, weekStart),
+        Variables: getFrameVariables(conquestType, weekStart, buildVersion),
         RandomSeed: rng.randomInt(0, 1_000_000)
     };
 };

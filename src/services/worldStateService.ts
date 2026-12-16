@@ -4549,14 +4549,14 @@ export const getWorldState = (
     }
 
     const season = (["CST_WINTER", "CST_SPRING", "CST_SUMMER", "CST_FALL"] as const)[week % 4];
-    const labConquest = getConquest("CT_LAB", week, null);
-    const hexConquest = getConquest("CT_HEX", week, season);
+    const labConquest = getConquest("CT_LAB", week, null, buildVersion);
+    const hexConquest = getConquest("CT_HEX", week, season, buildVersion);
     if (buildVersion >= gameToBuildVersionInt["40.0.0"]) {
         worldState.Conquests = [labConquest, hexConquest];
         if (isBeforeNextExpectedWorldStateRefresh(timeMs, weekEnd)) {
             const season = (["CST_WINTER", "CST_SPRING", "CST_SUMMER", "CST_FALL"] as const)[(week + 1) % 4];
-            worldState.Conquests.push(getConquest("CT_LAB", week, null));
-            worldState.Conquests.push(getConquest("CT_HEX", week, season));
+            worldState.Conquests.push(getConquest("CT_LAB", week, null, buildVersion));
+            worldState.Conquests.push(getConquest("CT_HEX", week, season, buildVersion));
         }
     }
 
