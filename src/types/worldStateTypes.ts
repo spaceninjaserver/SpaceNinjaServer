@@ -66,9 +66,9 @@ export interface IWorldState {
     KnownCalendarSeasons: ICalendarSeason[];
     Conquests?: IConquest[];
     Descents?: IDescent[];
-    PrimeVaultAvailabilities: boolean[]; // different in older versions
+    PrimeVaultAvailabilities?: boolean[]; // different in older versions
     PrimeAccessAvailability: { State: string };
-    PrimeTokenAvailability: boolean;
+    PrimeTokenAvailability?: boolean;
     PersistentEnemies: IPersistentEnemy[];
     PVPAlternativeModes: IPVPAltMode[];
     PVPActiveTournaments: IPVPTournament[];

@@ -735,6 +735,21 @@ export const getInventoryResponse = async (
         );
     }
 
+    // U44 rejects these as unknown properties
+    if (!forWebui && buildVersion >= gameToBuildVersionInt["44.0.0"]) {
+        delete inventoryResponse.Mailbox;
+        delete inventoryResponse.MadeStoryModeDecision;
+        delete (inventoryResponse as Partial<typeof inventoryResponse>).PetBin;
+        delete inventoryResponse.LoadOutPresets?.GEAR;
+        delete inventoryResponse.DialogueHistory?.Resets;
+        for (const suit of inventoryResponse.Suits) {
+            delete suit.ExtraRemaining;
+        }
+        for (const challenge of inventoryResponse.ChallengeProgress) {
+            delete challenge.ReceivedJunctionReward;
+        }
+    }
+
     // U44 moved vessel customization from MiscAccountData to VesselCustomization so translate it back for older versions
     if (buildVersion >= gameToBuildVersionInt["44.0.0"]) {
         return inventoryResponse;

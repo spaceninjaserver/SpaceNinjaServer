@@ -1,4 +1,5 @@
 import { toOid2 } from "../../helpers/inventoryHelpers.ts";
+import gameToBuildVersionInt from "../../constants/gameToBuildVersionInt.ts";
 import { Friendship } from "../../models/friendModel.ts";
 import { Inventory } from "../../models/inventoryModels/inventoryModel.ts";
 import { addAccountDataToFriendInfo, addInventoryDataToFriendInfo } from "../../services/friendService.ts";
@@ -12,8 +13,11 @@ export const getFriendsController: RequestHandler = async (req: Request, res: Re
     const account = await getAccountForRequest(req);
     const buildVersion = getBuildVersion(req, account);
     const response: IGetFriendsResponse = {
-        ActiveAvatarImageType: (await Inventory.findOne({ accountOwnerId: account._id }, "ActiveAvatarImageType"))
-            ?.ActiveAvatarImageType,
+        // U44 rejects these as unknown properties
+        ...(buildVersion < gameToBuildVersionInt["44.0.0"] && {
+            ActiveAvatarImageType: (await Inventory.findOne({ accountOwnerId: account._id }, "ActiveAvatarImageType"))
+                ?.ActiveAvatarImageType
+        }),
         Current: [],
         IncomingFriendRequests: [],
         OutgoingFriendRequests: []

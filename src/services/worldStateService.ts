@@ -2408,8 +2408,11 @@ export const getWorldState = (
         FeaturedGuilds: [],
         NodeOverrides: [],
         LibraryInfo: { LastCompletedTargetType: "/Lotus/Types/Game/Library/Targets/Research7Target" },
-        PrimeVaultAvailabilities: [false, false, false, false, false],
-        PrimeTokenAvailability: true,
+        // U44 rejects these as unknown properties
+        ...(buildVersion < gameToBuildVersionInt["44.0.0"] && {
+            PrimeVaultAvailabilities: [false, false, false, false, false],
+            PrimeTokenAvailability: true
+        }),
         PrimeAccessAvailability: { State: "PRIME1" },
         PersistentEnemies: [],
         PVPAlternativeModes: [],
@@ -6207,9 +6210,12 @@ const pushFlashSales = (
             BogoGet: item.BogoGet ?? 0,
             RegularOverride: item.RegularOverride ?? 0,
             PremiumOverride: item.PremiumOverride ?? 0,
-            Featured: item.Featured ?? category != "POPULAR",
-            Popular: item.Popular ?? category == "POPULAR",
-            BannerIndex: item.BannerIndex ?? 10
+            // U44 rejects these as unknown properties
+            ...(buildVersion < gameToBuildVersionInt["44.0.0"] && {
+                Featured: item.Featured ?? category != "POPULAR",
+                Popular: item.Popular ?? category == "POPULAR",
+                BannerIndex: item.BannerIndex ?? 10
+            })
         }))
     );
 
