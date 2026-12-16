@@ -95,6 +95,25 @@ const varzia: IVarzia = {
         { ItemType: "/Lotus/Types/StoreItems/Packages/OpulaArmourBundle", RegularPrice: 10 }
     ],
     primeSinglePacks: {
+        "/Lotus/Types/StoreItems/Packages/MegaPrimeVault/MPVSevagothPrimeSinglePack": {
+            Items: [
+                { ItemType: "/Lotus/StoreItems/Powersuits/Wraith/SevagothPrime", PrimePrice: 3 },
+                {
+                    ItemType: "/Lotus/StoreItems/Weapons/Tenno/Pistols/PrimeEpitaph/PrimeEpitaphSidearmWeapon",
+                    PrimePrice: 2
+                },
+                {
+                    ItemType: "/Lotus/StoreItems/Types/Sentinels/SentinelPowersuits/NautilusPrimeSentinelPowerSuit",
+                    PrimePrice: 2
+                },
+                { ItemType: "/Lotus/StoreItems/Upgrades/Skins/Crowns/PrimeSevagothHaloCrown", PrimePrice: 2 },
+                {
+                    ItemType: "/Lotus/Types/StoreItems/Packages/MegaPrimeVault/MPVNavicPrimeSentAccessories",
+                    PrimePrice: 1
+                }
+            ],
+            BobbleHeads: ["/Lotus/StoreItems/Types/Items/ShipDecos/SevagothPrimeBobbleHead"]
+        },
         "/Lotus/Types/StoreItems/Packages/MegaPrimeVault/MPVRevenantPrimeSinglePack": {
             Items: [
                 { ItemType: "/Lotus/StoreItems/Powersuits/Revenant/RevenantPrime", PrimePrice: 3 },
@@ -645,6 +664,21 @@ const varzia: IVarzia = {
         }
     },
     primeDualPacks: {
+        "/Lotus/Types/StoreItems/Packages/MegaPrimeVault/MPVSevagothHydroidPrimeDualPack": {
+            SinglePacks: [
+                "/Lotus/Types/StoreItems/Packages/MegaPrimeVault/MPVSevagothPrimeSinglePack",
+                "/Lotus/Types/StoreItems/Packages/MegaPrimeVault/MPVHydroidPrimeSinglePack"
+            ],
+            Relics: [
+                "/Lotus/StoreItems/Types/Game/Projections/T1VoidProjectionSevagothHydroidVaultABronze",
+                "/Lotus/StoreItems/Types/Game/Projections/T2VoidProjectionSevagothHydroidVaultABronze",
+                "/Lotus/StoreItems/Types/Game/Projections/T3VoidProjectionSevagothHydroidVaultABronze",
+                "/Lotus/StoreItems/Types/Game/Projections/T3VoidProjectionSevagothHydroidVaultBBronze",
+                "/Lotus/StoreItems/Types/Game/Projections/T4VoidProjectionSevagothHydroidVaultABronze",
+                "/Lotus/StoreItems/Types/Game/Projections/T4VoidProjectionSevagothHydroidVaultBBronze"
+            ],
+            minBuildVersionInt: gameToBuildVersionInt["44.1.4.1"]
+        },
         "/Lotus/Types/StoreItems/Packages/MegaPrimeVault/MPVRevenantBaruukPrimeDualPack": {
             SinglePacks: [
                 "/Lotus/Types/StoreItems/Packages/MegaPrimeVault/MPVRevenantPrimeSinglePack",
