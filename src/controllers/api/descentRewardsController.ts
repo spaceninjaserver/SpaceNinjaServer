@@ -89,7 +89,7 @@ export const descentRewardsController: RequestHandler = async (req, res) => {
                     Rewards: [getRandomElement(finalRewards[payload.Category])!]
                 }
             ];
-            entry.Seed = getRandomInt(-1_000_000_000, 1_000_000_000);
+            entry.Seed = getRandomInt(0, 1_000_000_000);
             entry.SelectedUpgrades = [];
         }
 
