@@ -1672,7 +1672,17 @@ const preU42YinYangRewards: TMissionDeck = [
     ]
 ];
 
-const supplementalMissionDecks: Record<string, TMissionDeck> = {};
+const supplementalMissionDecks: Record<string, TMissionDeck> = {
+    "/Lotus/Types/Game/MissionDecks/VoltEximusRewards": [
+        [
+            {
+                type: "/Lotus/StoreItems/Types/Recipes/Components/SurgeEximusBallBlueprint",
+                probability: 1,
+                itemCount: 1
+            }
+        ]
+    ]
+};
 
 export const eidolonIncursionRewards: TMissionDeck = [
     [
