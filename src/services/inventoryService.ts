@@ -3409,6 +3409,18 @@ export const cleanupInventory = (inventory: TInventoryDatabaseDocument, buildVer
             logger.debug(`migrated TennoCon2026Cust from MiscAccountData to VesselCustomization`);
         }
     }
+
+    // unlockAllJobChainBounties used to add "NokkoJobSteelPathA", which doesn't exist; the job is "NokkoJobSteelPath".
+    for (const chain of inventory.CompletedJobChains ?? []) {
+        const index = chain.Jobs.indexOf("/Lotus/Types/Gameplay/NokkoColony/Jobs/NokkoJobSteelPathA");
+        if (index != -1) {
+            chain.Jobs.splice(index, 1);
+            if (!chain.Jobs.includes("/Lotus/Types/Gameplay/NokkoColony/Jobs/NokkoJobSteelPath")) {
+                chain.Jobs.push("/Lotus/Types/Gameplay/NokkoColony/Jobs/NokkoJobSteelPath");
+            }
+            logger.debug(`replaced NokkoJobSteelPathA with NokkoJobSteelPath`);
+        }
+    }
 };
 
 export const migrateFusionTreasures = (

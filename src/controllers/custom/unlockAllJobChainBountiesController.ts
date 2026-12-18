@@ -14,7 +14,7 @@ const allNokkoColonyJobs = [
     "/Lotus/Types/Gameplay/NokkoColony/Jobs/NokkoJobA",
     "/Lotus/Types/Gameplay/NokkoColony/Jobs/NokkoJobB",
     "/Lotus/Types/Gameplay/NokkoColony/Jobs/NokkoJobC",
-    "/Lotus/Types/Gameplay/NokkoColony/Jobs/NokkoJobSteelPathA",
+    "/Lotus/Types/Gameplay/NokkoColony/Jobs/NokkoJobSteelPath",
     "/Lotus/Types/Gameplay/NokkoColony/Jobs/NokkoJobSteelPathB",
     "/Lotus/Types/Gameplay/NokkoColony/Jobs/NokkoJobSteelPathC"
 ];
