@@ -3,7 +3,7 @@ import { logger } from "../../utils/logger.ts";
 import type { IWeekGuildVaultBonusReward } from "../../types/inventoryTypes/inventoryTypes.ts";
 import { getAccountIdForRequest } from "../../services/loginService.ts";
 import { combineInventoryChanges, getInventory, getInventory2 } from "../../services/inventoryService.ts";
-import { createWeeklyGuildVaultBonus } from "../../services/guildService.ts";
+import { getWeeklyGuildVaultBonus } from "../../services/guildService.ts";
 import { handleStoreItemAcquisition } from "../../services/purchaseService.ts";
 import type { IInventoryChanges } from "../../types/purchaseTypes.ts";
 
@@ -13,9 +13,7 @@ export const guildVaultBonusRewardsController: RequestHandler = async (req, res)
         const payload = JSON.parse(String(req.body)) as IRollGuildVaultBonusRequest;
 
         const inventory = await getInventory2(accountId, "WeeklyGuildVaultBonusInfo");
-        const weeklyBonus = { ...createWeeklyGuildVaultBonus(payload.WeekCount), Progress: 0 };
-
-        inventory.WeeklyGuildVaultBonusInfo = [weeklyBonus]; // TODO: Probably should not replace the entire array if there were unclaimed rewards or something?
+        const weeklyBonus = getWeeklyGuildVaultBonus(inventory, payload.WeekCount);
         await inventory.save();
 
         res.json({

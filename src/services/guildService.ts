@@ -660,8 +660,13 @@ const guildVaultBonusRegions = [
     "/Lotus/Language/Locations/Duviri"
 ] as const;
 
-export const createWeeklyGuildVaultBonus = (weekCount: number): Omit<IWeeklyGuildVaultBonus, "Progress"> => {
+const getGuildVaultBonusRegion = (weekCount: number): { rng: SRng; bonusRegion: string } => {
     const rng = new SRng(weekCount);
+    return { rng, bonusRegion: rng.randomElement(guildVaultBonusRegions)! };
+};
+
+export const createWeeklyGuildVaultBonus = (weekCount: number): Omit<IWeeklyGuildVaultBonus, "Progress"> => {
+    const { rng, bonusRegion } = getGuildVaultBonusRegion(weekCount);
     const getReward = (tier: ITypeCount[], pointThreshold: number): IWeekGuildVaultBonusReward => {
         const reward = rng.randomElement(tier)!;
         return {
@@ -673,7 +678,7 @@ export const createWeeklyGuildVaultBonus = (weekCount: number): Omit<IWeeklyGuil
     };
     const bonus: Omit<IWeeklyGuildVaultBonus, "Progress"> = {
         WeekCount: weekCount,
-        BonusRegion: rng.randomElement(guildVaultBonusRegions)!,
+        BonusRegion: bonusRegion,
         Rewards: [
             getReward(tierARewards, 500),
             getReward(tierBRewards, 1000),
@@ -682,6 +687,20 @@ export const createWeeklyGuildVaultBonus = (weekCount: number): Omit<IWeeklyGuil
         ]
     };
     return bonus;
+};
+
+export const getWeeklyGuildVaultBonus = (
+    inventory: Pick<TInventoryDatabaseDocument, "WeeklyGuildVaultBonusInfo">,
+    weekCount: number
+): IWeeklyGuildVaultBonus => {
+    const existing = Array.isArray(inventory.WeeklyGuildVaultBonusInfo)
+        ? inventory.WeeklyGuildVaultBonusInfo.find(x => x.WeekCount == weekCount)
+        : undefined;
+    if (existing) {
+        return existing;
+    }
+    inventory.WeeklyGuildVaultBonusInfo = [{ ...createWeeklyGuildVaultBonus(weekCount), Progress: 0 }];
+    return (inventory.WeeklyGuildVaultBonusInfo as IWeeklyGuildVaultBonus[])[0];
 };
 
 // https://wiki.warframe.com/w/Clan_Weekly_Initiatives
@@ -853,11 +872,7 @@ export const addGuildVaultBonus = async (
         return undefined;
     }
     const weekCount = Math.trunc((Date.now() - KAHL_EPOCH) / unixTimesInMs.week);
-    const weeklyBonus = Array.isArray(inventory.WeeklyGuildVaultBonusInfo)
-        ? inventory.WeeklyGuildVaultBonusInfo.find(x => x.WeekCount == weekCount)
-        : undefined;
-    // The week's entry is only rolled once the clan screen is opened. The region is the same without it.
-    const bonusRegion = weeklyBonus?.BonusRegion ?? new SRng(weekCount).randomElement(guildVaultBonusRegions)!;
+    const { bonusRegion } = getGuildVaultBonusRegion(weekCount);
     const node = missionReport.RewardInfo?.node;
     const systemName = node && node in ExportRegions ? ExportRegions[node].systemName : undefined;
     // The bonus region is doubled. Railjack nodes have a _SPACE suffix that the client's region name for Veil Proxima doesn't.
@@ -899,10 +914,9 @@ export const addGuildVaultBonus = async (
         resources.map(x => ({ ...x }))
     );
     await guild.save();
-    if (weeklyBonus) {
-        weeklyBonus.Progress =
-            (weeklyBonus.Progress ?? 0) + points * (inventory.guildVaultBonusProgressMultiplierOverride ?? 3);
-    }
+    const weeklyBonus = getWeeklyGuildVaultBonus(inventory, weekCount);
+    weeklyBonus.Progress =
+        (weeklyBonus.Progress ?? 0) + points * (inventory.guildVaultBonusProgressMultiplierOverride ?? 3);
     return { GuildVaultBonusResources: resources, GuildVaultBonusMultiplier: multiplier };
 };
 
