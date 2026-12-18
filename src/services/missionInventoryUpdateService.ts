@@ -1193,6 +1193,23 @@ const labConquestRewards: IConquestReward[] = [
     }
 ];
 
+// 44.0.0 - 44.0.2: a new reward at 34, arcane moved to 37, final reward to 40.
+const labConquestRewardsU44_0: IConquestReward[] = [
+    ...labConquestRewards.slice(0, -2),
+    {
+        at: 34,
+        pool: [
+            {
+                type: "/Lotus/StoreItems/Types/Items/MiscItems/DistillPoints",
+                itemCount: 20,
+                probability: 1
+            }
+        ]
+    },
+    { ...labConquestRewards[labConquestRewards.length - 2], at: 37 },
+    { ...labConquestRewards[labConquestRewards.length - 1], at: 40 }
+];
+
 const hexConquestRewards: IConquestReward[] = [
     {
         at: 5,
@@ -1254,6 +1271,22 @@ const hexConquestRewards: IConquestReward[] = [
             }
         ]
     }
+];
+
+const hexConquestRewardsU44_0: IConquestReward[] = [
+    ...hexConquestRewards.slice(0, -2),
+    {
+        at: 34,
+        pool: [
+            {
+                type: "/Lotus/StoreItems/Types/Items/MiscItems/1999ConquestBucks",
+                itemCount: 6,
+                probability: 1
+            }
+        ]
+    },
+    { ...hexConquestRewards[hexConquestRewards.length - 2], at: 37 },
+    { ...hexConquestRewards[hexConquestRewards.length - 1], at: 40 }
 ];
 
 const droptableAliases: Record<string, string> = {
@@ -1611,6 +1644,10 @@ export const addMissionRewards = async (
     }
 
     if (rewardInfo.ConquestCompleted !== undefined) {
+        // 44.0.0 - 44.0.2 gave 3 points for the Warframe and reward track extended to 40, reverted in 44.0.3.
+        const isU44_0 =
+            buildVersion >= gameToBuildVersionInt["44.0.0"] && buildVersion < gameToBuildVersionInt["44.0.3"];
+
         let score = 1;
         if (rewardInfo.ConquestHardModeActive === 1) score += 3;
 
@@ -1618,6 +1655,13 @@ export const addMissionRewards = async (
             score += rewardInfo.ConquestPersonalModifiersActive;
         if (rewardInfo.ConquestEquipmentSuggestionsFulfilled !== undefined)
             score += rewardInfo.ConquestEquipmentSuggestionsFulfilled;
+        if (rewardInfo.ConquestEquipmentSuggestionsFulfilledBitfield !== undefined) {
+            const bitfield = rewardInfo.ConquestEquipmentSuggestionsFulfilledBitfield;
+            if (bitfield & 1) score += isU44_0 ? 3 : 1; // Warframe
+            if (bitfield & 2) score += 1; // Primary
+            if (bitfield & 4) score += 1; // Secondary
+            if (bitfield & 8) score += 1; // Melee
+        }
 
         score *= rewardInfo.ConquestCompleted + 1;
 
@@ -1634,7 +1678,7 @@ export const addMissionRewards = async (
         if (conquestType == "HexConquest") {
             inventory.EchoesHexConquestCacheScoreMission ??= 0;
             if (score > inventory.EchoesHexConquestCacheScoreMission) {
-                for (const reward of hexConquestRewards) {
+                for (const reward of isU44_0 ? hexConquestRewardsU44_0 : hexConquestRewards) {
                     if (score >= reward.at && inventory.EchoesHexConquestCacheScoreMission < reward.at) {
                         const rolled = getRandomReward(reward.pool)!;
                         logger.debug(`rolled hex conquest reward for reaching ${reward.at} points`, rolled);
@@ -1649,7 +1693,7 @@ export const addMissionRewards = async (
         } else {
             inventory.EntratiLabConquestCacheScoreMission ??= 0;
             if (score > inventory.EntratiLabConquestCacheScoreMission) {
-                for (const reward of labConquestRewards) {
+                for (const reward of isU44_0 ? labConquestRewardsU44_0 : labConquestRewards) {
                     if (score >= reward.at && inventory.EntratiLabConquestCacheScoreMission < reward.at) {
                         const rolled = getRandomReward(reward.pool)!;
                         logger.debug(`rolled lab conquest reward for reaching ${reward.at} points`, rolled);

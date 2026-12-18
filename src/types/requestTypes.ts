@@ -223,6 +223,7 @@ export interface IRewardInfo extends IBountyRewardInfo {
     ConquestType?: string;
     ConquestCompleted?: number;
     ConquestEquipmentSuggestionsFulfilled?: number;
+    ConquestEquipmentSuggestionsFulfilledBitfield?: number; // 1 = Warframe, 2 = Primary, 4 = Secondary, 8 = Melee
     ConquestPersonalModifiersActive?: number;
     ConquestStickersActive?: number;
     ConquestHardModeActive?: number;
