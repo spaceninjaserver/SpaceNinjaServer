@@ -913,24 +913,146 @@
                     <h5 class="card-header" data-loc="detailedView_equipmentFeaturesLabel"></h5>
                     <div id="equipmentFeaturesButtons-card" class="card-body d-flex flex-wrap gap-2"></div>
                 </div>
-                <div id="u5ModEdit-card" class="card mb-3 d-none">
-                    <h5 class="card-header" data-loc="detailedView_u5ModEditLabel"></h5>
-                    <div class="card-body">
-                        <p id="u5ModEdit-Description" data-loc="detailedView_u5ModEditDescription"></p>
-                        <form class="mb-3" onsubmit="handleU5ModEdit(event)">
-                            <div class="d-flex gap-2 align-items-end">
-                                <div class="mb-2">
-                                    <label for="u5ModEdit-fits" class="form-label" data-loc="detailedView_u5ModEditFits"></label>
-                                    <select id="u5ModEdit-fits" class="form-control"></select>
-                                </div>
-                                <div class="mb-2">
-                                    <label for="u5ModEdit-reqLevel" class="form-label" data-loc="detailedView_u5ModEditReqLevel"></label>
-                                    <input type="number" id="u5ModEdit-reqLevel" min="0" max="30" step="1" class="form-control" style="max-width:100px" />
+                <div id="rivenEdit-card" class="d-none">
+                    <div class="row g-3 mb-3">
+                        <div class="col-lg-7">
+                            <div class="card">
+                                <h5 class="card-header" data-loc="rivenEditor_label"></h5>
+                                <div class="card-body">
+                                    <div class="d-flex flex-wrap column-gap-3 align-items-end mb-2">
+                                        <div class="flex-grow-1">
+                                            <label for="rivenEditor-type" class="form-label" data-loc="rivenEditor_type"></label>
+                                            <select id="rivenEditor-type" class="form-control"></select>
+                                        </div>
+                                        <div class="form-check py-2">
+                                            <input type="checkbox" id="rivenEditor-veiled" class="form-check-input" />
+                                            <label for="rivenEditor-veiled" class="form-check-label" data-loc="rivenEditor_veiled"></label>
+                                        </div>
+                                    </div>
+                                    <div id="rivenEditor-unveiledFields">
+                                        <div class="mb-2">
+                                            <label for="rivenEditor-compat" class="form-label"><span data-loc="rivenEditor_weapon"></span><span id="rivenEditor-disposition"></span></label>
+                                            <select id="rivenEditor-compat" class="form-control"></select>
+                                        </div>
+                                        <div class="d-flex flex-wrap gap-2 align-items-end">
+                                            <div class="mb-2">
+                                                <label for="rivenEditor-pol" class="form-label" data-loc="rivenEditor_polarity"></label>
+                                                <select id="rivenEditor-pol" class="form-control"></select>
+                                            </div>
+                                            <div class="mb-2">
+                                                <label for="rivenEditor-lvl" class="form-label" data-loc="code_rank"></label>
+                                                <input type="number" id="rivenEditor-lvl" min="0" max="8" class="form-control" style="max-width:100px" />
+                                            </div>
+                                            <div class="mb-2">
+                                                <label for="rivenEditor-lvlReq" class="form-label" data-loc="rivenEditor_masteryReq"></label>
+                                                <input type="number" id="rivenEditor-lvlReq" min="0" class="form-control" style="max-width:100px" />
+                                            </div>
+                                            <div class="mb-2">
+                                                <label for="rivenEditor-rerolls" class="form-label" data-loc="code_rerollsNumber"></label>
+                                                <input type="number" id="rivenEditor-rerolls" min="0" class="form-control" style="max-width:100px" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="rivenEditor-veiledFields">
+                                        <div class="mb-2">
+                                            <label for="rivenEditor-challenge" class="form-label" data-loc="rivenEditor_challenge"></label>
+                                            <select id="rivenEditor-challenge" class="form-control"></select>
+                                        </div>
+                                        <div class="mb-2">
+                                            <label for="rivenEditor-complication" class="form-label" data-loc="rivenEditor_complication"></label>
+                                            <select id="rivenEditor-complication" class="form-control"></select>
+                                        </div>
+                                        <div class="d-flex flex-wrap gap-2 align-items-end">
+                                            <div class="mb-2">
+                                                <label for="rivenEditor-required" class="form-label"><span data-loc="rivenEditor_required"></span><span id="rivenEditor-countRange"></span></label>
+                                                <input type="number" id="rivenEditor-required" min="1" class="form-control" style="max-width:100px" />
+                                            </div>
+                                            <div class="mb-2">
+                                                <label for="rivenEditor-progress" class="form-label" data-loc="rivenEditor_progress"></label>
+                                                <input type="number" id="rivenEditor-progress" min="0" class="form-control" style="max-width:100px" />
+                                            </div>
+                                        </div>
+                                        <div class="form-check mb-2">
+                                            <input type="checkbox" id="rivenEditor-isSentinel" class="form-check-input" />
+                                            <label for="rivenEditor-isSentinel" class="form-check-label" data-loc="rivenEditor_isSentinel"></label>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
-                            <div id="u5ModEdit-upgradeFields" class="mb-2"></div>
-                            <button class="btn btn-primary" type="submit" value="set" data-loc="general_setButton"></button>
-                        </form>
+                        </div>
+                        <div class="col-lg-5">
+                            <div class="card h-100">
+                                <h5 class="card-header" data-loc="rivenEditor_preview"></h5>
+                                <div class="card-body d-flex flex-column">
+                                    <p id="rivenEditor-preview" class="flex-grow-1 overflow-auto" style="flex-basis: 0; min-height: 6rem"></p>
+                                    <div>
+                                        <button id="rivenEditor-submit" class="btn btn-primary"></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="rivenEditor-stats" class="row g-3 mb-3">
+                        <div class="col-lg-6">
+                            <div class="card h-100">
+                                <h5 class="card-header"><span id="rivenEditor-buffsTitle" data-loc="rivenEditor_buffsCount" data-loc-replace="0"></span> <abbr id="rivenEditor-advancedTraitHint" data-loc-title="rivenEditor_advancedTraitHint"></abbr></h5>
+                                <div id="rivenEditor-buffs" class="card-body"></div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="card h-100">
+                                <h5 class="card-header"><span id="rivenEditor-cursesTitle" data-loc="rivenEditor_cursesCount" data-loc-replace="0"></span></h5>
+                                <div id="rivenEditor-curses" class="card-body"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card mb-3">
+                        <h5 class="card-header" data-loc="mods_fingerprint"></h5>
+                        <div class="card-body">
+                            <textarea id="rivenEditor-fingerprint" class="form-control" rows="3"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div id="u5ModEdit-card" class="d-none">
+                    <div class="row g-3 mb-3">
+                        <div class="col-lg-7">
+                            <div class="card h-100">
+                                <h5 class="card-header" data-loc="detailedView_u5ModEditLabel"></h5>
+                                <div class="card-body">
+                                    <div class="d-flex flex-wrap gap-2 align-items-end">
+                                        <div class="mb-2 flex-grow-1">
+                                            <label for="u5ModEdit-fits" class="form-label" data-loc="detailedView_u5ModEditFits"></label>
+                                            <select id="u5ModEdit-fits" class="form-control"></select>
+                                        </div>
+                                        <div class="mb-2">
+                                            <label for="u5ModEdit-reqLevel" class="form-label" data-loc="detailedView_u5ModEditReqLevel"></label>
+                                            <input type="number" id="u5ModEdit-reqLevel" min="0" max="30" step="1" class="form-control" style="max-width:100px" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-5">
+                            <div class="card h-100">
+                                <h5 class="card-header" data-loc="rivenEditor_preview"></h5>
+                                <div class="card-body d-flex flex-column">
+                                    <p id="u5ModEdit-preview" class="flex-grow-1 overflow-auto" style="flex-basis: 0; min-height: 6rem"></p>
+                                    <div>
+                                        <button id="u5ModEdit-submit" class="btn btn-primary" data-loc="general_setButton"></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card mb-3">
+                        <h5 class="card-header"><span id="u5ModEdit-upgradesTitle" data-loc="detailedView_u5ModEditUpgrades" data-loc-replace="0"></span> <abbr id="u5ModEdit-upgradesHint" data-loc-title="detailedView_u5ModEditDescription"></abbr></h5>
+                        <div id="u5ModEdit-upgrades" class="card-body"></div>
+                    </div>
+                    <div class="card mb-3">
+                        <h5 class="card-header" data-loc="mods_fingerprint"></h5>
+                        <div class="card-body">
+                            <textarea id="u5ModEdit-fingerprint" class="form-control" rows="3"></textarea>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -941,18 +1063,10 @@
                         <div class="card mb-3">
                             <h5 class="card-header" data-loc="mods_addRiven"></h5>
                             <form class="card-body" onsubmit="doAcquireRiven();return false;">
-                                <select class="form-control mb-3" id="addriven-type">
-                                    <option value="LotusArchgunRandomModRare">LotusArchgunRandomModRare</option>
-                                    <option value="LotusModularMeleeRandomModRare">LotusModularMeleeRandomModRare</option>
-                                    <option value="LotusModularPistolRandomModRare">LotusModularPistolRandomModRare</option>
-                                    <option value="LotusPistolRandomModRare">LotusPistolRandomModRare</option>
-                                    <option value="LotusRifleRandomModRare" selected>LotusRifleRandomModRare</option>
-                                    <option value="LotusShotgunRandomModRare">LotusShotgunRandomModRare</option>
-                                    <option value="PlayerMeleeWeaponRandomModRare">PlayerMeleeWeaponRandomModRare</option>
-                                </select>
+                                <select class="form-control mb-3" id="addriven-type"></select>
                                 <textarea id="addriven-fingerprint" class="form-control mb-3" data-loc-placeholder="mods_fingerprint"></textarea>
                                 <button class="btn btn-primary" style="margin-right: 5px" type="submit" data-loc="general_addButton" data-enabling-permission="addItems"></button>
-                                <a href="riven-tool/" target="_blank" data-loc="mods_fingerprintHelp"></a>
+                                <a href="#" onclick="openRivenCreator();return false;" data-loc="rivenEditor_open"></a>
                             </form>
                         </div>
                         <div class="card">
@@ -1170,9 +1284,9 @@
     <script src="/webui/libs/jquery-3.6.0.min.js"></script>
     <script src="/webui/libs/whirlpool-js.min.js"></script>
     <script src="/webui/libs/single.js"></script>
-    <script src="/webui/riven-tool/RivenParser.js"></script>
     <script src="/webui/config.js"></script>
     <script src="/webui/script.js"></script>
+    <script src="/webui/script.modEditor.js"></script>
     <script src="/webui/script.importSamples.js" async defer></script>
     <script src="/webui/libs/bootstrap.bundle.min.js"></script>
     <script>

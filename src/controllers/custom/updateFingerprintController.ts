@@ -3,7 +3,14 @@ import type { WeaponTypeInternal } from "../../services/itemDataService.ts";
 import { getAccountIdForRequest } from "../../services/loginService.ts";
 import type { RequestHandler } from "express";
 import { sendWsBroadcastToGame } from "../../services/wsService.ts";
+import { ExportUpgrades } from "warframe-public-export-plus";
 import type { TRarity } from "warframe-public-export-plus";
+import type { RivenFingerprint } from "../../helpers/rivenHelper.ts";
+
+const isRivenType = (type: string): boolean =>
+    type.startsWith("/Lotus/Upgrades/Mods/Randomized/") &&
+    type in ExportUpgrades &&
+    !!ExportUpgrades[type].upgradeEntries;
 
 export const updateFingerprintController: RequestHandler = async (req, res) => {
     const accountId = await getAccountIdForRequest(req);
@@ -28,6 +35,14 @@ export const updateFingerprintController: RequestHandler = async (req, res) => {
         const item = inventory.Upgrades.id(request.oid);
         if (item) {
             const newUpgradeFingerprint = request.upgradeFingerprint;
+            if (
+                request.upgradeType &&
+                request.upgradeType != item.ItemType &&
+                isRivenType(item.ItemType) &&
+                isRivenType(request.upgradeType)
+            ) {
+                item.ItemType = request.upgradeType;
+            }
             item.UpgradeFingerprint = JSON.stringify(newUpgradeFingerprint);
             await inventory.save();
         }
@@ -62,13 +77,16 @@ interface IUpgradeRequest {
     category: "Upgrades";
     oid: string;
     action: "set";
-    upgradeFingerprint: {
-        reqLevel: number;
-        fits: string;
-        upgrades: {
-            upgrade: string;
-            valueRarity: TRarity;
-            value: number;
-        }[];
-    };
+    upgradeType?: string;
+    upgradeFingerprint:
+        | {
+              reqLevel: number;
+              fits: string;
+              upgrades: {
+                  upgrade: string;
+                  valueRarity: TRarity;
+                  value: number;
+              }[];
+          }
+        | RivenFingerprint;
 }

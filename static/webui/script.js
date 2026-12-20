@@ -1819,8 +1819,13 @@ function fetchItemList() {
                         }
                         itemMap[item.uniqueName] = { ...item, type };
                     });
-                } else if (["MissionTypes", "Nodes", "AdditionalDict", "Syndicates"].includes(type)) {
+                } else if (
+                    ["MissionTypes", "Nodes", "AdditionalDict", "Syndicates", "RivenChallenges"].includes(type)
+                ) {
                     items.forEach(item => {
+                        if (type == "RivenChallenges") {
+                            item.name = item.name.replace(/<.+>/g, "").trim();
+                        }
                         if (!itemMap[item.uniqueName]) {
                             itemMap[item.uniqueName] = { ...item, type };
                         }
@@ -1944,6 +1949,17 @@ function fetchItemList() {
                         itemMap[item.uniqueName] = { ...item, type };
                     });
                 }
+            }
+            {
+                const select = document.getElementById("addriven-type");
+                const value = select.value || "/Lotus/Upgrades/Mods/Randomized/LotusRifleRandomModRare";
+                select.replaceChildren(
+                    ...Object.values(itemMap)
+                        .filter(x => x.riven)
+                        .sort((a, b) => a.name.localeCompare(b.name))
+                        .map(x => new Option(x.name, x.uniqueName))
+                );
+                select.value = value;
             }
             resolve(itemMap);
 
@@ -2793,10 +2809,10 @@ single.getRoute("/webui/mods").on("beforeload", async function () {
                 const tr = document.createElement("tr");
                 {
                     const td = document.createElement("td");
-                    td.textContent = itemMap[fingerprint.compat]?.name ?? fingerprint.compat;
+                    td.textContent = getRivenWeaponName(itemMap, fingerprint.compat);
                     td.textContent += " ";
                     try {
-                        td.textContent += RivenParser.parseRiven(rivenType, fingerprint, 1).name;
+                        td.textContent += getRivenName(itemMap[item.ItemType].riven.stats, fingerprint.buffs);
                     } catch (e) {
                         console.warn("malformed riven", { rivenType, fingerprint });
                         td.textContent += " [Malformed Riven]";
@@ -2814,18 +2830,9 @@ single.getRoute("/webui/mods").on("beforeload", async function () {
                     td.classList = "text-end text-nowrap";
                     {
                         const a = document.createElement("a");
-                        a.href =
-                            "riven-tool/#" +
-                            encodeURIComponent(
-                                JSON.stringify({
-                                    rivenType: rivenType,
-                                    omegaAttenuation: 1,
-                                    fingerprint: fingerprint
-                                })
-                            );
-                        a.target = "_blank";
-                        a.title = loc("code_viewStats");
-                        a.innerHTML = icons.chartSimple;
+                        a.href = "/webui/details?productCategory=Upgrades&itemId=" + item.ItemId.$oid;
+                        a.title = loc("rivenEditor_label");
+                        a.innerHTML = icons.feather;
                         td.appendChild(a);
                     }
                     {
@@ -2854,24 +2861,7 @@ single.getRoute("/webui/mods").on("beforeload", async function () {
             td.textContent = itemMap[item.ItemType]?.name ?? item.ItemType;
             if (itemMap[item.ItemType]?.badReason == "u5mod") {
                 if (item.UpgradeFingerprint) {
-                    const fingerprint = JSON.parse(item.UpgradeFingerprint);
-                    if (fingerprint.fits && itemMap[item.ItemType]?.fits.length > 1) {
-                        td.textContent = loc("code_U5Mod").replace(
-                            "|TYPE|",
-                            itemMap[fingerprint.fits]?.name ?? fingerprint.fits
-                        );
-                        td.textContent = loc("code_updateSuffix")
-                            .replace("|TYPE|", td.textContent)
-                            .replace("|VALUE|", "5");
-                        if (
-                            [
-                                "/Lotus/Upgrades/Modules/GrineerMeleeModule",
-                                "/Lotus/Upgrades/Modules/TennoSwordModule"
-                            ].includes(item.ItemType)
-                        ) {
-                            td.textContent += " [" + item.ItemType.split("/").pop() + "]";
-                        }
-                    }
+                    td.textContent = getU5ModTitle(itemMap, item.ItemType, JSON.parse(item.UpgradeFingerprint).fits);
                 }
             } else if (itemMap[item.ItemType]?.badReason == "notraw") {
                 // Assuming this is a riven with a pending challenge, so rank would be N/A, but otherwise it's fine.
@@ -4239,60 +4229,30 @@ function doAcquireRiven() {
     let fingerprint;
     try {
         fingerprint = JSON.parse($("#addriven-fingerprint").val());
-        if (typeof fingerprint !== "object") {
+        if (typeof fingerprint == "string") {
             fingerprint = JSON.parse(fingerprint);
         }
     } catch (e) {
         /* empty */
     }
     if (
-        typeof fingerprint !== "object" ||
-        !("compat" in fingerprint) ||
-        !("pol" in fingerprint) ||
-        !("buffs" in fingerprint)
+        typeof fingerprint != "object" ||
+        !fingerprint ||
+        !(("compat" in fingerprint && "buffs" in fingerprint) || "challenge" in fingerprint)
     ) {
         $("#addriven-fingerprint").addClass("is-invalid").focus();
         return;
     }
-    const uniqueName = "/Lotus/Upgrades/Mods/Randomized/" + $("#addriven-type").val();
     revalidateAuthz().then(() => {
-        // Add riven type to inventory
         $.post({
             url: "/custom/addItems?" + window.authz,
             contentType: "application/json",
             data: JSON.stringify([
-                {
-                    ItemType: uniqueName,
-                    ItemCount: 1
-                }
+                { ItemType: $("#addriven-type").val(), ItemCount: 1, Fingerprint: JSON.stringify(fingerprint) }
             ])
-        }).done(function () {
-            // Get riven's assigned id
-            $.get("/api/inventory.php?" + window.authz + "&xpBasedLevelCapDisabled=1").done(data => {
-                for (const rawUpgrade of data.RawUpgrades) {
-                    if (rawUpgrade.ItemType === uniqueName) {
-                        // Add fingerprint to riven
-                        $.post({
-                            url: "/api/artifacts.php?" + window.authz,
-                            contentType: "text/plain",
-                            data: JSON.stringify({
-                                Upgrade: {
-                                    ItemType: uniqueName,
-                                    UpgradeFingerprint: JSON.stringify(fingerprint),
-                                    ItemId: rawUpgrade.LastAdded
-                                },
-                                LevelDiff: 0,
-                                Cost: 0,
-                                FusionPointCost: 0
-                            })
-                        }).done(function () {
-                            $("#addriven-fingerprint").val("");
-                            updateInventory();
-                        });
-                        break;
-                    }
-                }
-            });
+        }).done(() => {
+            $("#addriven-fingerprint").val("");
+            updateInventory();
         });
     });
 }
@@ -4937,12 +4897,24 @@ async function populateDetailedViewRoute() {
     const category = urlParams.get("productCategory");
     const item = data[category].find(x => x.ItemId.$oid == oid);
 
+    if (!oid && category == "Upgrades" && urlParams.get("rivenType")) {
+        document.getElementById("detailedView-loading").classList.add("d-none");
+        document.getElementById("detailedView-title").textContent = loc("mods_addRiven");
+        document.querySelector("#detailedView-route .text-body-secondary").textContent = "";
+        hideDetailedViewCards();
+        document.getElementById("rivenEdit-card").classList.remove("d-none");
+        new RivenEditor(itemMap, urlParams.get("rivenType"));
+        return;
+    }
+
     if (item) {
         document.getElementById("detailedView-loading").classList.add("d-none");
         const itemName =
             category == "WeaponSkins"
                 ? getWeaponSkinName(item, itemMap)
-                : (itemMap[item.ItemType]?.name ?? item.ItemType);
+                : itemMap[item.ItemType]?.badReason == "u5mod"
+                  ? getU5ModTitle(itemMap, item.ItemType)
+                  : (itemMap[item.ItemType]?.name ?? item.ItemType);
         if (item.ItemName) {
             const pipeIndex = item.ItemName.indexOf("|");
             if (pipeIndex != -1) {
@@ -5230,39 +5202,12 @@ async function populateDetailedViewRoute() {
                 : "0";
         }
 
+        if (cards.includes("rivenEdit-card")) {
+            new RivenEditor(itemMap, item.ItemType, item);
+        }
+
         if (cards.includes("u5ModEdit-card")) {
-            const oldFitsSelect = document.getElementById("u5ModEdit-fits");
-            const fitsSelect = oldFitsSelect.cloneNode(false);
-            oldFitsSelect.parentNode.replaceChild(fitsSelect, oldFitsSelect);
-            const upgradeFields = document.getElementById("u5ModEdit-upgradeFields");
-            upgradeFields.innerHTML = "";
-            const fits = itemMap[item.ItemType].fits;
-            const fp = JSON.parse(item.UpgradeFingerprint);
-            // const statAtten = fits.find(fit => fit.type == fp.fits).statAtten || 1;
-            const statAtten = 1;
-
-            fits.forEach(fit => {
-                const option = document.createElement("option");
-                option.value = fit.type;
-                option.textContent = itemMap[fit.type]?.name ?? fit.type;
-                // + (fit.statAtten ? ` (${loc("code_statAtten")}: ${fit.statAtten || 1})` : "");
-                fitsSelect.appendChild(option);
-            });
-
-            fitsSelect.addEventListener("change", () => {
-                upgradeFields.querySelectorAll(".upgrade-group").forEach(group => {
-                    updateUpgradeInput(itemMap[item.ItemType], group);
-                });
-            });
-
-            upgradeFields.setAttribute("data-stat-atten", statAtten);
-            document.getElementById("u5ModEdit-reqLevel").value = fp.reqLevel ?? 0;
-            document.getElementById("u5ModEdit-fits").value = fp.fits ?? fits[0].type;
-
-            fp.upgrades.forEach(up => {
-                createUpgradeInput(upgradeFields, itemMap, item.ItemType, up);
-            });
-            createUpgradeInput(upgradeFields, itemMap, item.ItemType, null);
+            new U5ModEditor(itemMap, item);
         }
 
         if (cards.includes("modularParts-card")) {
@@ -6126,9 +6071,10 @@ function handleValenceBonusChange(event) {
 }
 
 function hideDetailedViewCards() {
-    for (const card of document.querySelectorAll("#detailedView-route .card")) {
+    for (const card of document.querySelectorAll("#detailedView-route > .card")) {
         card.classList.add("d-none");
     }
+    document.getElementById("rivenEdit-card").classList.add("d-none");
     document.getElementById("equipmentFeaturesButtons-card").innerHTML = "";
     document.getElementById("modularParts-form").innerHTML = "";
 }
@@ -6152,6 +6098,9 @@ function getDetailedViewCards(category, item, itemMap) {
     }
     if (itemMap[item.ItemType]?.badReason == "u5mod") {
         cards.push("u5ModEdit-card");
+    }
+    if (category == "Upgrades" && itemMap[item.ItemType]?.riven) {
+        cards.push("rivenEdit-card");
     }
     if (modularWeapons.includes(item.ItemType)) {
         cards.push("modularParts-card");
@@ -6196,244 +6145,6 @@ function handleLegacyArcaneChange(event) {
             }
         });
     });
-}
-
-function handleU5ModEdit(event) {
-    event.preventDefault();
-    const urlParams = new URLSearchParams(window.location.search);
-    const action = event.submitter.value;
-    revalidateAuthz().then(() => {
-        const upgradeFields = document.getElementById("u5ModEdit-upgradeFields");
-        const upgradeGroups = Array.from(upgradeFields.children);
-        const upgrades = upgradeGroups
-            .map(group => {
-                const upgradeSelect = group.querySelector("#u5ModEdit-upgradeType");
-                const raritySelect = group.querySelector("#u5ModEdit-upgradeRarity");
-                const valueInput = group.querySelector("#u5ModEdit-upgradeValue");
-                const statAtten = parseFloat(group.parentNode.getAttribute("data-stat-atten"));
-                const value =
-                    valueInput.valueAsNumber == valueInput.min
-                        ? valueInput.valueAsNumber + 0.001
-                        : valueInput.valueAsNumber;
-                return {
-                    upgrade: upgradeSelect.value,
-                    valueRarity: raritySelect.value,
-                    value: Math.min(
-                        toU5UpgradeFingerprintValue(
-                            value / statAtten,
-                            valueInput.min / statAtten,
-                            valueInput.max / statAtten
-                        ),
-                        1
-                    )
-                };
-            })
-            .filter(item => {
-                return item.upgrade != "" && item.value != 0;
-            });
-        $.post({
-            url: "/custom/updateFingerprint?" + window.authz,
-            contentType: "application/json",
-            data: JSON.stringify({
-                category: urlParams.get("productCategory"),
-                oid: urlParams.get("itemId"),
-                action,
-                upgradeFingerprint: {
-                    reqLevel: Number(document.getElementById("u5ModEdit-reqLevel").value),
-                    fits: document.getElementById("u5ModEdit-fits").value,
-                    upgrades
-                }
-            })
-        }).done(function () {
-            toast(loc("code_succChange"));
-            updateInventory();
-        });
-    });
-}
-
-function createUpgradeInput(targetDiv, itemMap, itemType, upgrade) {
-    const meta = itemMap[itemType];
-    const statAtten = targetDiv.getAttribute("data-stat-atten") || 1;
-
-    const group = document.createElement("div");
-    group.classList.add("upgrade-group", "mb-2", "d-flex", "gap-2");
-
-    {
-        const select = document.createElement("select");
-        select.classList.add("form-control");
-        select.id = "u5ModEdit-upgradeType";
-        const optionNone = document.createElement("option");
-        select.appendChild(optionNone);
-        meta.upgrades.forEach(up => {
-            const option = document.createElement("option");
-            option.value = up.type;
-            const locType =
-                meta.fits[0].type == "/Lotus/Types/Game/LotusMeleeWeapon" && up.type == "WEAPON_FIRE_RATE"
-                    ? "WEAPON_MELEE_FIRE_RATE"
-                    : up.type;
-            if (
-                [
-                    "AVATAR_ABILITY_DURATION",
-                    "AVATAR_ABILITY_EFFICIENCY",
-                    "AVATAR_ABILITY_RANGE",
-                    "AVATAR_ABILITY_STRENGTH",
-                    "WEAPON_ARMOR_PIERCING_DAMAGE",
-                    "WEAPON_MELEE_CHARGE_RATE",
-                    "WEAPON_MELEE_HEAVY_DAMAGE",
-                    "WEAPON_STUN_CHANCE"
-                ].includes(locType)
-            ) {
-                option.textContent = loc(locType);
-            } else {
-                option.textContent = toTitleCase(itemMap["/Lotus/Language/Labels/" + locType]?.name) ?? locType;
-            }
-            select.appendChild(option);
-        });
-        if (upgrade) {
-            select.value = upgrade.upgrade;
-        }
-        select.addEventListener("change", () => {
-            updateUpgradeInput(meta, group);
-            checkAddOrDeleteUpgradeInput(itemMap, itemType);
-        });
-        group.appendChild(select);
-    }
-    {
-        const select = document.createElement("select");
-        select.classList.add("form-control");
-        select.id = "u5ModEdit-upgradeRarity";
-        ["COMMON", "UNCOMMON", "RARE"].forEach(rarity => {
-            const option = document.createElement("option");
-            option.value = rarity;
-            const locKey = itemMap["/Lotus/Language/Labels/" + rarity]?.name ?? rarity;
-            option.textContent = loc(locKey);
-            option.setAttribute("data-loc", locKey);
-            select.appendChild(option);
-        });
-        if (upgrade) {
-            select.value = upgrade.valueRarity ?? "COMMON";
-        } else {
-            select.value = "COMMON";
-        }
-        select.addEventListener("change", () => updateUpgradeInput(meta, group));
-        group.appendChild(select);
-    }
-    {
-        let valueRange = [0, 0];
-        let upgradeValue = 0;
-        let displayAsPercent = undefined;
-        if (upgrade) {
-            // U5.1 client just igrone Rare value ranges
-            const targetValueRarity = upgrade.valueRarity == "RARE" ? "UNCOMMON" : upgrade.valueRarity;
-            const upgradeMeta = meta.upgrades.find(up => up.type == upgrade.upgrade);
-            valueRange = [...(upgradeMeta.valueRarity[targetValueRarity] || [0, 0])];
-            const operation = upgradeMeta.operation;
-            displayAsPercent = upgradeMeta.displayAsPercent || operation == "MULTIPLY";
-            if (displayAsPercent) {
-                valueRange[0] = valueRange[0] * 100 - (operation == "MULTIPLY" ? 100 : 0);
-                valueRange[1] = valueRange[1] * 100 - (operation == "MULTIPLY" ? 100 : 0);
-            }
-            upgradeValue = +(
-                fromU5UpgradeFingerprintValue(upgrade.value, valueRange[0], valueRange[1]) * statAtten
-            ).toFixed(1);
-        }
-
-        const inputGroup = document.createElement("div");
-        inputGroup.classList.add("input-group", "d-flex", "flex-shrink-0");
-        inputGroup.style.flexBasis = "200px";
-
-        const input = document.createElement("input");
-        input.type = "number";
-        input.classList.add("form-control");
-        input.step = "0.1";
-        input.id = "u5ModEdit-upgradeValue";
-        input.min = valueRange[0] ? +(valueRange[0] * statAtten).toFixed(1) : 0;
-        input.max = valueRange[1] ? +(valueRange[1] * statAtten).toFixed(1) : 0;
-        input.value = upgradeValue;
-        input.title = loc("code_range").replace("|MIN|", input.min).replace("|MAX|", input.max);
-
-        const rangePrefix = document.createElement("span");
-        rangePrefix.textContent = "+";
-        rangePrefix.classList.add("input-group-text");
-
-        const rangeSuffix = document.createElement("span");
-        rangeSuffix.classList.add("input-group-text");
-        rangeSuffix.id = "u5ModEdit-upgradeValueSuffix";
-        rangeSuffix.textContent = displayAsPercent ? "%" : itemMap["/Lotus/Language/UiElements/PLACEMENT_METERS"].name;
-
-        inputGroup.appendChild(rangePrefix);
-        inputGroup.appendChild(input);
-
-        if (displayAsPercent != undefined) {
-            inputGroup.appendChild(rangeSuffix);
-        }
-
-        group.appendChild(inputGroup);
-    }
-    targetDiv.appendChild(group);
-}
-
-function updateUpgradeInput(meta, group) {
-    const fitsSelect = document.getElementById("u5ModEdit-fits");
-    const fit = meta.fits.find(f => f.type == fitsSelect.value);
-    const statAtten = fit?.statAtten || 1;
-
-    const upgradeSelect = group.querySelector("#u5ModEdit-upgradeType");
-    const raritySelect = group.querySelector("#u5ModEdit-upgradeRarity");
-    const input = group.querySelector("#u5ModEdit-upgradeValue");
-    let rangeSuffix = group.querySelector("#u5ModEdit-upgradeValueSuffix");
-
-    const upgradeMeta = meta.upgrades.find(up => up.type == upgradeSelect.value);
-    const targetValueRarity = raritySelect.value == "RARE" ? "UNCOMMON" : raritySelect.value;
-    let valueRange = [...(upgradeMeta?.valueRarity[targetValueRarity] || [0, 0])];
-    const operation = upgradeMeta?.operation;
-    const displayAsPercent = upgradeMeta?.displayAsPercent || operation == "MULTIPLY";
-    if (displayAsPercent) {
-        valueRange[0] = valueRange[0] * 100 - (operation == "MULTIPLY" ? 100 : 0);
-        valueRange[1] = valueRange[1] * 100 - (operation == "MULTIPLY" ? 100 : 0);
-    }
-    if (upgradeMeta && !rangeSuffix) {
-        rangeSuffix = document.createElement("span");
-        rangeSuffix.classList.add("input-group-text");
-        rangeSuffix.id = "u5ModEdit-upgradeValueSuffix";
-        input.parentNode.appendChild(rangeSuffix);
-    }
-    if (rangeSuffix) rangeSuffix.textContent = displayAsPercent ? "%" : "m";
-
-    const oldstatAtten = parseFloat(group.parentNode.getAttribute("data-stat-atten")) || 1;
-    const oldUpgradeValue = toU5UpgradeFingerprintValue(
-        input.valueAsNumber / oldstatAtten,
-        input.min / oldstatAtten,
-        input.max / oldstatAtten
-    );
-
-    input.min = valueRange[0] ? +(valueRange[0] * statAtten).toFixed(1) : 0;
-    input.max = valueRange[1] ? +(valueRange[1] * statAtten).toFixed(1) : 0;
-    input.title = loc("code_range").replace("|MIN|", input.min).replace("|MAX|", input.max);
-    group.parentNode.setAttribute("data-stat-atten", statAtten);
-
-    input.value =
-        +(fromU5UpgradeFingerprintValue(oldUpgradeValue, valueRange[0], valueRange[1]) * statAtten).toFixed(1) ||
-        input.max;
-    if (input.value < input.min) input.value = input.min;
-}
-
-function checkAddOrDeleteUpgradeInput(itemMap, itemType) {
-    const upgradeFields = document.getElementById("u5ModEdit-upgradeFields");
-    const upgradeGroups = Array.from(upgradeFields.children);
-
-    upgradeGroups.forEach((group, index) => {
-        const upgradeSelect = group.querySelector("#u5ModEdit-upgradeType");
-        if (!upgradeSelect.value && index !== upgradeGroups.length - 1) {
-            upgradeFields.removeChild(group);
-        }
-    });
-
-    const lastUpgradeSelect = upgradeGroups[upgradeGroups.length - 1].querySelector("#u5ModEdit-upgradeType");
-
-    if (lastUpgradeSelect.value) {
-        createUpgradeInput(upgradeFields, itemMap, itemType, null);
-    }
 }
 
 document.querySelectorAll("#sidebar .nav-link").forEach(function (elm) {
