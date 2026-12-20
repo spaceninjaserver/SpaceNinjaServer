@@ -7,10 +7,9 @@ import type { IRange, IVendor, IVendorOffer } from "warframe-public-export-plus"
 import { ExportVendors } from "warframe-public-export-plus";
 import { config } from "./configService.ts";
 import type { IAffiliation } from "../types/inventoryTypes/inventoryTypes.ts";
-import { getNightwaveSyndicateTag, nightwaveTagToSeason } from "./worldStateService.ts";
-import { legacyNightwaveVendorManifest } from "../constants/legacyNightwaveVendorManifest.ts";
+import { getNightwaveSyndicateTag } from "./worldStateService.ts";
 import { BV_LATEST } from "../constants/gameVersions.ts";
-import { getVendor, supplementalVendors } from "./itemDataService.ts";
+import { getVendorForBuild, getVendor, supplementalVendors } from "./itemDataService.ts";
 
 interface IGeneratableVendorInfo extends Omit<IVendorInfo, "ItemManifest" | "Expiry"> {
     cycleOffset?: number;
@@ -75,9 +74,9 @@ export const getVendorManifestByTypeName = (
         }
     }
     if (typeName.startsWith("/Lotus/Types/Game/VendorManifests/Events/RadioLegion")) {
-        const manifestType = getLegacyNightwaveManifestType(buildVersion);
-        if (manifestType) {
-            const manifest = legacyNightwaveVendorManifest[manifestType];
+        const manifestType = getNightwaveVendorType(buildVersion);
+        const manifest = manifestType ? getVendorForBuild(manifestType, buildVersion) : undefined;
+        if (manifestType && manifest) {
             if (typeName != manifestType) {
                 logger.debug(`swapping ${typeName} to ${manifestType} for proper nightwave shop`);
             }
@@ -114,6 +113,24 @@ export const getVendorManifestByOid = (oid: string, buildVersion: number): ICach
             return generateVendorManifest(vendorInfo, config.fullyStockedVendors);
         }
     }
+    {
+        const manifestType = getNightwaveVendorType(buildVersion);
+        if (manifestType && getVendorOid(manifestType) == oid) {
+            const manifest = getVendorForBuild(manifestType, buildVersion);
+            if (manifest) {
+                return generateVendorManifest(
+                    {
+                        _id: { $oid: oid },
+                        TypeName: manifestType,
+                        RandomSeedType: manifest.randomSeedType,
+                        cycleDuration: getCycleDuration(manifest)
+                    },
+                    config.fullyStockedVendors,
+                    manifest
+                );
+            }
+        }
+    }
     for (const [typeName, manifest] of Object.entries(ExportVendors)) {
         const typeNameOid = getVendorOid(typeName);
         if (typeNameOid == oid) {
@@ -140,25 +157,6 @@ export const getVendorManifestByOid = (oid: string, buildVersion: number): ICach
                 },
                 config.fullyStockedVendors
             );
-        }
-    }
-    {
-        const manifestType = getLegacyNightwaveManifestType(buildVersion);
-        if (manifestType) {
-            const nightwaveOid = getVendorOid(manifestType);
-            if (nightwaveOid == oid) {
-                const manifest = legacyNightwaveVendorManifest[manifestType];
-                return generateVendorManifest(
-                    {
-                        _id: { $oid: nightwaveOid },
-                        TypeName: manifestType,
-                        RandomSeedType: manifest.randomSeedType,
-                        cycleDuration: getCycleDuration(manifest)
-                    },
-                    config.fullyStockedVendors,
-                    manifest
-                );
-            }
         }
     }
     return undefined;
@@ -532,12 +530,16 @@ const generateVendorManifest = (
     return cacheEntry;
 };
 
-const getLegacyNightwaveManifestType = (buildVersion: number): string | undefined => {
-    const affiliationTag = getNightwaveSyndicateTag(buildVersion);
-    const manifests = Object.keys(legacyNightwaveVendorManifest);
-    if (!affiliationTag) return undefined;
-    const season = nightwaveTagToSeason[affiliationTag];
-    return season >= 0 && season < manifests.length ? manifests[season] : undefined;
+const getNightwaveVendorType = (buildVersion: number): string | undefined => {
+    const nightwaveVendorNames: Record<string, string> = {
+        RadioLegion2Syndicate: "RadioLegionSeason02",
+        RadioLegion3Syndicate: "RadioLegionSeason03"
+    };
+    const tag = getNightwaveSyndicateTag(buildVersion);
+    return (
+        tag &&
+        `/Lotus/Types/Game/VendorManifests/Events/${nightwaveVendorNames[tag] ?? tag.replace(/Syndicate$/, "")}VendorManifest`
+    );
 };
 
 export const selfTestServersideVendors = (): boolean => {

@@ -25,7 +25,7 @@ import { constructionEventRelays } from "../constants/constructionEvents.ts";
 import { duviriMoods } from "../constants/duviri.ts";
 import { getRandomElement, getRandomInt, sequentiallyUniqueRandomElement, SRng } from "./rngService.ts";
 import type { IMissionReward, IRegion, ITilesetMission, TFaction, TMissionType } from "warframe-public-export-plus";
-import { ExportRegions, ExportSyndicates, ExportTilesets, ExportRecipes } from "warframe-public-export-plus";
+import { ExportRegions, ExportTilesets, ExportRecipes } from "warframe-public-export-plus";
 import type {
     ICalendarDay,
     ICalendarEvent,
@@ -68,7 +68,7 @@ import {
     IceBladeChampion,
     Invasion
 } from "../models/worldStateModel.ts";
-import { toStoreItem, fromStoreItem, getRegions } from "./itemDataService.ts";
+import { toStoreItem, fromStoreItem, getRegions, getSyndicateSync } from "./itemDataService.ts";
 import { factionToInt, getConquest, getMissionTypeForLegacyOverride } from "./conquestService.ts";
 import { getDescent } from "./descentService.ts";
 import { catBreadHash } from "../helpers/stringHelpers.ts";
@@ -623,9 +623,9 @@ const withoutExcludedChallenges = (poolName: string, pool: readonly string[], mi
     return included;
 };
 
-export const getSeasonChallengePools = (syndicateTag: string): IRotatingSeasonChallengePools => {
-    if (syndicateTag in ExportSyndicates) {
-        const syndicate = ExportSyndicates[syndicateTag];
+export const getSeasonChallengePools = (syndicateTag: string, buildVersion: number): IRotatingSeasonChallengePools => {
+    const syndicate = getSyndicateSync(syndicateTag, buildVersion);
+    if (syndicate) {
         if (!syndicate.dailyChallenges || !syndicate.weeklyChallenges) {
             throw new Error(`invalid syndicate tag for nightwave: ${syndicateTag}`);
         }
@@ -4021,7 +4021,7 @@ export const getWorldState = (
             Params: "",
             ActiveChallenges: []
         };
-        const pools = getSeasonChallengePools(nightwaveSyndicateTag);
+        const pools = getSeasonChallengePools(nightwaveSyndicateTag, buildVersion);
         if (pools.daily.length > 0) {
             worldState.SeasonInfo.ActiveChallenges.push(getSeasonDailyChallenge(pools, day - 2));
             worldState.SeasonInfo.ActiveChallenges.push(getSeasonDailyChallenge(pools, day - 1));

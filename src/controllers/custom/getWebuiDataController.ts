@@ -1,6 +1,7 @@
 import type { RequestHandler } from "express";
 import { ExportSyndicates } from "warframe-public-export-plus";
-import type { TStandingLimitBin } from "warframe-public-export-plus";
+import type { ISyndicate, TStandingLimitBin } from "warframe-public-export-plus";
+import { syndicateTags } from "../../services/itemDataService.ts";
 import {
     accountCheatBooleans,
     accountCheatBooleansHiddenFromWebui,
@@ -771,7 +772,7 @@ const supportedSyndicates = Object.entries(ExportSyndicates)
     .filter(([, syndicate]) => !["STANDING_LIMIT_BIN_KAHL", "STANDING_LIMIT_BIN_PVP"].includes(syndicate.dailyLimitBin))
     .map(([tag]) => tag);
 
-const syndicateBinOrder: TStandingLimitBin[] = [
+const knownSyndicateBinOrder: TStandingLimitBin[] = [
     "STANDING_LIMIT_BIN_NORMAL",
     "STANDING_LIMIT_BIN_PVP",
     "STANDING_LIMIT_BIN_LIBRARY",
@@ -784,7 +785,23 @@ const syndicateBinOrder: TStandingLimitBin[] = [
     "STANDING_LIMIT_BIN_NECRALOID",
     "STANDING_LIMIT_BIN_CAVIA",
     "STANDING_LIMIT_BIN_ZARIMAN",
-    "STANDING_LIMIT_BIN_HEX",
+    "STANDING_LIMIT_BIN_HEX"
+];
+
+const hiddenSyndicateBins: TStandingLimitBin[] = ["STANDING_LIMIT_BIN_KAHL"];
+
+const syndicateBinOrder: TStandingLimitBin[] = [
+    ...knownSyndicateBinOrder,
+    ...new Set(
+        Object.values(ExportSyndicates)
+            .map(syndicate => syndicate.dailyLimitBin)
+            .filter(
+                bin =>
+                    bin != "STANDING_LIMIT_BIN_NONE" &&
+                    !knownSyndicateBinOrder.includes(bin) &&
+                    !hiddenSyndicateBins.includes(bin)
+            )
+    ),
     "STANDING_LIMIT_BIN_NONE"
 ];
 
@@ -801,12 +818,14 @@ interface IWebuiSyndicateBin {
 }
 
 const syndicateBins: IWebuiSyndicateBin[] = syndicateBinOrder.flatMap(bin => {
-    const entries = Object.entries(ExportSyndicates).filter(([, syndicate]) => syndicate.dailyLimitBin == bin);
+    const tags = syndicateTags.filter(
+        tag => ((ExportSyndicates[tag] as ISyndicate | undefined)?.dailyLimitBin ?? "STANDING_LIMIT_BIN_NONE") == bin
+    );
     return [false, true]
         .map(nightwave => ({
             bin,
             label: syndicateBinLabels[bin],
-            syndicates: entries.filter(([, syndicate]) => !!syndicate.dailyChallenges == nightwave).map(([tag]) => tag),
+            syndicates: tags.filter(tag => tag.startsWith("RadioLegion") == nightwave),
             nightwave: nightwave || undefined
         }))
         .filter(group => group.syndicates.length != 0);

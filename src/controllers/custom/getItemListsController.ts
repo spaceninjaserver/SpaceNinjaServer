@@ -4,14 +4,17 @@ import {
     getItemName,
     getNormalizedString,
     getString,
+    getSyndicateSync,
     supplementalItemNames,
     supplementalKeys,
     supplementalRecipes,
     supplementalSuits,
     supplementalUpgrades,
+    syndicateTags,
     U5Modules
 } from "../../services/itemDataService.ts";
 import type { IU5FingerprintUpgrade } from "../../services/itemDataService.ts";
+import { BV_LATEST } from "../../constants/gameVersions.ts";
 import type { TRarity, TRelicQuality } from "warframe-public-export-plus";
 import {
     ExportAbilities,
@@ -33,7 +36,6 @@ import {
     ExportRelics,
     ExportResources,
     ExportSentinels,
-    ExportSyndicates,
     ExportUpgrades,
     ExportWarframes,
     ExportWeapons
@@ -493,7 +495,8 @@ const getItemListsController: RequestHandler = (req, response) => {
             res.mods.push(mod);
         }
     }
-    for (const [uniqueName, syndicate] of Object.entries(ExportSyndicates)) {
+    for (const uniqueName of syndicateTags) {
+        const syndicate = getSyndicateSync(uniqueName, BV_LATEST)!;
         res.Syndicates.push({
             uniqueName,
             name: getString(syndicate.name, lang),
@@ -651,7 +654,8 @@ const getItemListsController: RequestHandler = (req, response) => {
     }
 
     const nightwaveChallenges = new Set<string>();
-    for (const syndicate of Object.values(ExportSyndicates)) {
+    for (const tag of syndicateTags) {
+        const syndicate = getSyndicateSync(tag, BV_LATEST)!;
         for (const uniqueName of [...(syndicate.dailyChallenges ?? []), ...(syndicate.weeklyChallenges ?? [])]) {
             nightwaveChallenges.add(uniqueName);
         }

@@ -17,11 +17,12 @@ import { buildLabelToVersionInt } from "../../helpers/versionHelper.ts";
 export const getPastWeeklyChallengesController: RequestHandler = async (req, res) => {
     const account = await getAccountForRequest(req);
     const inventory = await getInventory(account._id, "SeasonChallengeHistory ChallengeProgress");
-    const nightwaveSyndicateTag = getNightwaveSyndicateTag(buildLabelToVersionInt(account.BuildLabel!));
+    const buildVersion = buildLabelToVersionInt(account.BuildLabel!);
+    const nightwaveSyndicateTag = getNightwaveSyndicateTag(buildVersion);
     const PastWeeklyChallenges: ISeasonChallenge[] = [];
 
     if (nightwaveSyndicateTag) {
-        const pools = getSeasonChallengePools(nightwaveSyndicateTag);
+        const pools = getSeasonChallengePools(nightwaveSyndicateTag, buildVersion);
         const hasPools = pools.weekly.length > 0 || pools.hardWeekly.length > 0 || pools.weeklyPermanent.length > 0;
         if (hasPools) {
             const nightwaveStartTimestamp = nightwaveTagToActivation[nightwaveSyndicateTag] ?? 1747851300000;

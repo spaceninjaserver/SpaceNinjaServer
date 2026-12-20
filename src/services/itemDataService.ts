@@ -78,7 +78,7 @@ import { logger } from "../utils/logger.ts";
 import vorsPrizePreU40Rewards from "../../static/fixed_responses/vorsPrizePreU40Rewards.json" with { type: "json" };
 import gameToBuildVersionInt from "../constants/gameToBuildVersionInt.ts";
 import { getWorldState } from "./worldStateService.ts";
-import { promises as fs } from "fs";
+import { promises as fs, existsSync, readdirSync, readFileSync } from "fs";
 import path from "path";
 import { BV_LATEST } from "../constants/gameVersions.ts";
 import type { TInventorySlot } from "../types/inventoryTypes/inventoryTypes.ts";
@@ -4122,6 +4122,7 @@ const legacyIndexCache = new WeakMap<legacyCacheKey, string[]>();
 const legacyBoosterPacksCache = new WeakMap<legacyCacheKey, Partial<IBoosterPack>>();
 const legacySolarMapCache = new WeakMap<legacyCacheKey, Record<string, IRegion>>();
 const legacySyndicatesCache = new WeakMap<legacyCacheKey, ISyndicate>();
+const legacyVendorsCache = new WeakMap<legacyCacheKey, IVendor>();
 
 const getLegacyCacheKey = (target: string, version: string): legacyCacheKey => {
     const id = `${target}:${version}`;
@@ -4135,8 +4136,13 @@ const getLegacyCacheKey = (target: string, version: string): legacyCacheKey => {
     return obj;
 };
 
-const getLegacyDataVersion = async (target: string, buildVersion: number): Promise<string | null> => {
-    const index = await getLegacyData<string[]>(legacyIndexCache, target, "index");
+const getLegacyDataVersion = async (target: string, buildVersion: number): Promise<string | null> =>
+    selectLegacyDataVersion(await getLegacyData<string[]>(legacyIndexCache, target, "index"), buildVersion);
+
+const getLegacyDataVersionSync = (target: string, buildVersion: number): string | null =>
+    selectLegacyDataVersion(getLegacyDataSync<string[]>(legacyIndexCache, target, "index"), buildVersion);
+
+const selectLegacyDataVersion = (index: string[], buildVersion: number): string | null => {
     let selected: string | null = null;
     for (const v of index) {
         if (buildVersionToInt(v) <= buildVersion) {
@@ -4158,6 +4164,22 @@ const getLegacyData = async <T>(cache: WeakMap<legacyCacheKey, T>, target: strin
     const filePath = path.join("./static/fixed_responses/data", target, `${version}.json`);
     const raw = await fs.readFile(filePath, "utf-8");
     const json = JSON.parse(raw) as T;
+    cache.set(key, json);
+
+    logger.trace(`Cached ${version} data for ${target}`);
+
+    return json;
+};
+
+const getLegacyDataSync = <T>(cache: WeakMap<legacyCacheKey, T>, target: string, version: string): T => {
+    const key = getLegacyCacheKey(target, version);
+    if (cache.has(key)) {
+        logger.trace(`Using cached ${version} data for ${target}`);
+        return cache.get(key)!;
+    }
+
+    const filePath = path.join("./static/fixed_responses/data", target, `${version}.json`);
+    const json = JSON.parse(readFileSync(filePath, "utf-8")) as T;
     cache.set(key, json);
 
     logger.trace(`Cached ${version} data for ${target}`);
@@ -5116,19 +5138,68 @@ export const getRecipe = (uniqueName: string, buildVersion: number): IRecipe | u
     return data;
 };
 
-export const getSyndicate = async (tag: string, buildVersion: number): Promise<ISyndicate | undefined> => {
+const getLegacySyndicateBuildVersion = (tag: string, buildVersion: number): number | undefined => {
     if (
         buildVersion < gameToBuildVersionInt["37.0.0"] ||
         (buildVersion < gameToBuildVersionInt["41.0.0"] && tag == "EntratiSyndicate")
     ) {
+        return buildVersion;
+    }
+    if (
+        tag.startsWith("RadioLegion") &&
+        !(ExportSyndicates[tag] as ISyndicate | undefined)?.dailyChallenges &&
+        existsSync(path.join("./static/fixed_responses/data/ExportSyndicates", tag, "index.json"))
+    ) {
+        return buildVersion;
+    }
+    return undefined;
+};
+
+export const getSyndicate = async (tag: string, buildVersion: number): Promise<ISyndicate | undefined> => {
+    const legacyBuildVersion = getLegacySyndicateBuildVersion(tag, buildVersion);
+    if (legacyBuildVersion !== undefined) {
         const target = `ExportSyndicates/${tag}`;
-        const version = await getLegacyDataVersion(target, buildVersion);
+        const version = await getLegacyDataVersion(target, legacyBuildVersion);
         if (version) {
             const legacyData = await getLegacySyndicateData(target, version);
             return legacyData;
         }
     }
     return ExportSyndicates[tag];
+};
+
+export const getSyndicateSync = (tag: string, buildVersion: number): ISyndicate | undefined => {
+    const legacyBuildVersion = getLegacySyndicateBuildVersion(tag, buildVersion);
+    if (legacyBuildVersion !== undefined) {
+        const target = `ExportSyndicates/${tag}`;
+        const version = getLegacyDataVersionSync(target, legacyBuildVersion);
+        if (version) {
+            return getLegacyDataSync<ISyndicate>(legacySyndicatesCache, target, version);
+        }
+    }
+    return ExportSyndicates[tag];
+};
+
+export const syndicateTags: string[] = [
+    ...new Set([
+        ...Object.keys(ExportSyndicates),
+        ...readdirSync("./static/fixed_responses/data/ExportSyndicates").filter(
+            tag =>
+                tag.startsWith("RadioLegion") &&
+                existsSync(path.join("./static/fixed_responses/data/ExportSyndicates", tag, "index.json"))
+        )
+    ])
+];
+
+export const getVendorForBuild = (typeName: string, buildVersion: number): IVendor | undefined => {
+    const target = `ExportVendors/${typeName.split("/").pop()}`;
+    if (existsSync(path.join("./static/fixed_responses/data", target, "index.json"))) {
+        const version =
+            getLegacyDataVersionSync(target, buildVersion) ??
+            getLegacyDataSync<string[]>(legacyIndexCache, target, "index")[0];
+        return getLegacyDataSync<IVendor>(legacyVendorsCache, target, version);
+    }
+    return getVendor(typeName);
 };
 
 export const getItemCategoryByUniqueName = (uniqueName: string): string | undefined => {
