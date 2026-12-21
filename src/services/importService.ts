@@ -467,6 +467,9 @@ export const importInventory = (db: TInventoryDatabaseDocument, client: Partial<
             db[key] = client[key];
         }
     }
+    if (client.IndifferenceReaction !== undefined) {
+        db.IndifferenceReaction = client.IndifferenceReaction;
+    }
     // string[]
     for (const key of [
         "EquippedGear",

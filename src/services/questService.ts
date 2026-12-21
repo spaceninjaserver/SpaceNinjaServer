@@ -497,6 +497,12 @@ export const giveKeyChainStageTriggered = async (
                 "/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/OperatorTrainingAmpWeapon"
             );
         }
+        if (
+            keyChainInfo.KeyChain == "/Lotus/Types/Keys/TauFornaxQuest/TauFornaxQuestKeyChain" &&
+            keyChainInfo.ChainStage > 11
+        ) {
+            inventory.IndifferenceReaction ??= "IR_HATE";
+        }
         if (chainStages[keyChainInfo.ChainStage].itemsToGiveWhenTriggered.length > 0) {
             await giveKeyChainItem(inventory, keyChainInfo, questKey, BV_LATEST);
         }

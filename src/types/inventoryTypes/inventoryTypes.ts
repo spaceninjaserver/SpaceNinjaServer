@@ -516,6 +516,7 @@ export interface IInventoryClient
     HWIDProtectEnabled?: boolean;
     KubrowPetPrints: IKubrowPetPrintClient[];
     AlignmentReplay?: IAlignment;
+    IndifferenceReaction?: TIndifferenceReaction;
     PersonalGoalProgress?: IGoalProgressClient[];
     ThemeStyle: string;
     ThemeBackground: string;
@@ -629,6 +630,8 @@ export interface IWeeklyMissionChallengeInfo {
     ResetChallenges?: boolean;
     CompletedChallenges: string[];
 }
+
+export type TIndifferenceReaction = "IR_LOVE" | "IR_HATE";
 
 export interface IAlignment {
     Wisdom: number;

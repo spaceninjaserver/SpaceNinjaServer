@@ -1988,6 +1988,7 @@ const inventorySchema = new Schema<IInventoryDatabase, InventoryDocumentProps>(
         //like "Alignment": { "Wisdom": 9, "Alignment": 1 },
         Alignment: alignmentSchema,
         AlignmentReplay: alignmentSchema,
+        IndifferenceReaction: String, // "IR_LOVE" | "IR_HATE"
 
         //https://warframe.fandom.com/wiki/Sortie
         CompletedSorties: [String],

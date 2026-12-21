@@ -192,6 +192,7 @@ import { unlockShipFeatureController } from "../controllers/api/unlockShipFeatur
 import { updateAlignmentController } from "../controllers/api/updateAlignmentController.ts";
 import { updateChallengeProgressController } from "../controllers/api/updateChallengeProgressController.ts";
 import { updateQuestController } from "../controllers/api/updateQuestController.ts";
+import { updateReactionController } from "../controllers/api/updateReactionController.ts";
 import { updateSessionGetController, updateSessionPostController } from "../controllers/api/updateSessionController.ts";
 import { updateSongChallengeController } from "../controllers/api/updateSongChallengeController.ts";
 import { updateThemeController } from "../controllers/api/updateThemeController.ts";
@@ -440,6 +441,7 @@ apiRouter.post("/updateChallengeProgress.php", updateChallengeProgressController
 apiRouter.post("/updateInventory.php", missionInventoryUpdateController); // U26 and below
 apiRouter.post("/updateNodeIntros.php", genericUpdateController);
 apiRouter.post("/updateQuest.php", updateQuestController);
+apiRouter.post("/updateReaction.php", updateReactionController);
 apiRouter.post("/updateSession.php", updateSessionPostController);
 apiRouter.post("/updateSongChallenge.php", updateSongChallengeController);
 apiRouter.post("/updateTheme.php", updateThemeController);
