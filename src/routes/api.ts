@@ -200,6 +200,7 @@ import { upgradeCrewShipController } from "../controllers/api/upgradeCrewShipCon
 import { upgradeOperatorController } from "../controllers/api/upgradeOperatorController.ts";
 import { upgradesController } from "../controllers/api/upgradesController.ts";
 import { valenceSwapController } from "../controllers/api/valenceSwapController.ts";
+import { wagerController } from "../controllers/api/wagerController.ts";
 import { versionController } from "../controllers/api/versionController.ts";
 import { wishlistController } from "../controllers/api/wishlistController.ts";
 import { worldStateController } from "../controllers/dynamic/worldStateController.ts";
@@ -448,6 +449,7 @@ apiRouter.post("/updateTheme.php", updateThemeController);
 apiRouter.post("/upgradeCrewShip.php", upgradeCrewShipController);
 apiRouter.post("/upgrades.php", upgradesController);
 apiRouter.post("/valenceSwap.php", valenceSwapController);
+apiRouter.post("/wager.php", wagerController);
 apiRouter.post("/wishlist.php", wishlistController);
 
 export { apiRouter };

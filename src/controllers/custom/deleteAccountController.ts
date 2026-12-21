@@ -15,6 +15,7 @@ import { sendWsBroadcastTo } from "../../services/wsService.ts";
 import { config } from "../../services/configService.ts";
 import { saveConfig } from "../../services/configWriterService.ts";
 import { PendingTrade } from "../../models/tradingModel.ts";
+import { ActiveWager } from "../../models/wagerModel.ts";
 
 export const deleteAccountController: RequestHandler = async (req, res) => {
     const account = await getAccountForRequest(req);
@@ -49,7 +50,8 @@ export const deleteAccountController: RequestHandler = async (req, res) => {
         PendingTrade.deleteMany({ b: account._id }),
         PersonalRooms.deleteOne({ personalRoomsOwnerId: account._id }),
         Ship.deleteMany({ ShipOwnerId: account._id }),
-        Stats.deleteOne({ accountOwnerId: account._id })
+        Stats.deleteOne({ accountOwnerId: account._id }),
+        ActiveWager.deleteMany({ accountId: account._id })
     ]);
 
     sendWsBroadcastTo(account._id.toString(), { logged_out: true });
