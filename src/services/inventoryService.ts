@@ -2194,6 +2194,14 @@ export const updateGeneric = async (
             await addEmailItem(inventory, "/Lotus/Types/Items/EmailItems/BeatCaliberChicksEmailItem", inventoryChanges);
         } else if (node == "ClearedFiveLoops") {
             await addEmailItem(inventory, "/Lotus/Types/Items/EmailItems/ClearedFiveLoopsEmailItem", inventoryChanges);
+        } else if (node in freebieChips) {
+            inventoryChanges.MiscItems = [
+                {
+                    ItemType: "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceChips",
+                    ItemCount: freebieChips[node]
+                }
+            ];
+            addMiscItems(inventory, inventoryChanges.MiscItems);
         } else if (node == "NokkoVisions_AllCompleted") {
             addCustomization(
                 inventory,
@@ -2209,6 +2217,16 @@ export const updateGeneric = async (
         MissionRewards: [],
         InventoryChanges: inventoryChanges
     };
+};
+
+const freebieChips: Record<string, number> = {
+    FornaxHighRoller: 100000,
+    FornaxCasinoNewsieFreebie: 60000,
+    FornaxDocksNewsieFreebie: 60000,
+    FornaxJunkyardNewsieFreebie: 60000,
+    FornaxLaryndeFreebie: 30000,
+    FornaxDocksFreebie: 30000,
+    FornaxJunkyardFreebie: 30000
 };
 
 export const addEquipment = <K extends TEquipmentKey>(
