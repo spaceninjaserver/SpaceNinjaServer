@@ -628,10 +628,10 @@ export const selfTestServersideVendors = (): boolean => {
     }
 
     // This should not produce an infinite loop.
-    getVendorManifestByTypeName(
-        "/Lotus/Types/Game/VendorManifests/Events/RadioLegionIntermission15VendorManifest",
-        true
-    );
+    const nightwaveVendorType = getNightwaveVendorType(BV_LATEST);
+    if (nightwaveVendorType) {
+        getVendorManifestByTypeName(nightwaveVendorType, true);
+    }
     // But this shouldn't be crazy. (Note that client may break even if item count is low if items are not generated well.)
     if (
         getVendorManifestByTypeName("/Lotus/Types/Game/VendorManifests/Duviri/AcrithisVendorManifest", true)!.VendorInfo
