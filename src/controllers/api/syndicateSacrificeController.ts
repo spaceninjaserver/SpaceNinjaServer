@@ -59,7 +59,7 @@ export const syndicateSacrificeController: RequestHandler = async (request, resp
             sacrifice = manifest.titles?.find(x => x.level == level)?.sacrifice;
         }
 
-        if (sacrifice) {
+        if (sacrifice && !syndicate.FreeFavorsEarned?.includes(level)) {
             updateCurrency(inventory, sacrifice.credits, false, res.InventoryChanges);
 
             for (const item of sacrifice.items) {
