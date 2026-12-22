@@ -239,6 +239,7 @@ export const getInfNodes = (manifest: INemesisManifest, rank: number): IInfNode[
     for (const [key, value] of Object.entries(ExportRegions)) {
         if (
             value.systemIndex === systemIndex &&
+            !key.startsWith("EventNode") && // not an event node
             value.nodeType != 3 && // not hub
             value.nodeType != 7 && // not junction
             value.missionType != "MT_ASSASSINATION" &&

@@ -1,5 +1,6 @@
 import type { TInventoryDatabaseDocument } from "../models/inventoryModels/inventoryModel.ts";
 import { Inventory } from "../models/inventoryModels/inventoryModel.ts";
+import { standingLimitBinToInventoryKey } from "../helpers/dailyAffiliationHelpers.ts";
 import { config, shouldDoServerQol } from "./configService.ts";
 import { Types } from "mongoose";
 import type { IInventoryChanges, IBinChanges, IAffiliationMods } from "../types/purchaseTypes.ts";
@@ -12,7 +13,6 @@ import type {
     IWeaponSkinClient,
     TEquipmentKey,
     IFusionTreasure,
-    IDailyAffiliations,
     ILibraryDailyTaskInfo,
     IDroneClient,
     IUpgradeClient,
@@ -1995,28 +1995,6 @@ export const addCrewShipFusionPoints = (
     return add;
 };
 
-const standingLimitBinToInventoryKey: Record<
-    Exclude<TStandingLimitBin, "STANDING_LIMIT_BIN_NONE">,
-    keyof IDailyAffiliations
-> = {
-    STANDING_LIMIT_BIN_NORMAL: "DailyAffiliation",
-    STANDING_LIMIT_BIN_PVP: "DailyAffiliationPvp",
-    STANDING_LIMIT_BIN_LIBRARY: "DailyAffiliationLibrary",
-    STANDING_LIMIT_BIN_CETUS: "DailyAffiliationCetus",
-    STANDING_LIMIT_BIN_QUILLS: "DailyAffiliationQuills",
-    STANDING_LIMIT_BIN_SOLARIS: "DailyAffiliationSolaris",
-    STANDING_LIMIT_BIN_VENTKIDS: "DailyAffiliationVentkids",
-    STANDING_LIMIT_BIN_VOX: "DailyAffiliationVox",
-    STANDING_LIMIT_BIN_ENTRATI: "DailyAffiliationEntrati",
-    STANDING_LIMIT_BIN_NECRALOID: "DailyAffiliationNecraloid",
-    STANDING_LIMIT_BIN_ZARIMAN: "DailyAffiliationZariman",
-    STANDING_LIMIT_BIN_KAHL: "DailyAffiliationKahl",
-    STANDING_LIMIT_BIN_CAVIA: "DailyAffiliationCavia",
-    STANDING_LIMIT_BIN_HEX: "DailyAffiliationHex"
-};
-
-export const allDailyAffiliationKeys: (keyof IDailyAffiliations)[] = Object.values(standingLimitBinToInventoryKey);
-
 const getStandingLimit = (inventory: TInventoryDatabaseDocument, bin: TStandingLimitBin): number => {
     if (bin == "STANDING_LIMIT_BIN_NONE" || inventory.noDailyStandingLimits) {
         return Number.MAX_SAFE_INTEGER;
@@ -3855,7 +3833,7 @@ export const ensureUserHasSteelPathRewards = async (
 
     const eligibleSystems = new Set<number>(steelPathSystems.map(x => x[0]));
     for (const [tag, region] of Object.entries(ExportRegions)) {
-        if (!completedNodes.has(tag)) {
+        if (!completedNodes.has(tag) && !tag.startsWith("EventNode")) {
             const isRailjack = region.missionType == "MT_RAILJACK";
             if (isRailjack ? isRequiredForRailjackSteelPathTrophy(region) : isRequiredForSteelPathTrophy(region)) {
                 eligibleSystems.delete(isRailjack ? 20 : region.systemIndex);

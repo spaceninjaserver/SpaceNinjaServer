@@ -2,6 +2,7 @@ import type { Request, RequestHandler } from "express";
 import { getAccountForRequest, getBuildVersion } from "../../services/loginService.ts";
 import type { TInventoryDatabaseDocument } from "../../models/inventoryModels/inventoryModel.ts";
 import { config, shouldDoServerQol } from "../../services/configService.ts";
+import { allDailyAffiliationKeys } from "../../helpers/dailyAffiliationHelpers.ts";
 import allDialogue from "../../../static/fixed_responses/allDialogue.json" with { type: "json" };
 import allPopups from "../../../static/fixed_responses/allPopups.json" with { type: "json" };
 import type { ILoadoutDatabase } from "../../types/saveLoadoutTypes.ts";
@@ -28,7 +29,6 @@ import {
     addItem,
     addMiscItems,
     addMods,
-    allDailyAffiliationKeys,
     checkCalendarAutoAdvance,
     cleanupInventory,
     createLibraryDailyTask,

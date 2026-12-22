@@ -502,6 +502,9 @@ export const giveKeyChainStageTriggered = async (
             keyChainInfo.ChainStage > 11
         ) {
             inventory.IndifferenceReaction ??= "IR_HATE";
+            if (!inventory.MiscItems.some(x => x.ItemType == "/Lotus/Types/TauFornax/Quest/OneMillionChipsItem")) {
+                await addItem(inventory, "/Lotus/Types/TauFornax/Quest/OneMillionChipsItem");
+            }
         }
         if (chainStages[keyChainInfo.ChainStage].itemsToGiveWhenTriggered.length > 0) {
             await giveKeyChainItem(inventory, keyChainInfo, questKey, BV_LATEST);

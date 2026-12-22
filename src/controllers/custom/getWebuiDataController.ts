@@ -1,6 +1,7 @@
 import type { RequestHandler } from "express";
 import { ExportSyndicates } from "warframe-public-export-plus";
-import type { ISyndicate, TStandingLimitBin } from "warframe-public-export-plus";
+import type { ISyndicate } from "warframe-public-export-plus";
+import { standingLimitBinToInventoryKey } from "../../helpers/dailyAffiliationHelpers.ts";
 import { syndicateTags } from "../../services/itemDataService.ts";
 import {
     accountCheatBooleans,
@@ -772,46 +773,18 @@ const supportedSyndicates = Object.entries(ExportSyndicates)
     .filter(([, syndicate]) => !["STANDING_LIMIT_BIN_KAHL", "STANDING_LIMIT_BIN_PVP"].includes(syndicate.dailyLimitBin))
     .map(([tag]) => tag);
 
-const knownSyndicateBinOrder: TStandingLimitBin[] = [
-    "STANDING_LIMIT_BIN_NORMAL",
-    "STANDING_LIMIT_BIN_PVP",
-    "STANDING_LIMIT_BIN_LIBRARY",
-    "STANDING_LIMIT_BIN_CETUS",
-    "STANDING_LIMIT_BIN_QUILLS",
-    "STANDING_LIMIT_BIN_SOLARIS",
-    "STANDING_LIMIT_BIN_VENTKIDS",
-    "STANDING_LIMIT_BIN_VOX",
-    "STANDING_LIMIT_BIN_ENTRATI",
-    "STANDING_LIMIT_BIN_NECRALOID",
-    "STANDING_LIMIT_BIN_CAVIA",
-    "STANDING_LIMIT_BIN_ZARIMAN",
-    "STANDING_LIMIT_BIN_HEX"
-];
-
-const hiddenSyndicateBins: TStandingLimitBin[] = ["STANDING_LIMIT_BIN_KAHL"];
-
-const syndicateBinOrder: TStandingLimitBin[] = [
-    ...knownSyndicateBinOrder,
-    ...new Set(
-        Object.values(ExportSyndicates)
-            .map(syndicate => syndicate.dailyLimitBin)
-            .filter(
-                bin =>
-                    bin != "STANDING_LIMIT_BIN_NONE" &&
-                    !knownSyndicateBinOrder.includes(bin) &&
-                    !hiddenSyndicateBins.includes(bin)
-            )
-    ),
+const syndicateBinOrder = [
+    ...Object.keys(standingLimitBinToInventoryKey).filter(bin => bin != "STANDING_LIMIT_BIN_KAHL"),
     "STANDING_LIMIT_BIN_NONE"
 ];
 
-const syndicateBinLabels: Partial<Record<TStandingLimitBin, string>> = {
+const syndicateBinLabels: Partial<Record<string, string>> = {
     STANDING_LIMIT_BIN_NORMAL: "syndicates_dailyLimitBin_normal",
     STANDING_LIMIT_BIN_NONE: "syndicates_dailyLimitBin_none"
 };
 
 interface IWebuiSyndicateBin {
-    bin: TStandingLimitBin;
+    bin: string;
     label?: string;
     syndicates: string[];
     nightwave?: true;

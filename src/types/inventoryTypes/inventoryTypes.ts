@@ -17,6 +17,7 @@ import type {
     IShipCustomization
 } from "./commonInventoryTypes.ts";
 import type { IFingerprintStat } from "../../helpers/rivenHelper.ts";
+import type { TDailyAffiliationKey } from "../../helpers/dailyAffiliationHelpers.ts";
 import type { IOrbiterClient } from "../personalRoomsTypes.ts";
 import type { ICountedStoreItem } from "warframe-public-export-plus";
 import type {
@@ -381,22 +382,7 @@ export const eLegacyLoadoutSlot = {
     SPACE_MELEE: 8
 } as const;
 
-export interface IDailyAffiliations {
-    DailyAffiliation: number;
-    DailyAffiliationPvp: number;
-    DailyAffiliationLibrary: number;
-    DailyAffiliationCetus: number;
-    DailyAffiliationQuills: number;
-    DailyAffiliationSolaris: number;
-    DailyAffiliationVentkids: number;
-    DailyAffiliationVox: number;
-    DailyAffiliationEntrati: number;
-    DailyAffiliationNecraloid: number;
-    DailyAffiliationZariman: number;
-    DailyAffiliationKahl: number;
-    DailyAffiliationCavia: number;
-    DailyAffiliationHex: number;
-}
+export type IDailyAffiliations = Record<TDailyAffiliationKey, number>;
 
 type InventoryClientEquipment = {
     [_ in TEquipmentKey]: IEquipmentClient[];

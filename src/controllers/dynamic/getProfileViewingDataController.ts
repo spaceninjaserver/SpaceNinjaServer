@@ -6,7 +6,7 @@ import { Inventory } from "../../models/inventoryModels/inventoryModel.ts";
 import { Loadout } from "../../models/inventoryModels/loadoutModel.ts";
 import { Account } from "../../models/loginModel.ts";
 import { Stats } from "../../models/statsModel.ts";
-import { allDailyAffiliationKeys } from "../../services/inventoryService.ts";
+import { allDailyAffiliationKeys } from "../../helpers/dailyAffiliationHelpers.ts";
 import type { IMongoDateWithLegacySupport, IOidWithLegacySupport } from "../../types/commonTypes.ts";
 import type {
     IAffiliation,

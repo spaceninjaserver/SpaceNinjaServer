@@ -4213,6 +4213,7 @@ const getLegacyRandomProjectionData = (buildVersion: number): Partial<IBoosterPa
             return (
                 !baroRelics.includes(ItemType) &&
                 !["Railjack", "Baro"].some(x => ItemType.includes(x)) &&
+                !relic.rewardManifest.startsWith("/Lotus/Types/Game/MissionDecks/HMTauRelics/") &&
                 ["Axi", "Neo", "Meso", "Lith"].includes(relic.era) &&
                 relic.quality === "VPQ_BRONZE" &&
                 iBuildVersion <= buildVersion &&

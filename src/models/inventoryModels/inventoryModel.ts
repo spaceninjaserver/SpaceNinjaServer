@@ -115,6 +115,7 @@ import type {
     IVesselCustomization
 } from "../../types/inventoryTypes/inventoryTypes.ts";
 import { accountCheatBooleans, accountCheatNumbers, equipmentKeys } from "../../types/inventoryTypes/inventoryTypes.ts";
+import { allDailyAffiliationKeys } from "../../helpers/dailyAffiliationHelpers.ts";
 import type { IOid, ITypeCount } from "../../types/commonTypes.ts";
 import type {
     IAbilityOverride,
@@ -1806,20 +1807,7 @@ const inventorySchema = new Schema<IInventoryDatabase, InventoryDocumentProps>(
         //Syndicates Missions completed(Navigation->Syndicate)
         CompletedSyndicates: [String],
         //Daily Syndicates exp
-        DailyAffiliation: { type: Number, default: 16000 },
-        DailyAffiliationPvp: { type: Number, default: 16000 },
-        DailyAffiliationLibrary: { type: Number, default: 16000 },
-        DailyAffiliationCetus: { type: Number, default: 16000 },
-        DailyAffiliationQuills: { type: Number, default: 16000 },
-        DailyAffiliationSolaris: { type: Number, default: 16000 },
-        DailyAffiliationVentkids: { type: Number, default: 16000 },
-        DailyAffiliationVox: { type: Number, default: 16000 },
-        DailyAffiliationEntrati: { type: Number, default: 16000 },
-        DailyAffiliationNecraloid: { type: Number, default: 16000 },
-        DailyAffiliationZariman: { type: Number, default: 16000 },
-        DailyAffiliationKahl: { type: Number, default: 16000 },
-        DailyAffiliationCavia: { type: Number, default: 16000 },
-        DailyAffiliationHex: { type: Number, default: 16000 },
+        ...Object.fromEntries(allDailyAffiliationKeys.map(key => [key, { type: Number, default: 16000 }])),
 
         //Daily Focus limit
         DailyFocus: { type: Number, default: 250000 },

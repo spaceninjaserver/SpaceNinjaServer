@@ -72,13 +72,8 @@ export const saveDialogueController: RequestHandler = async (req, res) => {
         if (request.Data) {
             dialogue.Completed.push(request.Data);
             dialogue.AvailableDate = new Date(tomorrowAt0Utc);
-            await inventory.save();
-            res.json({
-                InventoryChanges: inventoryChanges,
-                AvailableDate: { $date: { $numberLong: tomorrowAt0Utc.toString() } }
-            });
         } else if (request.Gift) {
-            const inventoryChanges = updateCredits(inventory, request.Gift.Cost);
+            updateCredits(inventory, request.Gift.Cost, inventoryChanges);
             const gift = dialogue.Gifts.find(x => x.Item == request.Gift!.Item);
             if (gift) {
                 gift.GiftedQuantity += 1;
@@ -86,7 +81,14 @@ export const saveDialogueController: RequestHandler = async (req, res) => {
                 dialogue.Gifts.push({ Item: request.Gift.Item, GiftedQuantity: 1 });
             }
             dialogue.AvailableGiftDate = new Date(tomorrowAt0Utc);
-            await inventory.save();
+        }
+        await inventory.save();
+        if (request.Data) {
+            res.json({
+                InventoryChanges: inventoryChanges,
+                AvailableDate: { $date: { $numberLong: tomorrowAt0Utc.toString() } }
+            });
+        } else if (request.Gift) {
             res.json({
                 InventoryChanges: inventoryChanges,
                 AvailableGiftDate: { $date: { $numberLong: tomorrowAt0Utc.toString() } }

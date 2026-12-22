@@ -1,3 +1,4 @@
+import { allDailyAffiliationKeys } from "../helpers/dailyAffiliationHelpers.ts";
 import type {
     IMissionReward as IMissionRewardExternal,
     IRegion,
@@ -51,7 +52,6 @@ import {
     addShipDecorations,
     addSkin,
     addStanding,
-    allDailyAffiliationKeys,
     applyClientEquipmentUpdates,
     combineInventoryChanges,
     CurrencyType,
@@ -2610,6 +2610,8 @@ async function getRandomMissionDrops(
                 }
             }
         } else if (RewardInfo.challengeMissionId) {
+            const [syndicateTag, tierStr, , manifestTag] = RewardInfo.challengeMissionId.split("_");
+            const tauFornaxLocation = manifestTag == "Docks" ? "Dock" : manifestTag;
             const rewardTables: Record<string, string[]> = {
                 EntratiLabSyndicate: [
                     "/Lotus/Types/Game/MissionDecks/EntratiLabJobMissionReward/TierATableRewards",
@@ -2633,12 +2635,18 @@ async function getRandomMissionDrops(
                     "/Lotus/Types/Game/MissionDecks/1999MissionRewards/TierEBountyRewards",
                     "/Lotus/Types/Game/MissionDecks/1999MissionRewards/TierFBountyRewards",
                     "/Lotus/Types/Game/MissionDecks/1999MissionRewards/InfestedLichBountyRewards"
+                ],
+                TauFornaxSyndicate: [
+                    `/Lotus/Types/Game/MissionDecks/TauFornaxMissionRewards/${tauFornaxLocation}TierABountyRewards`,
+                    `/Lotus/Types/Game/MissionDecks/TauFornaxMissionRewards/${tauFornaxLocation}TierBBountyRewards`,
+                    `/Lotus/Types/Game/MissionDecks/TauFornaxMissionRewards/${tauFornaxLocation}TierCBountyRewards`,
+                    `/Lotus/Types/Game/MissionDecks/TauFornaxMissionRewards/${tauFornaxLocation}TierDBountyRewards`,
+                    "/Lotus/Types/Game/MissionDecks/TauFornaxMissionRewards/TauFornaxInitiationRewards",
+                    "/Lotus/Types/Game/MissionDecks/TauFornaxMissionRewards/TauFornaxInitiationRewards"
                 ]
             };
 
-            const [syndicateTag, tierStr] = RewardInfo.challengeMissionId.split("_");
             const tier = Number(tierStr);
-
             const rewardTable = rewardTables[syndicateTag][tier];
 
             if (rewardTable) {

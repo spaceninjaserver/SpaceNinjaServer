@@ -4121,6 +4121,19 @@ export const getWorldState = (
                 Nodes: []
             });
         }
+        if (buildVersion > gameToBuildVersionInt["44.1.4.1"]) {
+            worldState.SyndicateMissions.push({
+                _id: toOid2(
+                    ((bountyCycleStart / 1000) & 0xffffffff).toString(16).padStart(8, "0") + "0000000000000019",
+                    buildVersion
+                ),
+                Activation: toMongoDate2(bountyCycleStart, buildVersion),
+                Expiry: toMongoDate2(bountyCycleEnd, buildVersion),
+                Tag: "TauFornaxSyndicate",
+                Seed: bountyCycle,
+                Nodes: []
+            });
+        }
 
         pushClassicBounties(worldState.SyndicateMissions, bountyCycle, buildVersion);
     } while (isBeforeNextExpectedWorldStateRefresh(timeMs, bountyCycleEnd) && ++bountyCycle);
@@ -4888,6 +4901,7 @@ export const getLiteSortie = (week: number): ILiteSortie => {
     for (const [key, value] of Object.entries(ExportRegions)) {
         if (
             value.systemIndex === systemIndex &&
+            !key.startsWith("EventNode") && // not an event node
             (value.faction == "FC_GRINEER" || value.faction == "FC_CORPUS") &&
             !isArchwingMission(value) &&
             value.missionType != "MT_ASSASSINATION" &&
@@ -6102,6 +6116,7 @@ const generateGoalAlert = (tag: string, alertIdx: number, wsAlerts: IAlert[], bu
         Object.entries(ExportRegions).filter(
             ([nodeTag, node]) =>
                 genMeta.allowedSystemIndexes.includes(node.systemIndex) &&
+                !nodeTag.startsWith("EventNode") && // not an event node
                 node.nodeType != 3 && // not hub
                 node.nodeType != 7 && // not junction
                 !["MT_ASSASSINATION", "MT_LANDSCAPE", "MT_RAILJACK", "MT_PVPVE", "MT_PVP", "MT_ARENA"].includes(
