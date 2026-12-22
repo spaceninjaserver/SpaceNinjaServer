@@ -238,7 +238,8 @@ const convertDialogue = (client: IDialogueClient): IDialogueDatabase => {
         AvailableDate: fromMongoDate(client.AvailableDate),
         AvailableGiftDate: fromMongoDate(client.AvailableGiftDate),
         RankUpExpiry: fromMongoDate(client.RankUpExpiry),
-        BountyChemExpiry: fromMongoDate(client.BountyChemExpiry)
+        BountyChemExpiry: fromMongoDate(client.BountyChemExpiry),
+        EventExpiry: convertOptionalDate(client.EventExpiry)
     };
 };
 

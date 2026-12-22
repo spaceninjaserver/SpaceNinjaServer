@@ -25,5 +25,11 @@
       "ItemType": "/Lotus/Types/Keys/ApostasyQuest/ApostasyKeyChain",
       "ItemCount": 1
     }
+  ],
+  "/Lotus/Types/Keys/TauPrologue/TauPrologueKeyChainB": [
+    {
+      "ItemType": "/Lotus/Types/Keys/TauPrologue/TauPrologueKeyChainC",
+      "ItemCount": 1
+    }
   ]
 }

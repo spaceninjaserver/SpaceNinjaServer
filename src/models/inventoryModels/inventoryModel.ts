@@ -1043,6 +1043,8 @@ const dialogueSchema = new Schema<IDialogueDatabase>(
         AvailableGiftDate: { type: Date, required: true },
         RankUpExpiry: { type: Date, required: true },
         BountyChemExpiry: { type: Date, required: true },
+        EventExpiry: { type: Date, required: false },
+        lastDateEmail: { type: Date, required: false }, // SNS specific field
         QueuedDialogues: { type: [String], default: [] },
         Gifts: { type: [dialogueGiftSchema], default: [] },
         Booleans: { type: [String], default: [] },
@@ -1058,10 +1060,15 @@ dialogueSchema.set("toJSON", {
         const db = ret as IDialogueDatabase;
         const client = ret as IDialogueClient;
 
+        delete ret.lastDateEmail;
+
         client.AvailableDate = toMongoDate(db.AvailableDate);
         client.AvailableGiftDate = toMongoDate(db.AvailableGiftDate);
         client.RankUpExpiry = toMongoDate(db.RankUpExpiry);
         client.BountyChemExpiry = toMongoDate(db.BountyChemExpiry);
+        if (db.EventExpiry) {
+            client.EventExpiry = toMongoDate(db.EventExpiry);
+        }
     }
 });
 

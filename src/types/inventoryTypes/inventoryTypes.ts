@@ -1342,6 +1342,7 @@ export interface IDialogueClient {
     AvailableGiftDate: IMongoDate;
     RankUpExpiry: IMongoDate;
     BountyChemExpiry: IMongoDate;
+    EventExpiry?: IMongoDate; // U41
     QueuedDialogues: string[];
     Gifts: IDialogueGift[];
     Booleans: string[];
@@ -1352,12 +1353,14 @@ export interface IDialogueClient {
 
 export interface IDialogueDatabase extends Omit<
     IDialogueClient,
-    "AvailableDate" | "AvailableGiftDate" | "RankUpExpiry" | "BountyChemExpiry"
+    "AvailableDate" | "AvailableGiftDate" | "RankUpExpiry" | "BountyChemExpiry" | "EventExpiry"
 > {
     AvailableDate: Date;
     AvailableGiftDate: Date;
     RankUpExpiry: Date;
     BountyChemExpiry: Date;
+    EventExpiry?: Date;
+    lastDateEmail?: Date; // SNS specific
 }
 
 export interface IDialogueGift {

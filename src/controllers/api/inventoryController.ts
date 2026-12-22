@@ -37,6 +37,9 @@ import {
     ensureUserHasSteelPathRewards,
     getCalendarProgress,
     getInventory,
+    handleDateEmails,
+    handleProgressEmails,
+    handleTauEmails,
     handleTauMemories,
     MAX_CARDS_PER_MOD,
     PRE_U40_MAX_KUBROW_EGGS,
@@ -376,6 +379,9 @@ export const inventoryController: RequestHandler = async (request, response) => 
     }
     migratePetSlots(inventory, account.BuildLabel ? buildVersionToInt(account.BuildLabel) : buildVersion);
     await handleTauMemories(inventory);
+    await handleProgressEmails(inventory);
+    await handleTauEmails(inventory);
+    await handleDateEmails(inventory);
 
     if (
         inventory.QuestKeys.some(
@@ -396,6 +402,14 @@ export const inventoryController: RequestHandler = async (request, response) => 
             });
             logger.debug(`adding missing JadeShadowsPart2QuestKeyChain`);
         }
+    }
+
+    if (
+        inventory.QuestKeys.some(x => x.ItemType.endsWith("/TauPrologueKeyChainB") && x.Completed) &&
+        !inventory.QuestKeys.some(x => x.ItemType.endsWith("/TauPrologueKeyChainC"))
+    ) {
+        addQuestKey(inventory, { ItemType: "/Lotus/Types/Keys/TauPrologue/TauPrologueKeyChainC" });
+        logger.debug(`adding missing TauPrologueKeyChainC`);
     }
 
     if (buildVersion < gameToBuildVersionInt["15.0.0"]) {

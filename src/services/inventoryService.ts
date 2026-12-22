@@ -55,6 +55,7 @@ import {
     foldedFusionCoreTypes,
     unfoldedFusionCoreTypes
 } from "./itemDataService.ts";
+import { hexDateEmailItems, triadDateEmailItems } from "../constants/emailItems.ts";
 import type { IFlavourItem, IItemConfig, IItemConfigDatabase } from "../types/inventoryTypes/commonInventoryTypes.ts";
 import type { IDefaultUpgrade, IRegion, ISentinel, TStandingLimitBin } from "warframe-public-export-plus";
 import {
@@ -2467,15 +2468,24 @@ export const addEmailItem = async (
     >,
     typeName: string,
     inventoryChanges: IInventoryChanges = {},
-    buildVersion: number = BV_LATEST
+    buildVersion: number = BV_LATEST,
+    minBuildVersion?: number
 ): Promise<IInventoryChanges> => {
+    if (!(typeName in ExportEmailItems)) {
+        logger.warn(`email item ${typeName} is not in ExportEmailItems, not sending it`);
+        return inventoryChanges;
+    }
     const meta = ExportEmailItems[typeName];
     const emailItem = inventory.EmailItems.find(x => x.ItemType == typeName);
     if (!emailItem || !meta.sendOnlyOnce) {
         const msg: IMessageCreationTemplate = convertInboxMessage(meta.message);
+        if (minBuildVersion) {
+            msg.minBuildVersion = minBuildVersion;
+        }
         if (
             msg.cinematic == "/Lotus/Levels/1999/PlayerHomeBalconyCinematics.level" ||
-            msg.cinematic == "/Lotus/Levels/EntratiLab/TriadRomanceCinematics.level"
+            msg.cinematic == "/Lotus/Levels/EntratiLab/TriadRomanceCinematics.level" ||
+            msg.cinematic == "/Lotus/Levels/TauFornax/HubCasinoRomanceCineOptimized.level"
         ) {
             if (buildVersion < gameToBuildVersionInt["41.0.0"]) {
                 msg.customData = JSON.stringify({
@@ -3698,6 +3708,148 @@ export const ensureUserHasFounderHonoria = async (inventory: TInventoryDatabaseD
                 attVisualOnly: true
             }
         ]);
+    }
+};
+
+export const handleProgressEmails = async (inventory: TInventoryDatabaseDocument): Promise<void> => {
+    if (
+        getMasteryRank(inventory) >= 5 &&
+        inventory.QuestKeys.some(x => x.ItemType.endsWith("WarWithinQuestKeyChain") && x.Completed)
+    ) {
+        if (inventory.CrewShips.length != 0) {
+            await addEmailItem(
+                inventory,
+                "/Lotus/Types/Items/EmailItems/KuvaLichRevealEmailItem",
+                {},
+                undefined,
+                gameToBuildVersionInt["26.0.0"]
+            );
+        }
+        if (inventory.QuestKeys.some(x => x.ItemType.endsWith("/WraithQuestKeyChain") && x.Completed)) {
+            await addEmailItem(
+                inventory,
+                "/Lotus/Types/Items/EmailItems/SistersOfParvosEmailItem",
+                {},
+                undefined,
+                gameToBuildVersionInt["30.5.0"]
+            );
+        }
+    }
+
+    if (
+        inventory.QuestKeys.some(x => x.ItemType.endsWith("/EntratiQuestKeyChain") && x.Completed) &&
+        inventory.MiscItems.some(
+            x => x.ItemType.startsWith("/Lotus/Types/Gameplay/NarmerSorties/ArchonCrystal") && x.ItemCount > 0
+        )
+    ) {
+        await addEmailItem(
+            inventory,
+            "/Lotus/Types/Items/EmailItems/ArchonShardUpgradeFeatureItemEmailItem",
+            {},
+            undefined,
+            gameToBuildVersionInt["35.1.0"]
+        );
+    }
+
+    if (
+        inventory.MiscItems.some(
+            x => x.ItemType.startsWith("/Lotus/Types/Items/MiscItems/IncarnonAdapters/") && x.ItemCount > 0
+        )
+    ) {
+        await addEmailItem(
+            inventory,
+            "/Lotus/Types/Items/EmailItems/IncarnonUnlockerEmailItem",
+            {},
+            undefined,
+            gameToBuildVersionInt["33.0.0"]
+        );
+    }
+
+    const hexRank = inventory.Affiliations.find(x => x.Tag == "HexSyndicate")?.Title ?? 0;
+    if (hexRank >= 4) {
+        await addEmailItem(
+            inventory,
+            "/Lotus/Types/Items/EmailItems/ArthurNewAreaEmailItem",
+            {},
+            undefined,
+            gameToBuildVersionInt["38.5.0"]
+        );
+    }
+
+    if (
+        inventory.QuestKeys.some(x => x.ItemType.endsWith("/1999QuestKeyChain") && x.Completed) &&
+        inventory.QuestKeys.some(x => x.ItemType.endsWith("/TauPrequelQuestKeyChain") && x.Completed) &&
+        !inventory.QuestKeys.some(x => x.ItemType.endsWith("/TauPrologueKeyChainA"))
+    ) {
+        await addEmailItem(
+            inventory,
+            "/Lotus/Types/Items/EmailItems/TauPrologueEmailItem",
+            {},
+            undefined,
+            gameToBuildVersionInt["44.1.2"]
+        );
+    }
+
+    if (inventory.QuestKeys.some(x => x.ItemType.endsWith("/1999QuestKeyChain") && x.Completed)) {
+        const eventStartEmailItem = "/Lotus/Types/Items/EmailItems/DuviriMurmurCommunityMsgStartEmailItem";
+        let emailItem = "/Lotus/Types/Items/EmailItems/DuviriMurmurPostEventEmailItem";
+        if (config.worldState?.eightClaw) {
+            emailItem = eventStartEmailItem;
+        } else if (inventory.EmailItems.some(x => x.ItemType == eventStartEmailItem)) {
+            emailItem = "/Lotus/Types/Items/EmailItems/DuviriMurmurCommunityMsgEndEmailItem";
+        }
+        await addEmailItem(inventory, emailItem, {}, undefined, gameToBuildVersionInt["39.0.0"]);
+    }
+
+    const fablesEmailItem = "/Lotus/Types/Items/EmailItems/FnFUnlockedEmailItem";
+    if (
+        !inventory.EmailItems.some(x => x.ItemType == fablesEmailItem) &&
+        inventory.QuestKeys.some(x => x.ItemType.endsWith("1999QuestGoodEndKeyChain") && x.Completed) &&
+        hexRank >= 5 &&
+        (inventory.DialogueHistory?.Dialogues?.find(x => x.DialogueName.endsWith("/JabirDialogue_rom.dialogue"))
+            ?.Rank ?? 0) >= 5
+    ) {
+        await addEmailItem(inventory, fablesEmailItem, {}, undefined, gameToBuildVersionInt["43.0.0"]);
+    }
+};
+
+export const handleTauEmails = async (inventory: TInventoryDatabaseDocument): Promise<void> => {
+    if (inventory.QuestKeys.some(x => x.ItemType.endsWith("TauFornaxQuestKeyChain") && x.Completed)) {
+        const emailItems = ["/Lotus/Types/Items/EmailItems/CatulastInboxEmailItem"];
+        if ((inventory.Affiliations.find(x => x.Tag == "TauFornaxSyndicate")?.Title ?? 0) >= 3) {
+            emailItems.push("/Lotus/Types/Items/EmailItems/DetectiveModeIntroEmailItem");
+        }
+        for (const emailItem of emailItems) {
+            if (emailItem in ExportEmailItems) {
+                await addEmailItem(inventory, emailItem, {}, undefined, gameToBuildVersionInt["44.1.4.1"] + 1);
+            }
+        }
+    }
+};
+
+export const handleDateEmails = async (inventory: TInventoryDatabaseDocument): Promise<void> => {
+    const dateEmailItems = { ...triadDateEmailItems, ...hexDateEmailItems };
+    for (const dialogue of inventory.DialogueHistory?.Dialogues ?? []) {
+        if (
+            dialogue.Rank == 7 &&
+            dialogue.DialogueName in dateEmailItems &&
+            Date.now() - (dialogue.lastDateEmail?.getTime() ?? 0) >= unixTimesInMs.week
+        ) {
+            const dates = Object.keys(ExportEmailItems).filter(x => x.includes(dateEmailItems[dialogue.DialogueName]));
+            const emailItem = dates.find(x => !inventory.EmailItems.some(y => y.ItemType == x));
+            if (emailItem) {
+                await addEmailItem(
+                    inventory,
+                    emailItem,
+                    {},
+                    undefined,
+                    dialogue.DialogueName in triadDateEmailItems
+                        ? gameToBuildVersionInt["41.0.0"]
+                        : gameToBuildVersionInt["44.1.4.1"] + 1
+                );
+                dialogue.lastDateEmail = new Date();
+            }
+        }
     }
 };
 

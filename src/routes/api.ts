@@ -148,6 +148,7 @@ import { saveMiscDataController } from "../controllers/api/saveMiscDataControlle
 import { saveSettingsController } from "../controllers/api/saveSettingsController.ts";
 import { saveVaultAutoContributeController } from "../controllers/api/saveVaultAutoContributeController.ts";
 import { sellController } from "../controllers/api/sellController.ts";
+import { sendEmailItemController } from "../controllers/api/sendEmailItemController.ts";
 import { sendMsgToInBoxController } from "../controllers/api/sendMsgToInBoxController.ts";
 import { sendPetToStasisController } from "../controllers/api/sendPetToStasisController.ts";
 import { setActiveQuestController } from "../controllers/api/setActiveQuestController.ts";
@@ -405,6 +406,7 @@ apiRouter.post("/saveMiscData.php", saveMiscDataController);
 apiRouter.post("/saveSettings.php", saveSettingsController);
 apiRouter.post("/saveVaultAutoContribute.php", saveVaultAutoContributeController);
 apiRouter.post("/sell.php", sellController);
+apiRouter.post("/sendEmailItem.php", sendEmailItemController);
 apiRouter.post("/sendMsgToInBox.php", sendMsgToInBoxController);
 apiRouter.post("/sendPetToStasis.php", sendPetToStasisController); // < U28
 apiRouter.post("/setBadlandBudgetCaps.php", setBadlandBudgetCapsController);

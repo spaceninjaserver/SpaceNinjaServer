@@ -127,6 +127,7 @@ import { importLoadOutConfig } from "./importService.ts";
 import gameToBuildVersionInt from "../constants/gameToBuildVersionInt.ts";
 import { corpusDeathSquadInfo, grineerDeathSquadInfo } from "./invasionService.ts";
 import { libraryTargetToAvatar } from "../constants/synthesis.ts";
+import { nightwalkEmailItems } from "../constants/emailItems.ts";
 import { buildVersionToInt, wikiDateToBuildVersionInt } from "../helpers/versionHelper.ts";
 import baro from "../constants/baro.ts";
 
@@ -421,6 +422,15 @@ export const addMissionInventoryUpdates = async (
                 addMissionComplete(inventory, value);
                 if (value.Tier) {
                     await ensureUserHasSteelPathRewards(inventory);
+                }
+                if (value.Completes && value.Tag in nightwalkEmailItems) {
+                    await addEmailItem(
+                        inventory,
+                        nightwalkEmailItems[value.Tag],
+                        {},
+                        buildVersion,
+                        gameToBuildVersionInt["44.1.4.1"] + 1
+                    );
                 }
                 break;
             case "CompletedAlerts":
@@ -1691,9 +1701,10 @@ export const addMissionRewards = async (
                 inventory.EchoesHexConquestCacheScoreMission = score;
             }
         } else {
+            const labRewards = isU44_0 ? labConquestRewardsU44_0 : labConquestRewards;
             inventory.EntratiLabConquestCacheScoreMission ??= 0;
             if (score > inventory.EntratiLabConquestCacheScoreMission) {
-                for (const reward of isU44_0 ? labConquestRewardsU44_0 : labConquestRewards) {
+                for (const reward of labRewards) {
                     if (score >= reward.at && inventory.EntratiLabConquestCacheScoreMission < reward.at) {
                         const rolled = getRandomReward(reward.pool)!;
                         logger.debug(`rolled lab conquest reward for reaching ${reward.at} points`, rolled);
@@ -1704,6 +1715,14 @@ export const addMissionRewards = async (
                     }
                 }
                 inventory.EntratiLabConquestCacheScoreMission = score;
+            }
+            if (score >= labRewards[labRewards.length - 1].at) {
+                await addEmailItem(
+                    inventory,
+                    "/Lotus/Types/Items/EmailItems/MaxScoreConquestEmailItem",
+                    inventoryChanges,
+                    buildVersion
+                );
             }
         }
 
