@@ -91,9 +91,10 @@ export const nemesisController: RequestHandler = async (req, res) => {
             }
         } else {
             for (let i = 0; i != 3; ++i) {
-                if (body.guess[i] == passcode[i] || body.guess[i] == GUESS_WILDCARD) {
-                    ++guessResult;
+                if (body.guess[i] != passcode[i] && body.guess[i] != GUESS_WILDCARD) {
+                    break;
                 }
+                ++guessResult;
             }
         }
         res.json({ GuessResult: guessResult });
