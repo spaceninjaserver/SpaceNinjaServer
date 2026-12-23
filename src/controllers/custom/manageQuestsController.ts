@@ -1,6 +1,12 @@
 import { getInventory, getInventory2 } from "../../services/inventoryService.ts";
 import { getAccountIdForRequest } from "../../services/loginService.ts";
-import { completeQuest, giveKeyChainMissionReward, giveKeyChainStageTriggered } from "../../services/questService.ts";
+import {
+    completeQuest,
+    completeQuestReplay,
+    getQuestReplay,
+    giveKeyChainMissionReward,
+    giveKeyChainStageTriggered
+} from "../../services/questService.ts";
 import { logger } from "../../utils/logger.ts";
 import type { RequestHandler } from "express";
 import { ExportKeys } from "warframe-public-export-plus";
@@ -34,7 +40,12 @@ export const manageQuestsController: RequestHandler = async (req, res) => {
         case "completeAll": {
             const inventory = await getInventory(accountId, undefined);
             for (const questKey of inventory.QuestKeys) {
-                await completeQuest(inventory, questKey.ItemType, BV_LATEST);
+                const replay = getQuestReplay(questKey, inventory.ActiveQuest);
+                if (replay) {
+                    await completeQuestReplay(inventory, questKey, replay.run);
+                } else {
+                    await completeQuest(inventory, questKey.ItemType, BV_LATEST);
+                }
             }
             modified = await saveOnDemand(inventory);
             break;
@@ -70,7 +81,12 @@ export const manageQuestsController: RequestHandler = async (req, res) => {
                     logger.error(`Quest key not found in inventory: ${questItemType}`);
                     break;
                 }
-                await completeQuest(inventory, questItemType, BV_LATEST);
+                const replay = getQuestReplay(questKey, inventory.ActiveQuest);
+                if (replay) {
+                    await completeQuestReplay(inventory, questKey, replay.run);
+                } else {
+                    await completeQuest(inventory, questItemType, BV_LATEST);
+                }
                 modified = await saveOnDemand(inventory);
             }
             break;
@@ -100,12 +116,21 @@ export const manageQuestsController: RequestHandler = async (req, res) => {
                 }
                 if (!questKey.Progress) break;
 
-                if (questKey.Completed) {
+                const replay = getQuestReplay(questKey, inventory.ActiveQuest);
+                if (replay) {
+                    if (replay.stage > 0) {
+                        questKey.Progress[replay.stage - 1].c = replay.run - 1;
+                        modified = await saveOnDemand(inventory);
+                    }
+                    break;
+                }
+
+                const run = questKey.Progress[0]?.c ?? 0;
+                if (questKey.Completed && run <= 0) {
                     questKey.Completed = false;
                     questKey.CompletionDate = undefined;
                 }
 
-                const run = questKey.Progress[0]?.c ?? 0;
                 const stage = questKey.Progress.map(p => p.c).lastIndexOf(run);
 
                 if (run > 0) {
@@ -134,6 +159,21 @@ export const manageQuestsController: RequestHandler = async (req, res) => {
                     break;
                 }
                 if (!questKey.Progress) break;
+
+                const replay = getQuestReplay(questKey, inventory.ActiveQuest);
+                if (replay) {
+                    if (replay.stage + 1 >= questKey.Progress.length) {
+                        await completeQuestReplay(inventory, questKey, replay.run);
+                    } else {
+                        questKey.Progress[replay.stage].c = replay.run;
+                        await giveKeyChainStageTriggered(inventory, {
+                            KeyChain: questKey.ItemType,
+                            ChainStage: replay.stage
+                        });
+                    }
+                    modified = await saveOnDemand(inventory);
+                    break;
+                }
 
                 const run = questKey.Progress[0]?.c ?? 0;
                 const currentStage = questKey.Progress.map(p => p.c).lastIndexOf(run);

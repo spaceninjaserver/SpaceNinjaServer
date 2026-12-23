@@ -2552,13 +2552,26 @@ async function populateInventoryRoute() {
     data.QuestKeys.forEach(item => {
         const tr = document.createElement("tr");
         tr.setAttribute("data-item-type", item.ItemType);
-        const run = item.Progress[0]?.c ?? 0;
-        const stage = run == 0 ? item.Progress.length : item.Progress.map(p => p.c ?? 0).lastIndexOf(run);
+
+        // During a replay, the quest stays completed and stages that have been replayed have a higher completion count.
+        let run = item.Progress[0]?.c ?? 0;
+        let stage = item.Progress.findIndex(p => p.c < run);
+        let isReplay = run > 0 && stage != -1;
+        if (stage == -1) {
+            if (item.Completed && data.ActiveQuest == item.ItemType) {
+                isReplay = true;
+                run += 1;
+                stage = 0;
+            } else {
+                stage = run < 0 ? 0 : item.Progress.length;
+            }
+        }
+        const isCompleted = item.Completed && !isReplay;
 
         {
             const td = document.createElement("td");
             td.textContent = itemMap[item.ItemType]?.name ?? item.ItemType;
-            if (!item.Completed) {
+            if (!isCompleted) {
                 td.textContent +=
                     " | " + loc("code_stage") + ": [" + stage + "/" + itemMap[item.ItemType]?.chainLength + "]";
             } else {
@@ -2566,7 +2579,7 @@ async function populateInventoryRoute() {
             }
 
             if (run > 0) {
-                td.textContent += " | " + loc("code_replays") + ": " + (run + 1);
+                td.textContent += " | " + loc("code_replays") + ": " + run;
             }
 
             if (data.ActiveQuest == item.ItemType) td.textContent += " | " + loc("code_active");
@@ -2575,7 +2588,7 @@ async function populateInventoryRoute() {
         {
             const td = document.createElement("td");
             td.classList = "text-end text-nowrap";
-            if (data.ActiveQuest == item.ItemType && !item.Completed) {
+            if (data.ActiveQuest == item.ItemType && !isCompleted) {
                 console.log(data.ActiveQuest);
 
                 const a = document.createElement("a");
@@ -2588,7 +2601,7 @@ async function populateInventoryRoute() {
                 a.innerHTML = icons.circleStop;
                 td.appendChild(a);
             }
-            if (stage > 0) {
+            if (stage > 0 || isReplay) {
                 const a = document.createElement("a");
                 a.href = "#";
                 a.onclick = function (event) {
@@ -2599,7 +2612,7 @@ async function populateInventoryRoute() {
                 a.innerHTML = icons.arrowRotateRight;
                 td.appendChild(a);
             }
-            if (itemMap[item.ItemType]?.chainLength > stage && !item.Completed) {
+            if (itemMap[item.ItemType]?.chainLength > stage && !isCompleted) {
                 const a = document.createElement("a");
                 a.href = "#";
                 a.onclick = function (event) {
@@ -2623,7 +2636,7 @@ async function populateInventoryRoute() {
             }
             if (
                 itemMap[item.ItemType]?.chainLength > stage &&
-                !item.Completed &&
+                !isCompleted &&
                 itemMap[item.ItemType]?.chainLength > 1
             ) {
                 const a = document.createElement("a");
