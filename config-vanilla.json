@@ -58,8 +58,7 @@
   "unfaithfulBugFixes": {
     "ignore1999LastRegionPlayed": false,
     "fixXtraCheeseTimer": false,
-    "useAnniversaryTagForOldGoals": true,
-    "giveBreedingGroundsRewardsAtSum": true
+    "useAnniversaryTagForOldGoals": true
   },
   "worldState": {
     "creditBoostMultiplier": 0,

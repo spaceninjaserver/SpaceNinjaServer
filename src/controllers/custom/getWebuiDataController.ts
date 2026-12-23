@@ -497,12 +497,6 @@ const serverCheats = {
                 label: itemMapAttrs("/Lotus/Language/G1Quests/InfestedCorpusHiveEventName")
             },
             {
-                key: "unfaithfulBugFixes.giveBreedingGroundsRewardsAtSum",
-                type: "boolean",
-                note: descAttrs("worldState_giveBreedingGroundsRewardsAtSumDesc"),
-                sameGroup: true
-            },
-            {
                 key: "worldState.wolfHunt",
                 type: "enum",
                 default: "null",

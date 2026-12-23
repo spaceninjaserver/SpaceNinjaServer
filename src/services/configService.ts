@@ -78,7 +78,6 @@ export interface IConfig {
         ignore1999LastRegionPlayed?: boolean;
         fixXtraCheeseTimer?: boolean;
         useAnniversaryTagForOldGoals?: boolean;
-        giveBreedingGroundsRewardsAtSum?: boolean;
     };
     worldState?: {
         creditBoostMultiplier?: number;
@@ -283,7 +282,8 @@ export const configRemovedOptionsKeys = [
     "unlockAllDecoRecipes",
     "spoofMasteryRank",
     "relicRewardItemCountMultiplier",
-    "nightwaveStandingMultiplier"
+    "nightwaveStandingMultiplier",
+    "unfaithfulBugFixes.giveBreedingGroundsRewardsAtSum"
 ];
 if (args.docker) {
     configRemovedOptionsKeys.push("bindAddress");

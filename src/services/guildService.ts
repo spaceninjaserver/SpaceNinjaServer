@@ -1384,8 +1384,9 @@ export const handleGuildGoalProgress = async (
         });
     }
     const totalCount = (goalProgress?.Count ?? 0) + upload.Count;
-    const guildRewards = goalGuildRewardByTag[upload.Tag].rewards;
-    const tierGoals = goalGuildRewardByTag[upload.Tag].guildGoals[guild.Tier - 1];
+    // not every event with leaderboard has clan rewards
+    const guildRewards = goalGuildRewardByTag[upload.Tag]?.rewards ?? [];
+    const tierGoals = goalGuildRewardByTag[upload.Tag]?.guildGoals[guild.Tier - 1] ?? [];
     const rewards = [];
     if (tierGoals.length && guildRewards.length) {
         for (let i = 0; i < tierGoals.length; i++) {
@@ -1417,7 +1418,7 @@ export const handleGuildGoalProgress = async (
     await guild.save();
 };
 
-const goalGuildRewardByTag: Record<string, { guildGoals: number[][]; rewards: string[] }> = {
+const goalGuildRewardByTag: Partial<Record<string, { guildGoals: number[][]; rewards: string[] }>> = {
     JadeShadowsEvent: {
         guildGoals: [
             // I don't know what ClanGoal means

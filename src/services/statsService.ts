@@ -419,22 +419,31 @@ export const updateStats = async (
                         case "FlotillaGroundBadgesTier2":
                         case "FlotillaGroundBadgesTier3":
                         case "MechSurvivalScoreMax":
-                        case "HiveEventScore": {
                             playerStats[category] ??= 0;
                             if (data > playerStats[category]) playerStats[category] = data as number;
-                            const lCategory = ["HiveEventScore"].includes(category)
-                                ? category.replace("Score", "")
-                                : category;
                             await submitLeaderboardScore(
                                 "events",
-                                lCategory,
+                                category,
                                 accountOwnerId,
                                 payload.displayName,
                                 data as number,
                                 payload.guildId
                             );
                             break;
-                        }
+
+                        case "HiveEvent": // goal's ScoreMaxTag, sent by newer clients
+                        case "HiveEventScore":
+                            playerStats.HiveEventScore ??= 0;
+                            if (data > playerStats.HiveEventScore) playerStats.HiveEventScore = data as number;
+                            await submitLeaderboardScore(
+                                "events",
+                                "HiveEvent",
+                                accountOwnerId,
+                                payload.displayName,
+                                data as number,
+                                payload.guildId
+                            );
+                            break;
 
                         default:
                             if (!ignoredCategories.includes(category)) {

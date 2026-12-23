@@ -7,8 +7,7 @@ import {
     configRemovedOptionsKeys,
     getWebServerParams,
     loadConfig,
-    worldStateNumberOptions,
-    type IConfig
+    worldStateNumberOptions
 } from "./configService.ts";
 import { saveConfig, shouldReloadConfig } from "./configWriterService.ts";
 import { startWebServer, stopWebServer } from "./webService.ts";
@@ -142,11 +141,15 @@ export const validateConfig = (): void => {
         }
     }
     for (const key of configRemovedOptionsKeys) {
-        if (config[key as keyof IConfig] !== undefined) {
-            logger.debug(
-                `Spotted removed option ${key} with value ${String(config[key as keyof IConfig])} in config.json.`
-            );
-            delete config[key as keyof IConfig];
+        const path = key.split(".");
+        const option = path.pop()!;
+        let parent = config as unknown as Record<string, unknown> | undefined;
+        for (const part of path) {
+            parent = parent?.[part] as Record<string, unknown> | undefined;
+        }
+        if (parent?.[option] !== undefined) {
+            logger.debug(`Spotted removed option ${key} with value ${String(parent[option])} in config.json.`);
+            delete parent[option];
             modified = true;
         }
     }

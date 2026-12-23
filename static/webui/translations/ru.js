@@ -400,8 +400,6 @@ dict = {
     worldState_anniversary: `Годовщина Warframe`,
     worldState_anniversaryYear: `Год годовщины Warframe`,
     worldState_useAnniversaryTagForOldGoals: `Добавить префикс <code>Anniversary</code> к <code>Tag</code> старых событий`,
-    worldState_giveBreedingGroundsRewardsAtSum: `Выдавать награды за общий счёт`,
-    worldState_giveBreedingGroundsRewardsAtSumDesc: `По какой-то причине игра не увеличивает сложность в зависимости от общего количества набранных очков, поэтому получить награду за лучший результат невозможно.`,
     worldState_dogDaysRewards: `Награды Знойных дней`,
     worldState_voidCorruption: `Искажение Бездны (|VAL|)`,
     worldState_dagathAlerts: `Сигналы Тревоги Дагас (|VAL|)`,

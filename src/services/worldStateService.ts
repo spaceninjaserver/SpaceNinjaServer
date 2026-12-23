@@ -4236,6 +4236,7 @@ export const getWorldState = (
         worldState.Goals.push({
             _id: toOid2("53a35a043f9a5b16e0308ea7", buildVersion),
             Activation: toMongoDate2(1753204900185, buildVersion),
+            Community: true,
             Count: 0,
             Desc: "/Lotus/Language/G1Quests/InfestedCorpusHiveEventName",
             Expiry: toMongoDate2(2000000000000, buildVersion),
@@ -4245,9 +4246,10 @@ export const getWorldState = (
             Node: "EventNode10",
             Success: 0,
             ToolTip: "/Lotus/Language/G1Quests/InfestedCorpusHiveEventToolTip",
+            Icon: "/Lotus/Materials/Emblems/HiveSabotageEvent_e.png",
             Personal: true,
-            Best: !config.unfaithfulBugFixes?.giveBreedingGroundsRewardsAtSum,
-            Tag: legacyTag("HiveEvent"), // Madeup tag
+            Best: true,
+            Tag: "HiveEvent", // Madeup tag
             InterimRewards: [
                 { items: ["/Lotus/StoreItems/Upgrades/Skins/Clan/HiveSabotageEventBadgeItem"] },
                 {
@@ -4260,6 +4262,7 @@ export const getWorldState = (
                 }
             ],
             Reward: { items: ["/Lotus/StoreItems/Weapons/ClanTech/Energy/VandalElectroProd"] },
+            ScoreVar: "HiveEventScore",
             ScoreSumTag: "HiveEventScoreSum",
             ScoreMaxTag: "HiveEvent"
         });
@@ -4651,6 +4654,15 @@ export const getWorldState = (
         tmp.edg = config.worldState.circuitGameModes as TCircuitGameMode[];
     }
     worldState.Tmp = JSON.stringify(tmp);
+
+    // Breeding Grounds scales its difficulty with player's score in the last active goal, whichever that is
+    // client puts community goals last, ordered by activation, so it has to be the most recent one of them
+    const goals: IGoal[] = worldState.Goals;
+    const hiveEvent = goals.find(x => x.Tag == "HiveEvent");
+    if (hiveEvent) {
+        const activations = goals.filter(x => x.Community).map(x => fromMongoDate(x.Activation).getTime());
+        hiveEvent.Activation = toMongoDate2(Math.max(...activations.filter(x => x < timeMs)) + 1000, buildVersion);
+    }
 
     if (convertGoals && buildVersion < gameToBuildVersionInt["20.4.0"]) {
         worldState.Version = 9;

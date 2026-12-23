@@ -400,8 +400,6 @@ dict = {
     worldState_anniversary: `Anniversaire de Warframe`,
     worldState_anniversaryYear: `[UNTRANSLATED] Warframe Anniversary Year`,
     worldState_useAnniversaryTagForOldGoals: `[UNTRANSLATED] Add <code>Anniversary</code> prefix to <code>Tag</code> of old Events`,
-    worldState_giveBreedingGroundsRewardsAtSum: `Récompenses en fonction du score total`,
-    worldState_giveBreedingGroundsRewardsAtSumDesc: `La difficulté n'augmente pas en fonction du score total, il est donc impossible d'obtenir les récompenses pour le meilleur score.`,
     worldState_dogDaysRewards: `Récompenses de la Bataille d'Eau`,
     worldState_voidCorruption: `Corruption du Néant (|VAL|)`,
     worldState_dagathAlerts: `Alertes Dagath (|VAL|)`,
