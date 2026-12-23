@@ -20,7 +20,7 @@ import { EPOCH, KAHL_EPOCH, unixTimesInMs } from "../constants/timeConstants.ts"
 import { applyFeaturedGuildLimits } from "../helpers/featuredGuildHelper.ts";
 import { config, worldStateNumberOptions } from "./configService.ts";
 import { configAlerts, type TConfigAlert, type TConfigAlertKey } from "../constants/configAlerts.ts";
-import { anniversaryGoalsByWeek } from "../constants/anniversary.ts";
+import { anniversaryDefaultYear, anniversaryEvents } from "../constants/anniversary.ts";
 import { constructionEventRelays } from "../constants/constructionEvents.ts";
 import { duviriMoods } from "../constants/duviri.ts";
 import { getRandomElement, getRandomInt, sequentiallyUniqueRandomElement, SRng } from "./rngService.ts";
@@ -3202,31 +3202,31 @@ export const getWorldState = (
 
     if (config.worldState?.anniversary != undefined) {
         // Incompatible with: Wolf Hunt, Galleon Of Ghouls, Hallowed Flame, Hallowed Nightmares, Dog Days, Proxy Rebellion, Long Shadow, Orphix Venom
-        anniversaryGoalsByWeek[config.worldState.anniversary].forEach((goal, i) => {
-            worldState.Goals.push({
-                _id: {
-                    $oid:
-                        "67c6d8e725b23feb" +
-                        config.worldState?.anniversary!.toString(16).padStart(4, "0") +
-                        i.toString(16).padStart(4, "0")
-                },
-                Activation: toMongoDate2(1745593200000, buildVersion),
-                Expiry: toMongoDate2(2000000000000, buildVersion),
-                Count: 0,
-                Goal: 1,
-                Success: 0,
-                Personal: true,
-                ClampNodeScores: true,
-                Node: goal.Node,
-                MissionKeyName: goal.MissionKeyName,
-                Desc: goal.Tag!.endsWith("CMB")
-                    ? "/Lotus/Language/Events/Anniversary2024ChallengeMode"
-                    : "/Lotus/Language/G1Quests/Anniversary2017MissionTitle",
-                Icon: "/Lotus/Interface/Icons/Player/GlyphLotus12Anniversary.png",
-                Tag: goal.Tag!,
-                Reward: goal.Reward
+        const week = config.worldState.anniversary;
+        const { minBuildVersion, oidPrefix, icon, weeks } =
+            anniversaryEvents[config.worldState.anniversaryYear ?? anniversaryDefaultYear];
+        if (buildVersion >= minBuildVersion) {
+            weeks[week].forEach((goal, i) => {
+                worldState.Goals.push({
+                    _id: { $oid: oidPrefix + week.toString(16).padStart(4, "0") + i.toString(16).padStart(4, "0") },
+                    Activation: toMongoDate2(1745593200000, buildVersion),
+                    Expiry: toMongoDate2(2000000000000, buildVersion),
+                    Count: 0,
+                    Goal: 1,
+                    Success: 0,
+                    Personal: true,
+                    ClampNodeScores: true,
+                    Node: goal.Node,
+                    MissionKeyName: goal.MissionKeyName,
+                    Desc: goal.Tag.includes("TacAlertCM")
+                        ? "/Lotus/Language/Events/Anniversary2024ChallengeMode"
+                        : "/Lotus/Language/G1Quests/Anniversary2017MissionTitle",
+                    Icon: icon,
+                    Tag: goal.Tag,
+                    Reward: goal.Reward
+                });
             });
-        });
+        }
     }
 
     if (config.worldState?.wolfHunt != undefined && buildVersion >= gameToBuildVersionInt["25.0.0"]) {

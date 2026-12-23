@@ -398,6 +398,7 @@ dict = {
     worldState_lunarNewYearAnimal11: `Psa`,
     worldState_lunarNewYearAnimal12: `Świni`,
     worldState_anniversary: `Rocznica Warframe`,
+    worldState_anniversaryYear: `[UNTRANSLATED] Warframe Anniversary Year`,
     worldState_useAnniversaryTagForOldGoals: `Dodaj prefiks <code>Anniversary</code> do <code>Tag</code> starych eventów`,
     worldState_giveBreedingGroundsRewardsAtSum: `Rozdysponowywuj nagrody na podstawie ogólnego wyniku`,
     worldState_giveBreedingGroundsRewardsAtSumDesc: `Z jakiś powodów gra nie zwiększa poziomu trudności bazując na ogólnym wyniku, więc niemożliwym jest zdobycie nagród za najlepszy wynik.`,

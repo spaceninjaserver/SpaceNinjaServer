@@ -4177,7 +4177,9 @@ export const processGoalProgressUpdates = async (
 
                 {
                     if (currentMissionKey && currentMissionKey in goalMessagesByKey) {
-                        infos.push(goalMessagesByKey[currentMissionKey]);
+                        const { byYear, ...info } = goalMessagesByKey[currentMissionKey];
+                        const year = new Types.ObjectId(goalId).getTimestamp().getUTCFullYear();
+                        infos.push({ ...info, ...byYear?.[year] });
                     } else if (goal.Tag in goalMessagesByTag) {
                         const combinedGoals = [
                             ...("InterimGoals" in goal && goal.InterimGoals ? goal.InterimGoals : []),
@@ -4339,7 +4341,15 @@ const foldFusionCores = (inventory: TInventoryDatabaseDocument): void => {
 
 const goalMessagesByKey: Record<
     string,
-    { sndr: string; msg: string; sub: string; icon: string; arg?: string[]; minBuildLabel?: string }
+    {
+        sndr: string;
+        msg: string;
+        sub: string;
+        icon: string;
+        arg?: string[];
+        minBuildLabel?: string;
+        byYear?: Record<number, { msg: string; sub: string }>;
+    }
 > = {
     "/Lotus/Types/Keys/GalleonRobberyAlert": {
         sndr: "/Lotus/Language/Bosses/BossCouncilorVayHek",
@@ -4622,10 +4632,16 @@ const goalMessagesByKey: Record<
     },
     "/Lotus/Types/Keys/TacAlertKeyAnniversary2023K": {
         sndr: "/Lotus/Language/Menu/Mailbox_WarframeSender",
-        msg: "/Lotus/Language/Messages/Anniversary2025RewardMsgG",
-        sub: "/Lotus/Language/Messages/Anniversary2025MissionTitleG",
+        msg: "/Lotus/Language/Messages/Anniversary2026RewardMsgA",
+        sub: "/Lotus/Language/Messages/Anniversary2026MissionTitleA",
         icon: "/Lotus/Interface/Icons/Npcs/Lotus_d.png",
-        arg: ["PLAYER_NAME"]
+        arg: ["PLAYER_NAME"],
+        byYear: {
+            2025: {
+                msg: "/Lotus/Language/Messages/Anniversary2025RewardMsgG",
+                sub: "/Lotus/Language/Messages/Anniversary2025MissionTitleG"
+            }
+        }
     },
     "/Lotus/Types/Keys/TacAlertKeyAnniversary2025ChallengeModeB": {
         sndr: "/Lotus/Language/Menu/Mailbox_WarframeSender",

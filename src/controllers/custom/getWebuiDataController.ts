@@ -13,7 +13,7 @@ import { qolConfigIntroducedIn, serverCheatBooleans, worldStateNumberOptions } f
 import { circuitGameModes } from "../../types/worldStateTypes.ts";
 import { configAlerts } from "../../constants/configAlerts.ts";
 import { lunarNewYearFlashSales } from "../../constants/flashSales.ts";
-import { anniversaryGoalsByWeek } from "../../constants/anniversary.ts";
+import { anniversaryDefaultYear, anniversaryEvents } from "../../constants/anniversary.ts";
 import { baroRelayNodes, evilBaroDefaultYear, evilBaroEvents } from "../../constants/baro.ts";
 import { constructionEventRelays } from "../../constants/constructionEvents.ts";
 import { duviriMoods } from "../../constants/duviri.ts";
@@ -575,7 +575,7 @@ const serverCheats = {
                 default: "null",
                 values: [
                     { value: "null", label: locAttrs("disabled") },
-                    ...anniversaryGoalsByWeek.map((_, i) => ({
+                    ...anniversaryEvents[anniversaryDefaultYear].weeks.map((_, i) => ({
                         value: String(i),
                         label: locAttrs("worldState_week", String(i + 1))
                     }))
@@ -590,6 +590,15 @@ const serverCheats = {
                     "worldState.longShadow",
                     "worldState.orphixVenom"
                 ]
+            },
+            {
+                key: "worldState.anniversaryYear",
+                type: "enum",
+                default: String(anniversaryDefaultYear),
+                values: Object.keys(anniversaryEvents)
+                    .reverse()
+                    .map(year => ({ value: year, label: locAttrs("worldState_from_year", year) })),
+                sameRow: true
             },
             {
                 key: "worldState.ghoulEmergenceOverride",

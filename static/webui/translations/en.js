@@ -397,6 +397,7 @@ dict = {
     worldState_lunarNewYearAnimal11: `Dog`,
     worldState_lunarNewYearAnimal12: `Pig`,
     worldState_anniversary: `Warframe Anniversary`,
+    worldState_anniversaryYear: `Warframe Anniversary Year`,
     worldState_useAnniversaryTagForOldGoals: `Add <code>Anniversary</code> prefix to <code>Tag</code> of old Events`,
     worldState_giveBreedingGroundsRewardsAtSum: `Give rewards based on Total Score`,
     worldState_giveBreedingGroundsRewardsAtSumDesc: `For some reason game doesn't increase difficulty based on total score, so it's impossible to get rewards for best score.`,

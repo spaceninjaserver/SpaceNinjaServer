@@ -101,6 +101,7 @@ export interface IConfig {
         longShadow?: boolean;
         hallowedFlame?: boolean;
         anniversary?: number;
+        anniversaryYear?: number;
         hallowedNightmares?: boolean;
         hallowedNightmaresRewardsOverride?: number;
         naberusNightsOverride?: boolean;

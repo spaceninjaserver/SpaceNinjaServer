@@ -398,6 +398,7 @@ dict = {
     worldState_lunarNewYearAnimal11: `狗`,
     worldState_lunarNewYearAnimal12: `猪`,
     worldState_anniversary: `12周年纪念活动`,
+    worldState_anniversaryYear: `[UNTRANSLATED] Warframe Anniversary Year`,
     worldState_useAnniversaryTagForOldGoals: `为旧活动的 <code>Tag</code> 添加 <code>Anniversary</code> 前缀`,
     worldState_giveBreedingGroundsRewardsAtSum: `根据总共获得的分数来发放奖励`,
     worldState_giveBreedingGroundsRewardsAtSumDesc: `由于某些原因,游戏难度未随着总分上升,因此不可能根据最佳成绩获得奖励.`,

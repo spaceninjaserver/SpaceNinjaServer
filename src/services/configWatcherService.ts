@@ -22,7 +22,7 @@ import {
 } from "./wsService.ts";
 import varzia from "../constants/varzia.ts";
 import { baroRelayNodes, evilBaroDefaultYear, evilBaroEvents } from "../constants/baro.ts";
-import { anniversaryGoalsByWeek } from "../constants/anniversary.ts";
+import { anniversaryDefaultYear, anniversaryEvents } from "../constants/anniversary.ts";
 import { lunarNewYearFlashSales } from "../constants/flashSales.ts";
 import { getTunablesForClient } from "./tunablesService.ts";
 import { Account } from "../models/loginModel.ts";
@@ -240,7 +240,17 @@ export const validateConfig = (): void => {
         delete config.worldState.lunarNewYear;
         modified = true;
     }
-    if (config.worldState?.anniversary != undefined && !(config.worldState.anniversary in anniversaryGoalsByWeek)) {
+    if (config.worldState?.anniversaryYear && !(config.worldState.anniversaryYear in anniversaryEvents)) {
+        delete config.worldState.anniversaryYear;
+        modified = true;
+    }
+    if (
+        config.worldState?.anniversary != undefined &&
+        !(
+            config.worldState.anniversary in
+            anniversaryEvents[config.worldState.anniversaryYear ?? anniversaryDefaultYear].weeks
+        )
+    ) {
         delete config.worldState.anniversary;
         modified = true;
     }
