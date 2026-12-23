@@ -113,7 +113,8 @@ import {
     idToDay,
     idToWeek,
     pushClassicBounties,
-    getAlertByOid
+    getAlertByOid,
+    getNodeFromGalleonRescueAlertOid
 } from "./worldStateService.ts";
 import { config, shouldDoServerQol } from "./configService.ts";
 import libraryDailyTasks from "../../static/fixed_responses/libraryDailyTasks.json" with { type: "json" };
@@ -435,8 +436,11 @@ export const addMissionInventoryUpdates = async (
                 }
                 break;
             case "CompletedAlerts":
-                if (value.indexOf("e1i03119f130000000000000") != -1) {
-                    addMissionComplete(inventory, { Tag: "SolNode12", Completes: 1 });
+                for (const alertId of value) {
+                    const node = getNodeFromGalleonRescueAlertOid(alertId);
+                    if (node) {
+                        addMissionComplete(inventory, { Tag: node, Completes: 1 });
+                    }
                 }
                 if (!inventory.alertsRepeatable) {
                     for (const alertId of value) {

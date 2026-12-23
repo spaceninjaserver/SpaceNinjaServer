@@ -59,7 +59,7 @@ import { logger } from "../utils/logger.ts";
 import { sendWsBroadcastToGame } from "./wsService.ts";
 import { isValidObjectId, Types } from "mongoose";
 import type { ITypeCount } from "../types/commonTypes.ts";
-import type { IInvasionCompletion } from "../types/inventoryTypes/inventoryTypes.ts";
+import type { IInvasionCompletion, IMissionDatabase } from "../types/inventoryTypes/inventoryTypes.ts";
 import {
     ConstructionEvent,
     ConstructionProject,
@@ -6028,6 +6028,51 @@ export const populateAlerts = async (worldState: IWorldState): Promise<void> => 
         }
 
         worldState.Alerts.push(...activeAlerts);
+    }
+};
+
+const galleonRescueAlertOidPrefix = "7e5c0e7e5c0e7e5c0e";
+
+export const getNodeFromGalleonRescueAlertOid = (oid: string): string | undefined =>
+    oid.startsWith(galleonRescueAlertOidPrefix)
+        ? `SolNode${parseInt(oid.substring(galleonRescueAlertOidPrefix.length))}`
+        : undefined;
+
+export const populateGalleonRescueAlerts = async (
+    worldState: IWorldState,
+    missions: IMissionDatabase[]
+): Promise<void> => {
+    const buildVersion = buildVersionToInt(worldState.BuildLabel);
+    const regions = await getRegions(buildVersion);
+    const completedNodes = new Set(missions.filter(x => x.Completes > 0).map(x => x.Tag));
+    for (const [node, region] of Object.entries(regions)) {
+        if (
+            region.missionType == "MT_RESCUE" &&
+            region.levelOverride?.includes("GrineerGalleon") &&
+            !completedNodes.has(node) &&
+            Object.entries(regions).some(([key, value]) => completedNodes.has(key) && value.nextNodes.includes(node))
+        ) {
+            worldState.Alerts.push({
+                _id: toOid2(
+                    galleonRescueAlertOidPrefix + node.substring("SolNode".length).padStart(6, "0"),
+                    buildVersion
+                ),
+                Activation: toMongoDate2(0, buildVersion),
+                Expiry: toMongoDate2(2000000000_000, buildVersion),
+                MissionInfo: {
+                    location: node,
+                    completeTag: node,
+                    missionType: "MT_RESCUE",
+                    faction: region.faction as TFaction,
+                    difficulty: 0.1,
+                    levelOverride: "/Lotus/Levels/Proc/Corpus/CorpusLevel",
+                    enemySpec: region.enemySpec,
+                    minEnemyLevel: region.minEnemyLevel,
+                    maxEnemyLevel: region.maxEnemyLevel,
+                    descText: `${region.name} is bugged in this version. Use this alert to complete it instead!`
+                }
+            });
+        }
     }
 };
 
