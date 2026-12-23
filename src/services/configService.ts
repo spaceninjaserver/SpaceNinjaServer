@@ -96,6 +96,7 @@ export interface IConfig {
         wolfHunt?: number;
         scarletSpear?: boolean;
         orphixVenom?: boolean;
+        pyrusProject?: boolean;
         bloodOfPerita?: boolean;
         longShadow?: boolean;
         hallowedFlame?: boolean;

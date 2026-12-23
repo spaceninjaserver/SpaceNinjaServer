@@ -850,17 +850,7 @@ interface IConstructionProject {
     Tag: string;
     Node: string;
     Activation: IMongoDateWithLegacySupport;
-    EarlyAccess: IMongoDateWithLegacySupport;
-    PublicAccess: IMongoDateWithLegacySupport;
-    Completed: boolean;
-    Phases: IConstructionPhase[];
-}
-
-interface IConstructionPhase {
-    GoalId: IOidWithLegacySupport;
-    Option0: number; // ???
-    Option1: number; // ???
-    RequiredCount: number;
-    RequiredCountGuild: [{ Tier: string }, { Tier: string }, { Tier: string }]; // ???
-    ClanResearchRecipe: string;
+    Tasks: string[];
+    ToolTips: string[];
+    HunterBoostTask: string;
 }

@@ -3832,6 +3832,57 @@ export const getWorldState = (
         });
     }
 
+    // Personal goal progress: 0 = tasks (EarthHUB locked, EarthHUBRebuild open), 1 = Sargas Ruk assault on the relay, 2 = completed.
+    // Since U29.10, client's world state window crashes on relay reconstruction events
+    if (
+        config.worldState?.pyrusProject &&
+        buildVersion >= gameToBuildVersionInt["23.6.0"] &&
+        buildVersion < gameToBuildVersionInt["29.10.0"]
+    ) {
+        const activation = toMongoDate2(1535646600000, buildVersion);
+        // Since U25.7 client expects RelayReconstructionTwo & RRTwo* instead of RelayReconstructionFire & RRFire*.
+        const isTwo = buildVersion >= gameToBuildVersionInt["25.7.0"];
+        const tag = isTwo ? "RelayReconstructionTwo" : "RelayReconstructionFire";
+        const challengePrefix = "/Lotus/Types/Challenges/StarChart/RelayReconstruction/" + (isTwo ? "RRTwo" : "RRFire");
+        worldState.Goals.push({
+            _id: toOid2("5b8817abbd4f253264d6aa89", buildVersion),
+            Activation: activation,
+            Expiry: toMongoDate2(2000000000000, buildVersion),
+            Count: 0,
+            Goal: 2,
+            Success: 0,
+            Personal: true,
+            Faction: "FC_GRINEER",
+            Desc: "/Lotus/Language/RelayReconstruction/RelayTitle",
+            ToolTip: "/Lotus/Language/RelayReconstruction/RelayReconstructionToolTip",
+            Tag: tag,
+            RelayReconstruction: true,
+            Regions: [2, 0, 9, 5],
+            MissionKeyName: "/Lotus/Types/Keys/RelayReconstructionKeys/EmberRelayKey",
+            Node: "EarthHUB",
+            HideWhenComplete: true,
+            Reward: {
+                items: ["/Lotus/StoreItems/Upgrades/Skins/Liset/LisetSkinRelayEvent"]
+            }
+        });
+        worldState.ConstructionProjects.push({
+            Tag: tag,
+            Node: "EarthHUB",
+            Activation: activation,
+            Tasks: [
+                challengePrefix + "KillDeathSquad",
+                challengePrefix + "ResourceContribution",
+                challengePrefix + "ScanEnemies",
+                challengePrefix + "StructureContribution"
+            ],
+            ToolTips: [
+                "/Lotus/Language/RelayReconstruction/RelayReconstructionToolTip",
+                "/Lotus/Language/RelayReconstruction/FireRelayFightToolTip"
+            ],
+            HunterBoostTask: challengePrefix + "KillDeathSquad"
+        });
+    }
+
     if (config.worldState?.orphixVenom && buildVersion >= gameToBuildVersionInt["29.6.8"]) {
         worldState.Goals.push(
             {

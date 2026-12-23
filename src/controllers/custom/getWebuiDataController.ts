@@ -471,6 +471,11 @@ const serverCheats = {
                 ]
             },
             {
+                key: "worldState.pyrusProject",
+                type: "boolean",
+                label: itemMapTcAttrs("/Lotus/Language/RelayReconstruction/RelayTitle")
+            },
+            {
                 key: "worldState.longShadow",
                 type: "boolean",
                 label: itemMapAttrs("/Lotus/Language/G1Quests/ProjectNightwatchTacAlertTitle"),

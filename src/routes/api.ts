@@ -131,6 +131,7 @@ import { queueDojoComponentDestructionController } from "../controllers/api/queu
 import { redeemPromoCodeController } from "../controllers/api/redeemPromoCodeController.ts";
 import { reduceGuildTierController } from "../controllers/api/reduceGuildTierController.ts";
 import { refillRevivesController } from "../controllers/api/refillRevivesController.ts";
+import { relayConstructionContributionController } from "../controllers/api/relayConstructionContributionController.ts";
 import { releasePetController } from "../controllers/api/releasePetController.ts";
 import { removeFriendGetController, removeFriendPostController } from "../controllers/api/removeFriendController.ts";
 import { removeFromAllianceController } from "../controllers/api/removeFromAllianceController.ts";
@@ -391,6 +392,7 @@ apiRouter.post("/purchase.php", purchasePostController);
 apiRouter.post("/questControl.php", questControlController); // U17
 apiRouter.post("/redeemPromoCode.php", redeemPromoCodeController);
 apiRouter.post("/refillRevives.php", refillRevivesController);
+apiRouter.post("/relayConstructionContribution.php", relayConstructionContributionController); // U23.6
 apiRouter.post("/releasePet.php", releasePetController);
 apiRouter.post("/removeFriend.php", removeFriendPostController);
 apiRouter.post("/removeFromGuild.php", removeFromGuildPostController);

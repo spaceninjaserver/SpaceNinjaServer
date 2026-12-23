@@ -222,6 +222,24 @@ const createNewEventMessages = async (account: TAccountDocument, buildVersion: n
             minBuildVersion: gameToBuildVersionInt["14.0.0"]
         });
     }
+    if (
+        config.worldState?.pyrusProject &&
+        buildVersion >= gameToBuildVersionInt["23.6.0"] &&
+        buildVersion < gameToBuildVersionInt["29.10.0"] &&
+        claimEventMessage(account, "pyrusProject")
+    ) {
+        newEventMessages.push({
+            sndr: "/Lotus/Language/Syndicates/SteelMeridianName",
+            sub: "/Lotus/Language/RelayReconstruction/RelayReconIntroSubject",
+            msg: "/Lotus/Language/RelayReconstruction/RelayReconIntroBody",
+            icon: "/Lotus/Interface/Icons/Player/Syndicates/SteelMeridianAvatar.png",
+            transmission: "/Lotus/Sounds/Dialog/RelayReconstruction/DCressaIntro0010SteelM",
+            att: ["/Lotus/StoreItems/Types/Recipes/Components/RelayThermicStrutBlueprint"],
+            startDate: new Date(),
+            CrossPlatform: true,
+            minBuildVersion: gameToBuildVersionInt["23.6.0"]
+        });
+    }
     if (config.worldState?.epochOperationTaubound && claimEventMessage(account, "epochOperationTaubound")) {
         newEventMessages.push({
             sndr: "/Lotus/Language/Menu/Mailbox_WarframeSender",

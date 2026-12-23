@@ -6657,5 +6657,5 @@ function toTitleCase(srt) {
         .replace(/[_-]+/g, " ")
         .trim()
         .toLocaleLowerCase()
-        .replace(/(^|[\s])\p{L}/gu, match => match.toLocaleUpperCase());
+        .replace(/(?<![\p{L}\p{N}'’])\p{L}/gu, match => match.toLocaleUpperCase());
 }

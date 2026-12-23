@@ -4190,6 +4190,7 @@ export const processGoalProgressUpdates = async (
                     icon: string;
                     arg?: string[];
                     minBuildLabel?: string;
+                    transmission?: string;
                 }[] = [];
 
                 {
@@ -4221,7 +4222,8 @@ export const processGoalProgressUpdates = async (
                             sub: info.sub,
                             icon: info.icon,
                             minBuildVersion: info.minBuildLabel ? buildVersionToInt(info.minBuildLabel) : undefined,
-                            highPriority: true
+                            highPriority: true,
+                            transmission: info.transmission
                         };
                         if (reward.items) {
                             message.att = reward.items.map(x => (isStoreItem(x) ? fromStoreItem(x) : x));
@@ -4787,7 +4789,15 @@ const goalMessagesByKey: Record<
 
 const goalMessagesByTag: Record<
     string,
-    { sndr: string; msg: string; sub: string; icon: string; arg?: string[]; minBuildLabel?: string }[]
+    {
+        sndr: string;
+        msg: string;
+        sub: string;
+        icon: string;
+        arg?: string[];
+        minBuildLabel?: string;
+        transmission?: string;
+    }[]
 > = {
     GrineerFomorian: [
         {
@@ -4895,6 +4905,26 @@ const goalMessagesByTag: Record<
             icon: "/Lotus/Interface/Icons/Npcs/Lotus_d.png",
             arg: ["PLAYER_NAME"],
             minBuildLabel: gameToBuildVersion["14.0.0"]
+        }
+    ],
+    RelayReconstructionFire: [
+        {
+            sndr: "/Lotus/Language/Syndicates/SteelMeridianName",
+            sub: "/Lotus/Language/RelayReconstruction/RelayReconRelayBuiltSubject",
+            msg: "/Lotus/Language/RelayReconstruction/RelayReconRelayBuiltBody",
+            icon: "/Lotus/Interface/Icons/Player/Syndicates/SteelMeridianAvatar.png",
+            transmission: "/Lotus/Sounds/Dialog/RelayReconstruction/DCressaFinshed0120SteelM",
+            minBuildLabel: gameToBuildVersion["23.6.0"]
+        }
+    ],
+    RelayReconstructionTwo: [
+        {
+            sndr: "/Lotus/Language/Syndicates/SteelMeridianName",
+            sub: "/Lotus/Language/RelayReconstruction/RelayReconRelayBuiltSubject",
+            msg: "/Lotus/Language/RelayReconstruction/RelayReconRelayBuiltBody",
+            icon: "/Lotus/Interface/Icons/Player/Syndicates/SteelMeridianAvatar.png",
+            transmission: "/Lotus/Sounds/Dialog/RelayReconstruction/DCressaFinshed0120SteelM",
+            minBuildLabel: gameToBuildVersion["23.6.0"]
         }
     ]
 };
