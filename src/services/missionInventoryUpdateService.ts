@@ -66,6 +66,7 @@ import {
     updateCurrency,
     updateEntratiVault,
     updateIncentiveStates,
+    takeUnfoldedRiven,
     updateSyndicate
 } from "./inventoryService.ts";
 import { addQuestKey, updateQuestKey } from "./questService.ts";
@@ -655,6 +656,7 @@ export const addMissionInventoryUpdates = async (
                     }
                     const parsedFingerprint = JSON.parse(clientUpgrade.UpgradeFingerprint || "{}") as { lvl?: number };
                     if (id != "") {
+                        takeUnfoldedRiven(inventory, id);
                         const upgrade = inventory.Upgrades.id(id)!;
                         upgrade.UpgradeFingerprint = clientUpgrade.UpgradeFingerprint; // primitive way to copy over the riven challenge progress
                     } else if (parsedFingerprint.lvl) {

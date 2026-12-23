@@ -9,7 +9,7 @@ export const markAllAsReadController: RequestHandler = async (req, res) => {
     let count = 0;
     for (const message of messages) {
         if (!message.r) {
-            await readMessage(account, message);
+            await readMessage(account, message, getBuildVersion(req, account));
             ++count;
         }
     }

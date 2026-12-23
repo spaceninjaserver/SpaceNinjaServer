@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import type { TInventoryDatabaseDocument } from "../models/inventoryModels/inventoryModel.ts";
 import { Inventory } from "../models/inventoryModels/inventoryModel.ts";
 import { standingLimitBinToInventoryKey } from "../helpers/dailyAffiliationHelpers.ts";
@@ -137,6 +138,7 @@ import type { ITypeCount } from "../types/commonTypes.ts";
 import type { TLoadoutDatabaseDocument } from "../models/inventoryModels/loadoutModel.ts";
 import gameToBuildVersion from "../constants/gameToBuildVersion.ts";
 import gameToBuildVersionInt from "../constants/gameToBuildVersionInt.ts";
+import { createVeiledRivenFingerprint, rivenRawToRealWeighted } from "../helpers/rivenHelper.ts";
 import suitDefaultUpgrades from "../constants/suitDefaultUpgrades.ts";
 import kuriaMessage50 from "../../static/fixed_responses/kuriaMessages/fiftyPercent.json" with { type: "json" };
 import kuriaMessage75 from "../../static/fixed_responses/kuriaMessages/seventyFivePercent.json" with { type: "json" };
@@ -761,6 +763,11 @@ export const addItem = async (
             return {
                 RawUpgrades: changes
             };
+        }
+        if (typeName in rivenRawToRealWeighted && quantity > 0 && buildVersion < gameToBuildVersionInt["33.5.0"]) {
+            const knownIds = new Set(unfoldRivensForResponse(inventory).map(x => x.ItemId.$oid));
+            addMods(inventory, [{ ItemType: typeName, ItemCount: quantity }]);
+            return { Upgrades: unfoldRivensForResponse(inventory).filter(x => !knownIds.has(x.ItemId.$oid)) };
         }
         if (targetFingerprint && typeName.startsWith("/Lotus/Upgrades/Mods/Randomized/Raw")) {
             logger.debug(`ignoring fingerprint for raw riven mod`);
@@ -1418,14 +1425,24 @@ export const addItem = async (
 export const addItems = async (
     inventory: TInventoryDatabaseDocument,
     items: readonly ITypeCount[] | readonly string[],
-    inventoryChanges: IInventoryChanges = {}
+    inventoryChanges: IInventoryChanges = {},
+    buildVersion: number = BV_LATEST
 ): Promise<IInventoryChanges> => {
     let inventoryDelta;
     for (const item of items) {
         if (typeof item === "string") {
-            inventoryDelta = await addItem(inventory, item, 1, true);
+            inventoryDelta = await addItem(inventory, item, 1, true, undefined, undefined, undefined, buildVersion);
         } else {
-            inventoryDelta = await addItem(inventory, item.ItemType, item.ItemCount, true);
+            inventoryDelta = await addItem(
+                inventory,
+                item.ItemType,
+                item.ItemCount,
+                true,
+                undefined,
+                undefined,
+                undefined,
+                buildVersion
+            );
         }
         combineInventoryChanges(inventoryChanges, inventoryDelta);
     }
@@ -4272,6 +4289,73 @@ export const handleOneTimePurchasable = (
         logger.warn(`${typeName} is already in OneTimePurchases`);
     }
     return inventoryChanges;
+};
+
+const getUnfoldedRivenIdPrefix = (rawUpgrade: IRawUpgrade & { _id: Types.ObjectId }): string =>
+    "72697665" + crypto.createHash("md5").update(rawUpgrade._id.toString()).digest("hex").slice(0, 8);
+
+const unfoldRiven = (
+    rawUpgrade: IRawUpgrade & { _id: Types.ObjectId },
+    id: string
+): { ItemType: string; UpgradeFingerprint: string } => {
+    // challenge must be same every time this riven mod is sent to the client
+    const hash = crypto
+        .createHash("md5")
+        .update(rawUpgrade._id.toString() + id)
+        .digest();
+    const rng = new SRng(hash.readBigUInt64LE());
+    const ItemType = rng.randomElement(rivenRawToRealWeighted[rawUpgrade.ItemType])!;
+    const IsSentinel =
+        rawUpgrade.ItemType == "/Lotus/Upgrades/Mods/Randomized/RawSentinelWeaponRandomMod" ? true : undefined;
+    return {
+        ItemType,
+        UpgradeFingerprint: JSON.stringify(createVeiledRivenFingerprint(ExportUpgrades[ItemType], IsSentinel, rng))
+    };
+};
+
+export const unfoldRivensForResponse = (
+    inventory: Pick<TInventoryDatabaseDocument, "RawUpgrades" | "Upgrades">
+): IUpgradeClient[] => {
+    const rivens: IUpgradeClient[] = [];
+    for (const rawUpgrade of inventory.RawUpgrades) {
+        if (rawUpgrade.ItemType in rivenRawToRealWeighted) {
+            const prefix = getUnfoldedRivenIdPrefix(rawUpgrade);
+            let remaining = Math.min(rawUpgrade.ItemCount, MAX_CARDS_PER_MOD);
+            for (let i = 0; remaining > 0; ++i) {
+                if (!rawUpgrade.takenRivens?.includes(i)) {
+                    const id = prefix + i.toString(16).padStart(8, "0");
+                    rivens.push({ ...unfoldRiven(rawUpgrade, id), ItemId: toOid(new Types.ObjectId(id)) });
+                    --remaining;
+                }
+            }
+        }
+    }
+    return rivens;
+};
+
+export const takeUnfoldedRiven = (
+    inventory: Pick<TInventoryDatabaseDocument, "RawUpgrades" | "Upgrades">,
+    id: string
+): void => {
+    if (!inventory.Upgrades.id(id)) {
+        const rawUpgrade = inventory.RawUpgrades.find(
+            x => x.ItemType in rivenRawToRealWeighted && id.startsWith(getUnfoldedRivenIdPrefix(x))
+        );
+        if (rawUpgrade) {
+            inventory.Upgrades.push({ ...unfoldRiven(rawUpgrade, id), _id: new Types.ObjectId(id) });
+            rawUpgrade.takenRivens ??= [];
+            rawUpgrade.takenRivens.push(parseInt(id.slice(16), 16));
+            addMods(inventory, [{ ItemType: rawUpgrade.ItemType, ItemCount: -1 }]);
+        }
+    }
+};
+
+export const removeUpgrade = (
+    inventory: Pick<TInventoryDatabaseDocument, "RawUpgrades" | "Upgrades">,
+    id: string
+): void => {
+    takeUnfoldedRiven(inventory, id);
+    inventory.Upgrades.pull({ _id: id });
 };
 
 /**

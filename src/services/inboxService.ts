@@ -3,6 +3,8 @@ import type { IMessage, IMessageClient, IMessageDatabase } from "../types/inboxT
 import type { TMessageDocument } from "../models/inboxModel.ts";
 import { Inbox } from "../models/inboxModel.ts";
 import type { QueryFilter, Types } from "mongoose";
+import gameToBuildVersionInt from "../constants/gameToBuildVersionInt.ts";
+import { rivenRawToRealWeighted } from "../helpers/rivenHelper.ts";
 import { wikiDateToBuildVersionInt } from "../helpers/versionHelper.ts";
 import {
     ExportFlavour,
@@ -134,6 +136,15 @@ export const exportInboxMessage = (messageDatabase: TMessageDocument, buildVersi
         delete messageClient.endDate;
     }
 
+    if (messageClient.att && buildVersion < gameToBuildVersionInt["33.5.0"]) {
+        messageClient.att = messageClient.att.map(item => {
+            const realTypes = rivenRawToRealWeighted[isStoreItem(item) ? fromStoreItem(item) : item] as
+                | string[]
+                | undefined;
+            return realTypes ? toStoreItem(realTypes[0]) : item;
+        });
+    }
+
     return messageClient;
 };
 
@@ -176,7 +187,8 @@ export const goalEventMessagesByTag: Record<string, { start: IMessage; end: IMes
 
 export const readMessage = async (
     account: TAccountDocument,
-    message: TMessageDocument
+    message: TMessageDocument,
+    buildVersion: number
 ): Promise<IInventoryChanges | undefined> => {
     message.r = true;
     await message.save();
@@ -199,11 +211,12 @@ export const readMessage = async (
                     ItemType: isStoreItem(attItem) ? fromStoreItem(attItem) : attItem,
                     ItemCount: 1
                 })),
-                inventoryChanges
+                inventoryChanges,
+                buildVersion
             );
         }
         if (attachmentCountedItems) {
-            await addItems(inventory, attachmentCountedItems, inventoryChanges);
+            await addItems(inventory, attachmentCountedItems, inventoryChanges, buildVersion);
         }
         if (message.gifts) {
             const sender = await getAccountFromSuffixedName(message.sndr);

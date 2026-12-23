@@ -11,7 +11,8 @@ import {
     addCrewShipRawSalvage,
     addFusionPoints,
     addCrewShipFusionPoints,
-    addFusionTreasures
+    addFusionTreasures,
+    removeUpgrade
 } from "../../services/inventoryService.ts";
 import { eInventorySlot } from "../../types/inventoryTypes/inventoryTypes.ts";
 import { ExportDojoRecipes } from "warframe-public-export-plus";
@@ -317,7 +318,7 @@ export const sellController: RequestHandler = async (req, res) => {
             case "Upgrades":
                 payload.Items.Upgrades.forEach(sellItem => {
                     if (sellItem.Count == 0 || !sellItem.String.includes("/")) {
-                        inventory.Upgrades.pull({ _id: sellItem.String });
+                        removeUpgrade(inventory, sellItem.String);
                     } else {
                         addMods(inventory, [
                             {

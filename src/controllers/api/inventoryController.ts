@@ -44,12 +44,14 @@ import {
     MAX_CARDS_PER_MOD,
     PRE_U40_MAX_KUBROW_EGGS,
     petsHaveIntegrity,
-    migratePetSlots
+    migratePetSlots,
+    unfoldRivensForResponse
 } from "../../services/inventoryService.ts";
 import { logger } from "../../utils/logger.ts";
 import { mapLegacyLoadoutConfig, mapLegacyLoadoutPresets } from "../../services/loadoutService.ts";
 import { addString, catBreadHash } from "../../helpers/stringHelpers.ts";
 import { Types } from "mongoose";
+import { rivenRawToRealWeighted } from "../../helpers/rivenHelper.ts";
 import { getNemesisManifest } from "../../helpers/nemesisHelpers.ts";
 import { getPersonalRooms } from "../../services/personalRoomsService.ts";
 import type { IPersonalRoomsClient } from "../../types/personalRoomsTypes.ts";
@@ -702,6 +704,17 @@ export const getInventoryResponse = async (
             } else if (obj.ItemCount < -999_999_999) {
                 obj.ItemCount = -999_999_999;
             }
+        }
+    }
+
+    // Unfold stackable riven mods for clients older than U33.5 as they don't exist there and may crash the client
+    if (buildVersion < gameToBuildVersionInt["33.5.0"]) {
+        inventoryResponse.RawUpgrades = inventoryResponse.RawUpgrades.filter(
+            x => !(x.ItemType in rivenRawToRealWeighted)
+        );
+        // Riven mods were introduced in U19
+        if (buildVersion >= buildVersionToInt("2016.11.11.00.00")) {
+            inventoryResponse.Upgrades.push(...unfoldRivensForResponse(inventory));
         }
     }
 

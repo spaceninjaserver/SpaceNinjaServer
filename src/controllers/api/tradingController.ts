@@ -7,6 +7,7 @@ import {
     freeUpSlot,
     getInventory2,
     occupySlot,
+    removeUpgrade,
     updateCredits,
     updatePlatinum
 } from "../../services/inventoryService.ts";
@@ -251,7 +252,7 @@ const applyOfferToInventory = (
     if (offer.RandomUpgrades) {
         for (const item of offer.RandomUpgrades) {
             if (factor == -1) {
-                inventory.Upgrades.pull({ _id: fromOid(item.ItemId) });
+                removeUpgrade(inventory, fromOid(item.ItemId));
             } else {
                 inventory.Upgrades.push(importUpgrade(item));
             }
@@ -260,7 +261,7 @@ const applyOfferToInventory = (
     if (offer.Upgrades) {
         for (const item of offer.Upgrades) {
             if (factor == -1) {
-                inventory.Upgrades.pull({ _id: fromOid(item.ItemId) });
+                removeUpgrade(inventory, fromOid(item.ItemId));
             } else {
                 inventory.Upgrades.push(importUpgrade(item));
             }

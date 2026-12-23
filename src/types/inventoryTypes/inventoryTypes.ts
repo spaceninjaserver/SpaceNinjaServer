@@ -1149,6 +1149,7 @@ export interface IRawUpgrade {
     ItemType: string;
     ItemCount: number;
     LastAdded?: IOidWithLegacySupport;
+    takenRivens?: number[]; // SNS-specific: Numbers of the riven mods already taken off this stack by clients older than U33.5
 }
 
 export interface ISeasonChallenge {

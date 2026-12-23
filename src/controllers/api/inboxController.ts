@@ -50,7 +50,7 @@ export const inboxController: RequestHandler = async (req, res) => {
             res.end();
             return;
         }
-        const inventoryChanges = await readMessage(account, message);
+        const inventoryChanges = await readMessage(account, message, buildVersion);
         if (inventoryChanges) {
             res.json({ InventoryChanges: inventoryChanges });
         } else {

@@ -1,6 +1,6 @@
 import type { RequestHandler } from "express";
 import { getAccountIdForRequest } from "../../services/loginService.ts";
-import { addMiscItems, getInventory2, updatePlatinum } from "../../services/inventoryService.ts";
+import { addMiscItems, getInventory2, takeUnfoldedRiven, updatePlatinum } from "../../services/inventoryService.ts";
 import type { IInventoryChanges } from "../../types/purchaseTypes.ts";
 import type { IMiscItem } from "../../types/inventoryTypes/inventoryTypes.ts";
 import { getJSONfromString } from "../../helpers/stringHelpers.ts";
@@ -14,7 +14,8 @@ export const completeRandomModChallengeController: RequestHandler = async (req, 
         "PremiumCreditsFree",
         "PremiumCredits",
         "MiscItems",
-        "Upgrades"
+        "Upgrades",
+        "RawUpgrades"
     );
     const request = getJSONfromString<ICompleteRandomModChallengeRequest>(String(req.body));
     let inventoryChanges: IInventoryChanges = {};
@@ -34,6 +35,7 @@ export const completeRandomModChallengeController: RequestHandler = async (req, 
     }
 
     // Complete the riven challenge
+    takeUnfoldedRiven(inventory, request.ItemId);
     const upgrade = inventory.Upgrades.id(request.ItemId)!;
     const fp = JSON.parse(upgrade.UpgradeFingerprint!) as IVeiledRivenFingerprint;
     fp.challenge.Progress = fp.challenge.Required;

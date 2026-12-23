@@ -6,6 +6,7 @@ import {
     addMiscItems,
     addMods,
     getInventory2,
+    removeUpgrade,
     updateCredits
 } from "../../services/inventoryService.ts";
 import { getUpgrade } from "../../services/itemDataService.ts";
@@ -46,7 +47,7 @@ export const artifactTransmutationController: RequestHandler = async (req, res) 
         ]);
 
         for (const upgrade of payload.Consumed) {
-            inventory.Upgrades.pull({ _id: fromOid(upgrade.ItemId) });
+            removeUpgrade(inventory, fromOid(upgrade.ItemId));
         }
 
         const rawRivenType = getRandomRawRivenType();

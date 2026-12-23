@@ -305,7 +305,8 @@ const boosterSchema = new Schema<IBooster>(
 const RawUpgrades = new Schema<IRawUpgrade>(
     {
         ItemType: String,
-        ItemCount: Number
+        ItemCount: Number,
+        takenRivens: { type: [Number], default: undefined }
     },
     { id: false }
 );
@@ -319,6 +320,7 @@ RawUpgrades.set("toJSON", {
     transform(_document, returnedObject: Record<string, any>) {
         delete returnedObject._id;
         delete returnedObject.__v;
+        delete returnedObject.takenRivens;
     }
 });
 
