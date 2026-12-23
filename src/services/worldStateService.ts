@@ -1512,13 +1512,10 @@ export const getBaroTimes = (
 };
 
 export const getBaroNode = (baroIndex: number, buildVersion: number = BV_LATEST): string => {
-    const baroRelayOverride = config.worldState?.baroRelayOverride;
-    const baroNode = baroRelayNodes[baroRelayOverride ? baroRelayOverride - 1 : baroIndex % baroRelayNodes.length];
-    if (baroNode == "MercuryHUB" && buildVersion < gameToBuildVersionInt["18.18.0"]) {
-        // This Pre-Star Chart 3.0 client won't know Larunda Relay, so move Baro elsewhere.
-        return "EarthHUB";
-    }
-    return baroNode;
+    // Strata Relay was destroyed in U15.8 and only rebuilt in U23.6.
+    const nodes = baroRelayNodes.filter(node => node != "EarthHUB" || buildVersion > gameToBuildVersionInt["23.2.0"]);
+    const override = baroRelayNodes[(config.worldState?.baroRelayOverride ?? 0) - 1];
+    return nodes.includes(override) ? override : nodes[baroIndex % nodes.length];
 };
 
 const fullyStockBaro = (vt: IVoidTrader, buildVersion: number): void => {
@@ -4065,13 +4062,19 @@ export const getWorldState = (
                 Activation: toMongoDate2(1563030000000, buildVersion)
             });
         }
-        if (buildVersion >= gameToBuildVersionInt["21.0.0"]) {
+        if (buildVersion > gameToBuildVersionInt["23.2.0"]) {
             worldState.NodeOverrides.push({
                 _id: toOid2("5b8817c2bd4f253264d6aa91", buildVersion),
                 Node: "EarthHUB",
                 Hide: false,
                 LevelOverride: "/Lotus/Levels/Proc/Hub/RelayStationHubTwoB",
                 Activation: toMongoDate2(1535646600000, buildVersion)
+            });
+        } else {
+            worldState.NodeOverrides.push({
+                _id: toOid2("5b8817c2bd4f253264d6aa91", buildVersion),
+                Node: "EarthHUB",
+                Hide: true
             });
         }
     }
