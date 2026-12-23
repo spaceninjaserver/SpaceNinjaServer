@@ -146,7 +146,8 @@
     "communitySynthesisTarget": 0,
     "communitySynthesisProgress": 0,
     "snowdayShowdown": false,
-    "breedingGrounds": false
+    "breedingGrounds": false,
+    "hostileMergers": false
   },
   "serversideQualityOfLife": {
     "tutorialGivesStanceMods": null,

@@ -1528,6 +1528,50 @@ export const supplementalKeys: Record<string, IKey> = {
             minEnemyLevel: 25,
             maxEnemyLevel: 35
         }
+    },
+    "/Lotus/Types/Keys/DisruptionEventKeyA": {
+        parentName: "/Lotus/Types/Game/KeyItem",
+        codexSecret: true,
+        missionReward: {
+            droptable: "/Lotus/Types/Game/MissionDecks/DisruptionMissionRewards/DisruptionRewards"
+        },
+        mission: {
+            minEnemyLevel: 15,
+            maxEnemyLevel: 20
+        }
+    },
+    "/Lotus/Types/Keys/DisruptionEventKeyB": {
+        parentName: "/Lotus/Types/Game/KeyItem",
+        codexSecret: true,
+        missionReward: {
+            droptable: "/Lotus/Types/Game/MissionDecks/DisruptionMissionRewards/DisruptionRewards"
+        },
+        mission: {
+            minEnemyLevel: 20,
+            maxEnemyLevel: 25
+        }
+    },
+    "/Lotus/Types/Keys/DisruptionEventKeyC": {
+        parentName: "/Lotus/Types/Game/KeyItem",
+        codexSecret: true,
+        missionReward: {
+            droptable: "/Lotus/Types/Game/MissionDecks/DisruptionMissionRewards/DisruptionRewards"
+        },
+        mission: {
+            minEnemyLevel: 25,
+            maxEnemyLevel: 35
+        }
+    },
+    "/Lotus/Types/Keys/DisruptionEventKeyD": {
+        parentName: "/Lotus/Types/Game/KeyItem",
+        codexSecret: true,
+        missionReward: {
+            droptable: "/Lotus/Types/Game/MissionDecks/DisruptionMissionRewards/DisruptionRewards"
+        },
+        mission: {
+            minEnemyLevel: 40,
+            maxEnemyLevel: 50
+        }
     }
 };
 

@@ -441,7 +441,8 @@ export const updateStats = async (
                                 accountOwnerId,
                                 payload.displayName,
                                 data as number,
-                                payload.guildId
+                                payload.guildId,
+                                buildVersion
                             );
                             break;
 

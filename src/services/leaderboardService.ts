@@ -2,6 +2,7 @@ import { Guild } from "../models/guildModel.ts";
 import type { TLeaderboardEntryDocument } from "../models/leaderboardModel.ts";
 import { Leaderboard } from "../models/leaderboardModel.ts";
 import type { ILeaderboardEntryClient } from "../types/leaderboardTypes.ts";
+import { fromOid } from "../helpers/inventoryHelpers.ts";
 import { handleGuildGoalProgress } from "./guildService.ts";
 import { getWorldState } from "./worldStateService.ts";
 import { Types } from "mongoose";
@@ -12,7 +13,8 @@ export const submitLeaderboardScore = async (
     ownerId: string | Types.ObjectId,
     displayName: string,
     score: number,
-    guildId: string | undefined
+    guildId: string | undefined,
+    buildVersion?: number
 ): Promise<void> => {
     let expiry: Date | undefined;
     if (schedule == "daily") {
@@ -39,12 +41,12 @@ export const submitLeaderboardScore = async (
                     { $inc: { score: delta }, $set: { displayName: guild.Name, guildTier: guild.Tier } },
                     { upsert: true }
                 );
-                const goal = getWorldState(undefined, false, false).Goals.find(x => x.ScoreMaxTag == leaderboard);
+                const goal = getWorldState(buildVersion, false, false).Goals.find(x => x.ScoreMaxTag == leaderboard);
                 if (goal) {
                     await handleGuildGoalProgress(guild, {
                         Count: delta,
                         Tag: goal.Tag,
-                        goalId: new Types.ObjectId(goal._id.$oid)
+                        goalId: new Types.ObjectId(fromOid(goal._id))
                     });
                 }
             }

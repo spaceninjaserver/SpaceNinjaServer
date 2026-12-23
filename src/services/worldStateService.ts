@@ -3573,6 +3573,76 @@ export const getWorldState = (
         });
     }
 
+    if (
+        config.worldState?.hostileMergers &&
+        buildVersion >= gameToBuildVersionInt["25.0.0"] &&
+        buildVersion < gameToBuildVersionInt["26.0.0"]
+    ) {
+        worldState.Goals.push(
+            {
+                _id: toOid2("5ce5c36ba5bed93230499347", buildVersion),
+                Activation: toMongoDate2(1558566000000, buildVersion),
+                Expiry: toMongoDate2(2000000000000, buildVersion),
+                Count: 0,
+                Goal: 3,
+                InterimGoals: [1, 2],
+                Success: 0,
+                Personal: true,
+                ClampNodeScores: true,
+                Node: "EventNode30",
+                ConcurrentNodeReqs: [1, 2],
+                ConcurrentNodes: ["EventNode31", "EventNode32"],
+                ConcurrentMissionKeyNames: [
+                    "/Lotus/Types/Keys/DisruptionEventKeyB",
+                    "/Lotus/Types/Keys/DisruptionEventKeyC"
+                ],
+                MissionKeyName: "/Lotus/Types/Keys/DisruptionEventKeyA",
+                Faction: "FC_CORPUS",
+                Desc: "/Lotus/Language/Events/AmalgamEventName",
+                ToolTip: "/Lotus/Language/Events/AmalgamEventToolTip",
+                Icon: "/Lotus/Interface/Icons/Events/Amalgam/AmalgamEventIcon.png",
+                Tag: "AmalgamEvent",
+                InterimRewards: [
+                    { items: ["/Lotus/StoreItems/Upgrades/Skins/Clan/AmalgamEventBadgeItem"] },
+                    { items: ["/Lotus/StoreItems/Upgrades/Skins/Sigils/EventSigilAmalgam"] }
+                ],
+                Reward: { items: ["/Lotus/StoreItems/Types/Items/MiscItems/FormaAura"] }
+            },
+            {
+                _id: toOid2("5ce5c377a5bed93230499349", buildVersion),
+                Activation: toMongoDate2(1558566000000, buildVersion),
+                Expiry: toMongoDate2(2000000000000, buildVersion),
+                Count: 0,
+                Goal: 4000,
+                InterimGoals: [1000],
+                Success: 0,
+                Personal: true,
+                Best: true,
+                ClampNodeScores: true,
+                Node: "EventNode33",
+                MissionKeyName: "/Lotus/Types/Keys/DisruptionEventKeyD",
+                Faction: "FC_CORPUS",
+                Desc: "/Lotus/Language/Events/AmalgamEventScoreAttackName",
+                ToolTip: "/Lotus/Language/Events/AmalgamEventScoreAttackToolTip",
+                Icon: "/Lotus/Interface/Icons/Events/Amalgam/AmalgamEventIcon.png",
+                Tag: "AmalgamEventScoredMission",
+                PrereqGoalTags: ["AmalgamEvent"],
+                InterimRewards: [
+                    {
+                        items: [
+                            "/Lotus/StoreItems/Weapons/Corpus/Pistols/CorpusModularPistol/Vandal/CrpLaserPistolVandal"
+                        ]
+                    }
+                ],
+                Reward: {
+                    items: ["/Lotus/StoreItems/Weapons/Corpus/LongGuns/CrpFreezeRay/Vandal/CrpFreezeRayVandalRifle"]
+                },
+                ScoreVar: "AmalgamEventScore",
+                ScoreMaxTag: "AmalgamEventScoreMax"
+            }
+        );
+    }
+
     if (config.worldState?.longShadow && buildVersion >= gameToBuildVersionInt["18.22.1"]) {
         worldState.Goals.push({
             _id: toOid2("5bc9e8f7272d5d184c8398c9", buildVersion),

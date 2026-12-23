@@ -1466,6 +1466,21 @@ const goalGuildRewardByTag: Partial<Record<string, { guildGoals: number[][]; rew
             "/Lotus/Levels/ClanDojo/ComponentPropRecipes/MechEventTrophyGoldRecipe"
         ]
     },
+    AmalgamEventScoredMission: {
+        guildGoals: [
+            [8000, 12000, 16000, 20000],
+            [24000, 36000, 48000, 60000],
+            [80000, 120000, 160000, 200000],
+            [240000, 360000, 480000, 600000],
+            [800000, 1200000, 1600000, 2000000]
+        ],
+        rewards: [
+            "/Lotus/Levels/ClanDojo/ComponentPropRecipes/DisruptionEventTerracottaTrophyRecipe",
+            "/Lotus/Levels/ClanDojo/ComponentPropRecipes/DisruptionEventBronzeTrophyRecipe",
+            "/Lotus/Levels/ClanDojo/ComponentPropRecipes/DisruptionEventSilverTrophyRecipe",
+            "/Lotus/Levels/ClanDojo/ComponentPropRecipes/DisruptionEventGoldTrophyRecipe"
+        ]
+    },
     ShadowgrapherEvent: {
         guildGoals: [
             [84, 168, 252, 336],

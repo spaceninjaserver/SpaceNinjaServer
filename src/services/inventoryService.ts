@@ -4807,6 +4807,40 @@ const goalMessagesByTag: Record<
             arg: ["CREDIT_REWARD"]
         }
     ],
+    AmalgamEvent: [
+        {
+            sndr: "/Lotus/Language/Bosses/Lotus",
+            msg: "/Lotus/Language/G1Quests/GenericEventRewardMsgDesc",
+            sub: "/Lotus/Language/G1Quests/GenericEventRewardMsgTitle",
+            icon: "/Lotus/Interface/Icons/Npcs/Lotus_d.png"
+        },
+        {
+            sndr: "/Lotus/Language/Bosses/Lotus",
+            msg: "/Lotus/Language/G1Quests/GenericEventRewardMsgDesc",
+            sub: "/Lotus/Language/G1Quests/GenericEventRewardMsgTitle",
+            icon: "/Lotus/Interface/Icons/Npcs/Lotus_d.png"
+        },
+        {
+            sndr: "/Lotus/Language/Bosses/Lotus",
+            msg: "/Lotus/Language/G1Quests/GenericEventRewardMsgDesc",
+            sub: "/Lotus/Language/G1Quests/GenericEventRewardMsgTitle",
+            icon: "/Lotus/Interface/Icons/Npcs/Lotus_d.png"
+        }
+    ],
+    AmalgamEventScoredMission: [
+        {
+            sndr: "/Lotus/Language/Bosses/Lotus",
+            msg: "/Lotus/Language/G1Quests/GenericEventRewardMsgDesc",
+            sub: "/Lotus/Language/G1Quests/GenericEventRewardMsgTitle",
+            icon: "/Lotus/Interface/Icons/Npcs/Lotus_d.png"
+        },
+        {
+            sndr: "/Lotus/Language/Bosses/Lotus",
+            msg: "/Lotus/Language/G1Quests/GenericEventRewardMsgDesc",
+            sub: "/Lotus/Language/G1Quests/GenericEventRewardMsgTitle",
+            icon: "/Lotus/Interface/Icons/Npcs/Lotus_d.png"
+        }
+    ],
     HeatFissure: [
         {
             sndr: "/Lotus/Language/Npcs/Eudico",

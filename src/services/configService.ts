@@ -157,6 +157,7 @@ export interface IConfig {
         communitySynthesisProgress?: number;
         snowdayShowdown?: boolean;
         breedingGrounds?: boolean;
+        hostileMergers?: boolean;
     } & Partial<Record<TConfigAlertKey, boolean>>;
     serversideQualityOfLife?: Record<TQolConfigKey, boolean | null>;
     inventoryDefaults?: Record<string, any>;

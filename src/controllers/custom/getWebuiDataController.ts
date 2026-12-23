@@ -477,6 +477,11 @@ const serverCheats = {
                 incompatibleWith: ["worldState.anniversary"]
             },
             {
+                key: "worldState.hostileMergers",
+                type: "boolean",
+                label: itemMapTcAttrs("/Lotus/Language/Events/AmalgamEventName")
+            },
+            {
                 key: "worldState.hallowedFlame",
                 type: "boolean",
                 label: itemMapTcAttrs("/Lotus/Language/Events/TacAlertHalloweenLantern"),
