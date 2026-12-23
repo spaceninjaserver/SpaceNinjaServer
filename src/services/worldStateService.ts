@@ -482,7 +482,10 @@ export const getSortie = (day: number, buildVersion: number): ISortie => {
             selectedNodes.push({
                 missionType: "MT_ASSASSINATION",
                 modifierType,
-                node: sortieBossNode[boss],
+                node:
+                    boss == "SORTIE_BOSS_LEPHANTIS" && buildVersion < gameToBuildVersionInt["29.0.0"]
+                        ? "SolNode167"
+                        : sortieBossNode[boss],
                 tileset
             });
             continue;
