@@ -432,6 +432,7 @@ export interface IInventoryClient
     RawUpgrades: IRawUpgrade[];
     ReceivedStartingGear: boolean;
     Ships: IShipInventory[];
+    ActiveShipId?: IOid; // SNS specific field, only provided to webui
     QuestKeys: IQuestKeyClient[];
     ActiveQuest: string;
     FlavourItems: IFlavourItem[];

@@ -101,7 +101,7 @@ function openWebSocket() {
                 const granted = msg.permissions.indexOf(perm) != -1;
                 //console.log(`Permission ${perm} was ${granted ? 'granted' : 'denied'}`);
                 document.querySelectorAll(`[data-enabling-permission='${perm}']`).forEach(elm => {
-                    elm.disabled = !granted;
+                    elm.disabled = !granted || elm.hasAttribute("data-nothing-to-add");
                 });
             }
         }
@@ -605,6 +605,7 @@ window.webuiDataPromise = new Promise(resolve => {
 
         accountCheats = document.querySelectorAll(".account-cheats input[id]");
         attachAccountCheatsHandlers();
+        attachUniqueCategoryHandlers(webuiData);
 
         resolve(webuiData);
         openWebSocket();
@@ -1041,6 +1042,7 @@ const icons = {
     chartSimple: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--!Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M160 80c0-26.5 21.5-48 48-48h32c26.5 0 48 21.5 48 48V432c0 26.5-21.5 48-48 48H208c-26.5 0-48-21.5-48-48V80zM0 272c0-26.5 21.5-48 48-48H80c26.5 0 48 21.5 48 48V432c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V272zM368 96h32c26.5 0 48 21.5 48 48V432c0 26.5-21.5 48-48 48H368c-26.5 0-48-21.5-48-48V144c0-26.5 21.5-48 48-48z"/></svg>`,
     check: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--!Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg>`,
     childReaching: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--!Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path d="M256 64A64 64 0 1 0 128 64a64 64 0 1 0 128 0zM152.9 169.3c-23.7-8.4-44.5-24.3-58.8-45.8L74.6 94.2C64.8 79.5 45 75.6 30.2 85.4s-18.7 29.7-8.9 44.4L40.9 159c18.1 27.1 42.8 48.4 71.1 62.4L112 480c0 17.7 14.3 32 32 32s32-14.3 32-32l0-96 32 0 0 96c0 17.7 14.3 32 32 32s32-14.3 32-32l0-258.4c29.1-14.2 54.4-36.2 72.7-64.2l18.2-27.9c9.6-14.8 5.4-34.6-9.4-44.3s-34.6-5.5-44.3 9.4L291 122.4c-21.8 33.4-58.9 53.6-98.8 53.6c-12.6 0-24.9-2-36.6-5.8c-.9-.3-1.8-.7-2.7-.9z"/></svg>`,
+    circleDot: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path d="M256 512a256 256 0 1 1 0-512 256 256 0 1 1 0 512zm0-464a208 208 0 1 0 0 416 208 208 0 1 0 0-416zm0 304a96 96 0 1 1 0-192 96 96 0 1 1 0 192z"/></svg>`,
     circleStop: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--!Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path d="M464 256A208 208 0 1 0 48 256a208 208 0 1 0 416 0zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256zm192-96l128 0c17.7 0 32 14.3 32 32l0 128c0 17.7-14.3 32-32 32l-128 0c-17.7 0-32-14.3-32-32l0-128c0-17.7 14.3-32 32-32z"/></svg>`,
     feather: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--!Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M278.5 215.6L23 471c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l57-57h68c49.7 0 97.9-14.4 139-41c11.1-7.2 5.5-23-7.8-23c-5.1 0-9.2-4.1-9.2-9.2c0-4.1 2.7-7.6 6.5-8.8l81-24.3c2.5-.8 4.8-2.1 6.7-4l22.4-22.4c10.1-10.1 2.9-27.3-11.3-27.3l-32.2 0c-5.1 0-9.2-4.1-9.2-9.2c0-4.1 2.7-7.6 6.5-8.8l112-33.6c4-1.2 7.4-3.9 9.3-7.7C506.4 207.6 512 184.1 512 160c0-41-16.3-80.3-45.3-109.3l-5.5-5.5C432.3 16.3 393 0 352 0s-80.3 16.3-109.3 45.3L139 149C91 197 64 262.1 64 330v55.3L253.6 195.8c6.2-6.2 16.4-6.2 22.6 0c5.4 5.4 6.1 13.6 2.2 19.8z"/></svg>`,
     forward: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--!Font Awesome Free v7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M371.7 43.1C360.1 32 343 28.9 328.3 35.2S304 56 304 72l0 136.3-172.3-165.1C120.1 32 103 28.9 88.3 35.2S64 56 64 72l0 368c0 16 9.6 30.5 24.3 36.8s31.8 3.2 43.4-7.9L304 303.7 304 440c0 16 9.6 30.5 24.3 36.8s31.8 3.2 43.4-7.9l192-184c7.9-7.5 12.3-18 12.3-28.9s-4.5-21.3-12.3-28.9l-192-184z"/></svg>`,
@@ -2426,10 +2428,58 @@ async function populateInventoryRoute() {
         document.getElementById("FlavourItems-list").appendChild(tr);
     });
 
+    document.getElementById("Ships-list").innerHTML = "";
+    data.Ships.forEach(item => {
+        const isActive = item.ItemId.$oid == data.ActiveShipId?.$oid;
+        const tr = document.createElement("tr");
+        tr.setAttribute("data-item-type", item.ItemType);
+        {
+            const td = document.createElement("td");
+            td.textContent = itemMap[item.ItemType]?.name ?? item.ItemType;
+            if (isActive) td.textContent += " | " + loc("code_active");
+            tr.appendChild(td);
+        }
+        {
+            const td = document.createElement("td");
+            td.classList = "text-end text-nowrap";
+            if (!isActive) {
+                const a = document.createElement("a");
+                a.href = "#";
+                a.onclick = function (event) {
+                    event.preventDefault();
+                    setActiveShip(item.ItemId.$oid);
+                };
+                a.title = loc("code_setActiveShip");
+                a.innerHTML = icons.circleDot;
+                td.appendChild(a);
+            }
+            {
+                const a = document.createElement("a");
+                a.href = "/webui/details?productCategory=Ships&itemId=" + item.ItemId.$oid;
+                a.innerHTML = icons.feather;
+                td.appendChild(a);
+            }
+            if (!isActive) {
+                const a = document.createElement("a");
+                a.href = "#";
+                a.onclick = function (event) {
+                    event.preventDefault();
+                    removeShip(item.ItemId.$oid);
+                };
+                a.title = loc("code_remove");
+                a.innerHTML = icons.trash;
+                td.appendChild(a);
+            }
+            tr.appendChild(td);
+        }
+        document.getElementById("Ships-list").appendChild(tr);
+    });
+
     document.getElementById("WeaponSkins-list").innerHTML = "";
     data.WeaponSkins.forEach(item => {
         if (item.ItemId.$oid.startsWith("ca70ca70ca70ca70")) return;
         const tr = document.createElement("tr");
+        tr.setAttribute("data-item-type", item.ItemType);
         {
             const td = document.createElement("td");
             td.textContent = getWeaponSkinName(item, itemMap);
@@ -2993,7 +3043,9 @@ dictPromise.then(() => {
                 a.innerHTML = icons.plus;
                 butDiv.appendChild(a);
             }
-            if (!["QuestKeys", "Boosters", "FlavourItems", "ShipDecorations", "WeaponSkins"].includes(cardType)) {
+            if (
+                !["QuestKeys", "Boosters", "FlavourItems", "ShipDecorations", "WeaponSkins", "Ships"].includes(cardType)
+            ) {
                 const a = document.createElement("a");
                 a.href = "#";
                 a.onclick = function (event) {
@@ -3183,8 +3235,29 @@ function kickFromAlliance(guildId) {
 function getKey(input) {
     return document
         .getElementById(input.getAttribute("list"))
-        .querySelector("[value='" + input.value.replaceAll("'", "\\'") + "']")
+        .querySelector("[value='" + input.value.replaceAll("'", "\\'") + "']:not([disabled])")
         ?.getAttribute("data-key");
+}
+
+function attachUniqueCategoryHandlers(webuiData) {
+    for (const category of webuiData.uniqueCategories) {
+        const list = document.getElementById(category + "-list");
+        new MutationObserver(() => {
+            const owned = new Set(Array.from(list.children, tr => tr.getAttribute("data-item-type")));
+            owned.delete("/Lotus/Upgrades/Skins/Clan/BountyHunterBadgeItem"); // adding this again increases the bounty score
+            const options = Array.from(document.getElementById("datalist-" + category).children);
+            for (const option of options) {
+                option.disabled = owned.has(option.getAttribute("data-key"));
+            }
+
+            const nothingToAdd = options.length != 0 && options.every(option => option.disabled);
+            const input = document.getElementById("acquire-type-" + category);
+            const button = input.form.querySelector("button[type=submit]");
+            input.disabled = nothingToAdd;
+            button.toggleAttribute("data-nothing-to-add", nothingToAdd);
+            button.disabled = nothingToAdd || !grantedPermissions.includes("addItems");
+        }).observe(list, { childList: true });
+    }
 }
 
 function doAcquireEquipment(category) {
@@ -3378,13 +3451,7 @@ function doAcquireEvolution() {
         return;
     }
     window.itemListPromise.then(itemMap => {
-        if (!document.querySelector("#EvolutionProgress-list [data-item-type='" + uniqueName + "']")) {
-            setEvolutionProgress([
-                { ItemType: uniqueName, Rank: itemMap[uniqueName]?.permanentEvolutionWeapon ? 0 : 1 }
-            ]);
-        } else {
-            toast(loc("code_nothingToDo"));
-        }
+        setEvolutionProgress([{ ItemType: uniqueName, Rank: itemMap[uniqueName]?.permanentEvolutionWeapon ? 0 : 1 }]);
     });
 }
 
@@ -5049,6 +5116,47 @@ async function populateDetailedViewRoute() {
                 formatDatetime("%Y-%m-%d %H:%M", Number(item.UmbraDate?.$date.$numberLong)) || "";
         }
 
+        if (cards.includes("shipCustomization-card")) {
+            const populateSelect = (id, options, current, emptyLabel) => {
+                const select = document.getElementById(id);
+                select.innerHTML = "";
+                select.appendChild(new Option(normalizeText(itemMap[emptyLabel]?.name ?? emptyLabel), ""));
+                if (current && !options.includes(current)) {
+                    options.push(current);
+                }
+                options
+                    .map(uniqueName => [
+                        uniqueName,
+                        uniqueName == "/Lotus/Upgrades/Skins/Liset/LisetSkinFlavourItemDefault"
+                            ? itemMap["/Lotus/Types/Items/Ships/DefaultShip"].name
+                            : (itemMap[uniqueName]?.name ?? uniqueName)
+                    ])
+                    .sort((a, b) => a[1].localeCompare(b[1]))
+                    .forEach(([uniqueName, name]) => select.appendChild(new Option(name, uniqueName)));
+                select.value = current;
+            };
+            populateSelect(
+                "shipCustomization-skin",
+                Object.keys(itemMap).filter(uniqueName => itemMap[uniqueName].shipSkin),
+                item.ShipExterior?.SkinFlavourItem ?? "",
+                "/Lotus/Language/Settings/Options_Default"
+            );
+            populateSelect(
+                "shipCustomization-sumdali",
+                Object.keys(itemMap).filter(uniqueName => itemMap[uniqueName].sumdali),
+                item.ShipExterior?.ShipAttachments?.HOOD_ORNAMENT ?? "",
+                "/Lotus/Language/Menu/Cosmetics_None"
+            );
+            populateSelect(
+                "shipCustomization-airSupportPower",
+                Object.keys(itemMap).filter(
+                    uniqueName => itemMap[uniqueName].parentName == "/Lotus/Types/Restoratives/LisetBaseAirSupportPower"
+                ),
+                item.AirSupportPower ?? "",
+                "/Lotus/Language/Settings/Options_Default"
+            );
+        }
+
         if (cards.includes("petStats-card")) {
             document.getElementById("petStats-integrity").value = item.Details.Integrity * 10;
             document.getElementById("petStats-loyalty").value = item.Details.Loyalty * 10;
@@ -6081,6 +6189,9 @@ function hideDetailedViewCards() {
 
 function getDetailedViewCards(category, item, itemMap) {
     const cards = [];
+    if (category == "Ships") {
+        return ["shipCustomization-card"];
+    }
     if (category != "Upgrades" && category != "WeaponSkins") {
         cards.push("equipmentFeatures-card");
     }
@@ -6235,6 +6346,35 @@ function setUmbraEchoes(data) {
         const index = inventory_data.Suits.findIndex(x => x.ItemId.$oid == oid);
         inventory_data.Suits[index] = updatedSuit;
         populateDetailedViewRoute();
+    });
+}
+
+function submitShipCustomization(event) {
+    event.preventDefault();
+    const oid = new URLSearchParams(window.location.search).get("itemId");
+    const skin = document.getElementById("shipCustomization-skin").value;
+    const sumdali = document.getElementById("shipCustomization-sumdali").value;
+    const airSupportPower = document.getElementById("shipCustomization-airSupportPower").value;
+    revalidateAuthz().then(() => {
+        $.post({
+            url: "/custom/setShipCustomization?" + window.authz,
+            contentType: "application/json",
+            data: JSON.stringify({ oid, skin, sumdali, airSupportPower })
+        }).done(function () {
+            inventory_data = undefined; // UI is up-to-date now, but subsequent updates will need to grab new data
+        });
+    });
+}
+
+function removeShip(oid) {
+    revalidateAuthz().then(() => {
+        $.get("/custom/removeItems?" + window.authz + "&category=Ships&oid=" + oid).always(() => updateInventory());
+    });
+}
+
+function setActiveShip(oid) {
+    revalidateAuthz().then(() => {
+        $.get("/api/setActiveShip.php?" + window.authz + "&shipId=" + oid).done(() => updateInventory());
     });
 }
 

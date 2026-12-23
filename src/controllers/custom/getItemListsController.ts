@@ -59,6 +59,8 @@ interface ListedItem {
     chainLength?: number;
     parazon?: boolean;
     alwaysAvailable?: boolean;
+    shipSkin?: true;
+    sumdali?: true;
     maxLevelCap?: number;
     eligibleForVault?: boolean;
     parentName?: string;
@@ -119,6 +121,7 @@ interface ItemLists {
     FlavourItems: ListedItem[];
     ShipDecorations: ListedItem[];
     WeaponSkins: ListedItem[];
+    Ships: ListedItem[];
     MissionTypes: ListedItem[];
     Nodes: ListedItem[];
     NightwaveTags: ListedItem[];
@@ -213,6 +216,7 @@ const getItemListsController: RequestHandler = (req, response) => {
         FlavourItems: [],
         ShipDecorations: [],
         WeaponSkins: [],
+        Ships: [],
         MissionTypes: [],
         Nodes: [],
         NightwaveTags: [],
@@ -379,6 +383,11 @@ const getItemListsController: RequestHandler = (req, response) => {
                 uniqueName: uniqueName,
                 name: name,
                 parentName: item.parentName
+            });
+        } else if (item.productCategory == "Ships") {
+            res.Ships.push({
+                uniqueName: uniqueName,
+                name: name == name.toUpperCase() ? toTitleCase(name) : name // "SKAUT"
             });
         } else if (
             name &&
@@ -711,7 +720,9 @@ const getItemListsController: RequestHandler = (req, response) => {
         res.FlavourItems.push({
             uniqueName,
             name: getString(item.name, lang),
-            alwaysAvailable: item.alwaysAvailable
+            alwaysAvailable: item.alwaysAvailable,
+            ...(item.base == "/Lotus/Types/Items/ShipExteriorSkinItem" && { shipSkin: true }),
+            ...(item.base == "/Lotus/Types/Items/ShipAttachmentItem" && { sumdali: true })
         });
     }
 

@@ -490,6 +490,11 @@ export const getInventoryResponse = async (
         return exportTrade(trade, us);
     });
 
+    if (forWebui) {
+        const personalRooms = await getPersonalRooms(inventory.accountOwnerId, "activeShipId");
+        inventoryResponse.ActiveShipId = toOid(personalRooms.activeShipId);
+    }
+
     if (!forWebui) {
         for (const key of accountCheatBooleans) {
             delete inventoryResponse[key as keyof typeof inventoryResponse];

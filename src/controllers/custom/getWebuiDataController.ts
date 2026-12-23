@@ -856,6 +856,7 @@ interface IWebuiData {
     };
     serverCheats: Record<string, IWebuiServerCheatCard>;
     syndicateBins: IWebuiSyndicateBin[];
+    uniqueCategories: string[]; // items in these can only be added once
 }
 
 export const getWebuiDataController: RequestHandler = (_req, res) => {
@@ -867,7 +868,16 @@ export const getWebuiDataController: RequestHandler = (_req, res) => {
             actions: accountCheatActions
         },
         serverCheats: toWebuiCheats(),
-        syndicateBins
+        syndicateBins,
+        uniqueCategories: [
+            "QuestKeys",
+            "EvolutionProgress",
+            "FlavourItems",
+            "WeaponSkins",
+            "Ships",
+            "TechProjects",
+            "VaultDecoRecipes"
+        ]
     };
     res.json(data);
 };

@@ -241,5 +241,11 @@
   "/Lotus/Language/EntratiLab/EntratiGeneral/EntratiEventTrophyTierTwo",
   "/Lotus/Language/EntratiLab/EntratiGeneral/EntratiEventTrophyTierThree",
   "/Lotus/Language/EntratiLab/EntratiGeneral/EntratiEventTrophyTierFour",
-  "/Lotus/Language/Upgrades/CosmeticEnhancer_EnhancedName"
+  "/Lotus/Language/Upgrades/CosmeticEnhancer_EnhancedName",
+  "/Lotus/Language/Menu/CustomizeShipExterior",
+  "/Lotus/Language/Menu/Cosmetics_Skin",
+  "/Lotus/Language/UiElements/LandingCraft_HoodOrnament",
+  "/Lotus/Language/Menu/Cosmetics_None",
+  "/Lotus/Language/Menu/Loadout_LandingCraftAbilityTitle",
+  "/Lotus/Language/Settings/Options_Default"
 ]
