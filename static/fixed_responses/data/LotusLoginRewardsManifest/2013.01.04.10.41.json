@@ -1,0 +1,191 @@
+[
+  {
+    "RewardType": "RT_CREDITS",
+    "Icon": "/Lotus/Interface/Icons/Store/CreditBooster.png",
+    "ItemType": "",
+    "ProductCategory": "Pistols",
+    "Amount": 500,
+    "Tier": 1,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_ITEM_XP",
+    "Icon": "/Lotus/Interface/Icons/Store/CorpusAutoRifle.png",
+    "ItemType": "",
+    "ProductCategory": "LongGuns",
+    "Amount": 200,
+    "Tier": 1,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_ITEM_XP",
+    "Icon": "/Lotus/Interface/Icons/Store/PistolB.png",
+    "ItemType": "",
+    "ProductCategory": "Pistols",
+    "Amount": 200,
+    "Tier": 1,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_ITEM_XP",
+    "Icon": "/Lotus/Interface/Icons/Store/Skana.png",
+    "ItemType": "",
+    "ProductCategory": "Melee",
+    "Amount": 200,
+    "Tier": 1,
+    "Rarity": "UNCOMMON"
+  },
+  {
+    "RewardType": "RT_ITEM_XP",
+    "Icon": "/Lotus/Interface/Icons/Store/Excalibur.png",
+    "ItemType": "",
+    "ProductCategory": "Suits",
+    "Amount": 200,
+    "Tier": 1,
+    "Rarity": "UNCOMMON"
+  },
+  {
+    "RewardType": "RT_CREDITS",
+    "Icon": "/Lotus/Interface/Icons/Store/CreditBooster.png",
+    "ItemType": "",
+    "ProductCategory": "Pistols",
+    "Amount": 1000,
+    "Tier": 2,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_ITEM_UPGRADE",
+    "Icon": "/Lotus/Interface/Icons/Store/GenericMod.png",
+    "ItemType": "/Lotus/Upgrades/Modules/TennoSwordModule",
+    "ProductCategory": "Pistols",
+    "Amount": 1,
+    "Tier": 2,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_ITEM_XP",
+    "Icon": "/Lotus/Interface/Icons/Store/CorpusAutoRifle.png",
+    "ItemType": "",
+    "ProductCategory": "LongGuns",
+    "Amount": 400,
+    "Tier": 2,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_ITEM_XP",
+    "Icon": "/Lotus/Interface/Icons/Store/CorpusAutoRifle.png",
+    "ItemType": "",
+    "ProductCategory": "LongGuns",
+    "Amount": 600,
+    "Tier": 2,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_ITEM_XP",
+    "Icon": "/Lotus/Interface/Icons/Store/Skana.png",
+    "ItemType": "",
+    "ProductCategory": "Melee",
+    "Amount": 400,
+    "Tier": 2,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_ITEM_XP",
+    "Icon": "/Lotus/Interface/Icons/Store/Skana.png",
+    "ItemType": "",
+    "ProductCategory": "Melee",
+    "Amount": 600,
+    "Tier": 2,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_ITEM_XP",
+    "Icon": "/Lotus/Interface/Icons/Store/PistolE.png",
+    "ItemType": "",
+    "ProductCategory": "Pistols",
+    "Amount": 400,
+    "Tier": 2,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_ITEM_XP",
+    "Icon": "/Lotus/Interface/Icons/Store/PistolE.png",
+    "ItemType": "",
+    "ProductCategory": "Pistols",
+    "Amount": 600,
+    "Tier": 2,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_ITEM_XP",
+    "Icon": "/Lotus/Interface/Icons/Store/Excalibur.png",
+    "ItemType": "",
+    "ProductCategory": "Suits",
+    "Amount": 400,
+    "Tier": 2,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_ITEM_XP",
+    "Icon": "/Lotus/Interface/Icons/Store/Excalibur.png",
+    "ItemType": "",
+    "ProductCategory": "Suits",
+    "Amount": 600,
+    "Tier": 2,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_CARD",
+    "Icon": "/Lotus/Interface/Icons/Store/MissionBuffUncommon.png",
+    "ItemType": "/Lotus/Types/Game/MissionBuffs/PlayerPistolAmmoBuff",
+    "ProductCategory": "Pistols",
+    "Amount": 1,
+    "Tier": 2,
+    "Rarity": "UNCOMMON"
+  },
+  {
+    "RewardType": "RT_CARD",
+    "Icon": "/Lotus/Interface/Icons/Store/MissionBuffUncommon.png",
+    "ItemType": "/Lotus/Types/Game/MissionBuffs/PlayerRifleAmmoBuff",
+    "ProductCategory": "Pistols",
+    "Amount": 1,
+    "Tier": 2,
+    "Rarity": "UNCOMMON"
+  },
+  {
+    "RewardType": "RT_CARD",
+    "Icon": "/Lotus/Interface/Icons/Store/MissionBuffUncommon.png",
+    "ItemType": "/Lotus/Types/Game/MissionBuffs/PlayerShellAmmoBuff",
+    "ProductCategory": "Pistols",
+    "Amount": 1,
+    "Tier": 2,
+    "Rarity": "UNCOMMON"
+  },
+  {
+    "RewardType": "RT_CREDITS",
+    "Icon": "/Lotus/Interface/Icons/Store/CreditBooster.png",
+    "ItemType": "",
+    "ProductCategory": "Pistols",
+    "Amount": 1500,
+    "Tier": 3,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_RECIPE",
+    "Icon": "/Lotus/Interface/Icons/Store/Ninja.png",
+    "ItemType": "/Lotus/Types/Recipes/WarframeRecipes/AshBlueprint",
+    "ProductCategory": "Pistols",
+    "Amount": 1,
+    "Tier": 3,
+    "Rarity": "RARE"
+  },
+  {
+    "RewardType": "RT_RECIPE",
+    "Icon": "/Lotus/Interface/Icons/Store/Ember.png",
+    "ItemType": "/Lotus/Types/Recipes/WarframeRecipes/EmberBlueprint",
+    "ProductCategory": "Pistols",
+    "Amount": 1,
+    "Tier": 3,
+    "Rarity": "RARE"
+  }
+]

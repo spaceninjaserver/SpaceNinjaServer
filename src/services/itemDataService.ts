@@ -82,6 +82,7 @@ import { promises as fs, existsSync, readdirSync, readFileSync } from "fs";
 import path from "path";
 import { BV_LATEST } from "../constants/gameVersions.ts";
 import type { TInventorySlot } from "../types/inventoryTypes/inventoryTypes.ts";
+import type { ILegacyLoginReward } from "../types/loginTypes.ts";
 import { shouldDoServerQol } from "./configService.ts";
 import {
     buildLabelToVersionInt,
@@ -4167,6 +4168,7 @@ const legacyBoosterPacksCache = new WeakMap<legacyCacheKey, Partial<IBoosterPack
 const legacySolarMapCache = new WeakMap<legacyCacheKey, Record<string, IRegion>>();
 const legacySyndicatesCache = new WeakMap<legacyCacheKey, ISyndicate>();
 const legacyVendorsCache = new WeakMap<legacyCacheKey, IVendor>();
+const legacyLoginRewardsCache = new WeakMap<legacyCacheKey, ILegacyLoginReward[]>();
 
 const getLegacyCacheKey = (target: string, version: string): legacyCacheKey => {
     const id = `${target}:${version}`;
@@ -4239,6 +4241,14 @@ const getLegacySolarMapData = async (target: string, version: string): Promise<R
 
 const getLegacySyndicateData = async (target: string, version: string): Promise<ISyndicate> =>
     await getLegacyData<ISyndicate>(legacySyndicatesCache, target, version);
+
+export const getLegacyLoginRewardsManifest = async (buildVersion: number): Promise<ILegacyLoginReward[]> => {
+    const target = "LotusLoginRewardsManifest";
+    const version =
+        (await getLegacyDataVersion(target, buildVersion)) ??
+        (await getLegacyData<string[]>(legacyIndexCache, target, "index"))[0];
+    return await getLegacyData<ILegacyLoginReward[]>(legacyLoginRewardsCache, target, version);
+};
 
 const getLegacyRandomProjectionData = (buildVersion: number): Partial<IBoosterPack> => {
     const key = getLegacyCacheKey("RandomProjection", String(buildVersion));

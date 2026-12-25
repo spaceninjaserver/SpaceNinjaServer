@@ -707,6 +707,12 @@ export const getInventoryResponse = async (
         }
     }
 
+    if (!forWebui && !forExport && buildVersion >= gameToBuildVersionInt["7.3.0"]) {
+        inventoryResponse.Upgrades = inventoryResponse.Upgrades.filter(
+            x => !x.ItemType.startsWith("/Lotus/Upgrades/Modules/")
+        );
+    }
+
     // Unfold stackable riven mods for clients older than U33.5 as they don't exist there and may crash the client
     if (buildVersion < gameToBuildVersionInt["33.5.0"]) {
         inventoryResponse.RawUpgrades = inventoryResponse.RawUpgrades.filter(
@@ -1149,6 +1155,8 @@ export const getInventoryResponse = async (
             inventoryResponse.Cards.push(...unfoldedFusionCores);
             inventoryResponse.Upgrades.push(...unfoldedFusionCores);
         }
+    }
+    if (buildVersion >= gameToBuildVersionInt["5.2.0"]) {
         for (const rawUpgrade of inventoryResponse.RawUpgrades) {
             const id = inventory.RawUpgrades.find(x => x.ItemType == rawUpgrade.ItemType)?._id;
             if (id) {

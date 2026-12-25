@@ -1,0 +1,326 @@
+[
+  {
+    "RewardType": "RT_CREDITS",
+    "Icon": "/Lotus/Interface/Icons/Store/CreditBooster.png",
+    "ItemType": "",
+    "ProductCategory": "Pistols",
+    "Amount": 2500,
+    "Tier": 1,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_ITEM_XP",
+    "Icon": "/Lotus/Interface/Icons/Store/CorpusAutoRifle.png",
+    "ItemType": "",
+    "ProductCategory": "LongGuns",
+    "Amount": 600,
+    "Tier": 1,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_ITEM_XP",
+    "Icon": "/Lotus/Interface/Icons/Store/PistolB.png",
+    "ItemType": "",
+    "ProductCategory": "Pistols",
+    "Amount": 600,
+    "Tier": 1,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_ITEM_XP",
+    "Icon": "/Lotus/Interface/Icons/Store/Skana.png",
+    "ItemType": "",
+    "ProductCategory": "Melee",
+    "Amount": 600,
+    "Tier": 1,
+    "Rarity": "UNCOMMON"
+  },
+  {
+    "RewardType": "RT_ITEM_XP",
+    "Icon": "/Lotus/Interface/Icons/Store/Excalibur.png",
+    "ItemType": "",
+    "ProductCategory": "Suits",
+    "Amount": 600,
+    "Tier": 1,
+    "Rarity": "UNCOMMON"
+  },
+  {
+    "RewardType": "RT_CONSUMABLE",
+    "Icon": "/Lotus/Interface/Icons/Store/OrokinKey.png",
+    "ItemType": "/Lotus/Types/Keys/OrokinKeyB",
+    "ProductCategory": "LevelKeys",
+    "Amount": 1,
+    "Tier": 2,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_CREDITS",
+    "Icon": "/Lotus/Interface/Icons/Store/CreditBooster.png",
+    "ItemType": "",
+    "ProductCategory": "Pistols",
+    "Amount": 5000,
+    "Tier": 2,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_ITEM_XP",
+    "Icon": "/Lotus/Interface/Icons/Store/CorpusAutoRifle.png",
+    "ItemType": "",
+    "ProductCategory": "LongGuns",
+    "Amount": 1200,
+    "Tier": 2,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_ITEM_XP",
+    "Icon": "/Lotus/Interface/Icons/Store/Skana.png",
+    "ItemType": "",
+    "ProductCategory": "Melee",
+    "Amount": 1200,
+    "Tier": 2,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_ITEM_XP",
+    "Icon": "/Lotus/Interface/Icons/Store/PistolE.png",
+    "ItemType": "",
+    "ProductCategory": "Pistols",
+    "Amount": 1200,
+    "Tier": 2,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_ITEM_XP",
+    "Icon": "/Lotus/Interface/Icons/Store/Excalibur.png",
+    "ItemType": "",
+    "ProductCategory": "Suits",
+    "Amount": 1200,
+    "Tier": 2,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_RECIPE",
+    "Icon": "/Lotus/Interface/Icons/Store/Axe.png",
+    "ItemType": "/Lotus/Types/Recipes/Weapons/AxeBlueprint",
+    "ProductCategory": "Pistols",
+    "Amount": 1,
+    "Tier": 2,
+    "Rarity": "UNCOMMON"
+  },
+  {
+    "RewardType": "RT_RECIPE",
+    "Icon": "/Lotus/Interface/Icons/Store/Furis.png",
+    "ItemType": "/Lotus/Types/Recipes/Weapons/FurisBlueprint",
+    "ProductCategory": "Pistols",
+    "Amount": 1,
+    "Tier": 2,
+    "Rarity": "UNCOMMON"
+  },
+  {
+    "RewardType": "RT_RECIPE",
+    "Icon": "/Lotus/Interface/Icons/Store/GrineerAssaultRifle.png",
+    "ItemType": "/Lotus/Types/Recipes/Weapons/GrnAssaultRifleBlueprint",
+    "ProductCategory": "Pistols",
+    "Amount": 1,
+    "Tier": 2,
+    "Rarity": "UNCOMMON"
+  },
+  {
+    "RewardType": "RT_CONSUMABLE",
+    "Icon": "/Lotus/Interface/Icons/Store/GenericComponent.png",
+    "ItemType": "/Lotus/Types/Items/MiscItems/Forma",
+    "ProductCategory": "MiscItems",
+    "Amount": 1,
+    "Tier": 2,
+    "Rarity": "RARE"
+  },
+  {
+    "RewardType": "RT_CONSUMABLE",
+    "Icon": "/Lotus/Interface/Icons/Store/OrokinKey.png",
+    "ItemType": "/Lotus/Types/Keys/OrokinKeyA",
+    "ProductCategory": "LevelKeys",
+    "Amount": 1,
+    "Tier": 2,
+    "Rarity": "RARE"
+  },
+  {
+    "RewardType": "RT_CREDITS",
+    "Icon": "/Lotus/Interface/Icons/Store/CreditBooster.png",
+    "ItemType": "",
+    "ProductCategory": "Pistols",
+    "Amount": 10000,
+    "Tier": 3,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_ITEM_XP",
+    "Icon": "/Lotus/Interface/Icons/Store/CorpusAutoRifle.png",
+    "ItemType": "",
+    "ProductCategory": "LongGuns",
+    "Amount": 2400,
+    "Tier": 3,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_ITEM_XP",
+    "Icon": "/Lotus/Interface/Icons/Store/PistolE.png",
+    "ItemType": "",
+    "ProductCategory": "Pistols",
+    "Amount": 2400,
+    "Tier": 3,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_ITEM_XP",
+    "Icon": "/Lotus/Interface/Icons/Store/Excalibur.png",
+    "ItemType": "",
+    "ProductCategory": "Suits",
+    "Amount": 2400,
+    "Tier": 3,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_CONSUMABLE",
+    "Icon": "/Lotus/Interface/Icons/Store/GenericComponent.png",
+    "ItemType": "/Lotus/Types/Items/MiscItems/Forma",
+    "ProductCategory": "MiscItems",
+    "Amount": 1,
+    "Tier": 3,
+    "Rarity": "UNCOMMON"
+  },
+  {
+    "RewardType": "RT_RECIPE",
+    "Icon": "/Lotus/Interface/Icons/Store/Banshee.png",
+    "ItemType": "/Lotus/Types/Recipes/WarframeRecipes/BansheeBlueprint",
+    "ProductCategory": "Pistols",
+    "Amount": 1,
+    "Tier": 3,
+    "Rarity": "UNCOMMON"
+  },
+  {
+    "RewardType": "RT_RECIPE",
+    "Icon": "/Lotus/Interface/Icons/Store/Engineer.png",
+    "ItemType": "/Lotus/Types/Recipes/WarframeRecipes/TrapperBlueprint",
+    "ProductCategory": "Pistols",
+    "Amount": 1,
+    "Tier": 3,
+    "Rarity": "UNCOMMON"
+  },
+  {
+    "RewardType": "RT_RECIPE",
+    "Icon": "/Lotus/Interface/Icons/Store/AxeSmall.png",
+    "ItemType": "/Lotus/Types/Recipes/Weapons/DualAxeBlueprint",
+    "ProductCategory": "Pistols",
+    "Amount": 1,
+    "Tier": 3,
+    "Rarity": "UNCOMMON"
+  },
+  {
+    "RewardType": "RT_RECIPE",
+    "Icon": "/Lotus/Interface/Icons/Store/GlaiveLight.png",
+    "ItemType": "/Lotus/Types/Recipes/Weapons/GlaiveBlueprint",
+    "ProductCategory": "Pistols",
+    "Amount": 1,
+    "Tier": 3,
+    "Rarity": "UNCOMMON"
+  },
+  {
+    "RewardType": "RT_RECIPE",
+    "Icon": "/Lotus/Interface/Icons/Store/Gorgon.png",
+    "ItemType": "/Lotus/Types/Recipes/Weapons/GorgonBlueprint",
+    "ProductCategory": "Pistols",
+    "Amount": 1,
+    "Tier": 3,
+    "Rarity": "UNCOMMON"
+  },
+  {
+    "RewardType": "RT_CONSUMABLE",
+    "Icon": "/Lotus/Interface/Icons/Store/OrokinKey.png",
+    "ItemType": "/Lotus/Types/Keys/OrokinKeyA",
+    "ProductCategory": "LevelKeys",
+    "Amount": 1,
+    "Tier": 3,
+    "Rarity": "RARE"
+  },
+  {
+    "RewardType": "RT_CONSUMABLE",
+    "Icon": "/Lotus/Interface/Icons/Store/OrokinKey.png",
+    "ItemType": "/Lotus/Types/Keys/OrokinKeyB",
+    "ProductCategory": "LevelKeys",
+    "Amount": 1,
+    "Tier": 3,
+    "Rarity": "RARE"
+  },
+  {
+    "RewardType": "RT_CONSUMABLE",
+    "Icon": "/Lotus/Interface/Icons/Store/OrokinKey.png",
+    "ItemType": "/Lotus/Types/Keys/OrokinKeyC",
+    "ProductCategory": "LevelKeys",
+    "Amount": 1,
+    "Tier": 3,
+    "Rarity": "RARE"
+  },
+  {
+    "RewardType": "RT_CONSUMABLE",
+    "Icon": "/Lotus/Interface/Icons/Store/OrokinKey.png",
+    "ItemType": "/Lotus/Types/Keys/OrokinKeyD",
+    "ProductCategory": "LevelKeys",
+    "Amount": 1,
+    "Tier": 3,
+    "Rarity": "RARE"
+  },
+  {
+    "RewardType": "RT_CONSUMABLE",
+    "Icon": "/Lotus/Interface/Icons/Store/OrokinKey.png",
+    "ItemType": "/Lotus/Types/Keys/OrokinKeyE",
+    "ProductCategory": "LevelKeys",
+    "Amount": 1,
+    "Tier": 3,
+    "Rarity": "RARE"
+  },
+  {
+    "RewardType": "RT_RECIPE",
+    "Icon": "/Lotus/Interface/Icons/Store/GenericComponent.png",
+    "ItemType": "/Lotus/Types/Recipes/Components/FormaBlueprint",
+    "ProductCategory": "Recipes",
+    "Amount": 1,
+    "Tier": 3,
+    "Rarity": "RARE"
+  },
+  {
+    "RewardType": "RT_RECIPE",
+    "Icon": "/Lotus/Interface/Icons/Store/ComponentCatalyst.png",
+    "ItemType": "/Lotus/Types/Recipes/Components/OrokinCatalystBlueprint",
+    "ProductCategory": "Recipes",
+    "Amount": 1,
+    "Tier": 3,
+    "Rarity": "RARE"
+  },
+  {
+    "RewardType": "RT_RECIPE",
+    "Icon": "/Lotus/Interface/Icons/Store/ComponentReactor.png",
+    "ItemType": "/Lotus/Types/Recipes/Components/OrokinReactorBlueprint",
+    "ProductCategory": "Recipes",
+    "Amount": 1,
+    "Tier": 3,
+    "Rarity": "RARE"
+  },
+  {
+    "RewardType": "RT_RECIPE",
+    "Icon": "/Lotus/Interface/Icons/Store/Ninja.png",
+    "ItemType": "/Lotus/Types/Recipes/WarframeRecipes/AshBlueprint",
+    "ProductCategory": "Recipes",
+    "Amount": 1,
+    "Tier": 3,
+    "Rarity": "RARE"
+  },
+  {
+    "RewardType": "RT_RECIPE",
+    "Icon": "/Lotus/Interface/Icons/Store/Ember.png",
+    "ItemType": "/Lotus/Types/Recipes/WarframeRecipes/EmberBlueprint",
+    "ProductCategory": "Recipes",
+    "Amount": 1,
+    "Tier": 3,
+    "Rarity": "RARE"
+  }
+]

@@ -1,0 +1,218 @@
+[
+  {
+    "RewardType": "RT_CREDITS",
+    "Icon": "/Lotus/Interface/Icons/Store/CreditBooster.png",
+    "ItemType": "",
+    "ProductCategory": "Pistols",
+    "Amount": 500,
+    "Tier": 1,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_ITEM_XP",
+    "Icon": "/Lotus/Interface/Icons/Store/CorpusAutoRifle.png",
+    "ItemType": "",
+    "ProductCategory": "LongGuns",
+    "Amount": 200,
+    "Tier": 1,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_ITEM_XP",
+    "Icon": "/Lotus/Interface/Icons/Store/Furis.png",
+    "ItemType": "",
+    "ProductCategory": "Pistols",
+    "Amount": 200,
+    "Tier": 1,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_ITEM_XP",
+    "Icon": "/Lotus/Interface/Icons/Store/Skana.png",
+    "ItemType": "",
+    "ProductCategory": "Melee",
+    "Amount": 200,
+    "Tier": 1,
+    "Rarity": "UNCOMMON"
+  },
+  {
+    "RewardType": "RT_ITEM_XP",
+    "Icon": "/Lotus/Interface/Icons/Store/Excalibur.png",
+    "ItemType": "",
+    "ProductCategory": "Suits",
+    "Amount": 200,
+    "Tier": 1,
+    "Rarity": "UNCOMMON"
+  },
+  {
+    "RewardType": "RT_CREDITS",
+    "Icon": "/Lotus/Interface/Icons/Store/CreditBooster.png",
+    "ItemType": "",
+    "ProductCategory": "Pistols",
+    "Amount": 1000,
+    "Tier": 2,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_ITEM_XP",
+    "Icon": "/Lotus/Interface/Icons/Store/CorpusAutoRifle.png",
+    "ItemType": "",
+    "ProductCategory": "LongGuns",
+    "Amount": 400,
+    "Tier": 2,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_ITEM_XP",
+    "Icon": "/Lotus/Interface/Icons/Store/CorpusAutoRifle.png",
+    "ItemType": "",
+    "ProductCategory": "LongGuns",
+    "Amount": 600,
+    "Tier": 2,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_ITEM_XP",
+    "Icon": "/Lotus/Interface/Icons/Store/Skana.png",
+    "ItemType": "",
+    "ProductCategory": "Melee",
+    "Amount": 400,
+    "Tier": 2,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_ITEM_XP",
+    "Icon": "/Lotus/Interface/Icons/Store/Skana.png",
+    "ItemType": "",
+    "ProductCategory": "Melee",
+    "Amount": 600,
+    "Tier": 2,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_ITEM_XP",
+    "Icon": "/Lotus/Interface/Icons/Store/Furis.png",
+    "ItemType": "",
+    "ProductCategory": "Pistols",
+    "Amount": 400,
+    "Tier": 2,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_ITEM_XP",
+    "Icon": "/Lotus/Interface/Icons/Store/Furis.png",
+    "ItemType": "",
+    "ProductCategory": "Pistols",
+    "Amount": 600,
+    "Tier": 2,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_ITEM_XP",
+    "Icon": "/Lotus/Interface/Icons/Store/Excalibur.png",
+    "ItemType": "",
+    "ProductCategory": "Suits",
+    "Amount": 400,
+    "Tier": 2,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_ITEM_XP",
+    "Icon": "/Lotus/Interface/Icons/Store/Excalibur.png",
+    "ItemType": "",
+    "ProductCategory": "Suits",
+    "Amount": 600,
+    "Tier": 2,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_CREDITS",
+    "Icon": "/Lotus/Interface/Icons/Store/CreditBooster.png",
+    "ItemType": "",
+    "ProductCategory": "Pistols",
+    "Amount": 1500,
+    "Tier": 3,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_CREDITS",
+    "Icon": "/Lotus/Interface/Icons/Store/CreditBooster.png",
+    "ItemType": "",
+    "ProductCategory": "Pistols",
+    "Amount": 1000,
+    "Tier": 3,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_ITEM_XP",
+    "Icon": "/Lotus/Interface/Icons/Store/CorpusAutoRifle.png",
+    "ItemType": "",
+    "ProductCategory": "LongGuns",
+    "Amount": 400,
+    "Tier": 3,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_ITEM_XP",
+    "Icon": "/Lotus/Interface/Icons/Store/CorpusAutoRifle.png",
+    "ItemType": "",
+    "ProductCategory": "LongGuns",
+    "Amount": 600,
+    "Tier": 3,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_ITEM_XP",
+    "Icon": "/Lotus/Interface/Icons/Store/Skana.png",
+    "ItemType": "",
+    "ProductCategory": "Melee",
+    "Amount": 400,
+    "Tier": 3,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_ITEM_XP",
+    "Icon": "/Lotus/Interface/Icons/Store/Skana.png",
+    "ItemType": "",
+    "ProductCategory": "Melee",
+    "Amount": 600,
+    "Tier": 3,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_ITEM_XP",
+    "Icon": "/Lotus/Interface/Icons/Store/Furis.png",
+    "ItemType": "",
+    "ProductCategory": "Pistols",
+    "Amount": 400,
+    "Tier": 3,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_ITEM_XP",
+    "Icon": "/Lotus/Interface/Icons/Store/Furis.png",
+    "ItemType": "",
+    "ProductCategory": "Pistols",
+    "Amount": 600,
+    "Tier": 3,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_ITEM_XP",
+    "Icon": "/Lotus/Interface/Icons/Store/Excalibur.png",
+    "ItemType": "",
+    "ProductCategory": "Suits",
+    "Amount": 400,
+    "Tier": 3,
+    "Rarity": "COMMON"
+  },
+  {
+    "RewardType": "RT_ITEM_XP",
+    "Icon": "/Lotus/Interface/Icons/Store/Excalibur.png",
+    "ItemType": "",
+    "ProductCategory": "Suits",
+    "Amount": 600,
+    "Tier": 3,
+    "Rarity": "COMMON"
+  }
+]

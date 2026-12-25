@@ -3,15 +3,16 @@ import { getAccountForRequest, getBuildVersion } from "../../services/loginServi
 import type { ILoginRewardsReponse } from "../../services/loginRewardService.ts";
 import {
     claimLoginReward,
+    getLegacyLoginRewards,
     getRandomLoginRewards,
     isLoginRewardAChoice,
     legacyMilestones,
+    setAccountGotLegacyLoginRewardToday,
     setAccountGotLoginRewardToday
 } from "../../services/loginRewardService.ts";
 import { getInventory } from "../../services/inventoryService.ts";
 import { sendWsBroadcastTo } from "../../services/wsService.ts";
 import gameToBuildVersionInt from "../../constants/gameToBuildVersionInt.ts";
-import { ExportBoosters, ExportResources } from "warframe-public-export-plus";
 
 export const loginRewardsController: RequestHandler = async (req, res) => {
     const account = await getAccountForRequest(req);
@@ -34,9 +35,17 @@ export const loginRewardsController: RequestHandler = async (req, res) => {
           ? 5
           : (Math.trunc(account.LoginDays / 50) + 1) * 50;
 
-    if (today != account.LastLoginRewardDate) {
+    if (today != (is_pre_daily_tribute ? account.LastLegacyLoginRewardDate : account.LastLoginRewardDate)) {
         const inventory = await getInventory(account._id, undefined);
         if (!inventory.disableDailyTribute) {
+            if (is_pre_daily_tribute) {
+                // client gives itself the reward via updateInventory.php
+                setAccountGotLegacyLoginRewardToday(account);
+                await account.save();
+                res.json({ Rewards: await getLegacyLoginRewards(account.LegacyLoginStreak, inventory, buildVersion) });
+                return;
+            }
+
             const useLegacyMilestone = isMilestoneDay && is_pre_milestones && account.LoginDays <= 1000;
             const randomRewards = useLegacyMilestone
                 ? [legacyMilestones[Math.trunc(account.LoginDays / 50) - 1]]
@@ -68,27 +77,7 @@ export const loginRewardsController: RequestHandler = async (req, res) => {
 
                 sendWsBroadcastTo(account._id.toString(), { update_inventory: true });
             }
-            if (is_pre_daily_tribute) {
-                // Ensure the client has an icon it can display.
-                for (const reward of response.DailyTributeInfo.Rewards!) {
-                    if (reward.Icon == "/Lotus/Interface/Icons/StoreIcons/Currency/CreditsLarge.png") {
-                        reward.Icon = "/Lotus/Interface/Icons/Store/CreditBooster.png";
-                    } else if (reward.RewardType == "RT_RESOURCE") {
-                        reward.Icon = ExportResources[reward.ItemType!].icon.replaceAll(
-                            "/Lotus/Interface/Icons/StoreIcons/Resources/CraftingComponents/",
-                            "/Lotus/Interface/Icons/Store/"
-                        );
-                    } else if (reward.RewardType == "RT_BOOSTER") {
-                        reward.Icon = ExportBoosters[reward.StoreItemType].icon.replaceAll(
-                            "/Lotus/Interface/Icons/StoreIcons/Boosters/",
-                            "/Lotus/Interface/Icons/Store/"
-                        );
-                    }
-                }
-                res.json({ Rewards: response.DailyTributeInfo.Rewards });
-            } else {
-                res.json(response);
-            }
+            res.json(response);
             return;
         }
     }

@@ -1,4 +1,5 @@
 import type { Types } from "mongoose";
+import type { TRarity } from "warframe-public-export-plus";
 
 export const ePlatform = {
     Windows: 0,
@@ -36,6 +37,8 @@ interface IDatabaseAccount extends IAccountCreationData {
     LatestEventMessageDate: Date;
     LastLoginRewardDate: number;
     LoginDays: number;
+    LastLegacyLoginRewardDate: number;
+    LegacyLoginStreak: number;
     DailyFirstWinDate: number;
     receivedEventMessages?: string[];
 }
@@ -79,6 +82,17 @@ export interface ILoginResponse extends IAccountAndLoginResponseCommons {
 export interface IGroup {
     experiment: string;
     experimentGroup: string;
+}
+
+// Pre-U18
+export interface ILegacyLoginReward {
+    RewardType: string;
+    Icon: string;
+    ItemType: string; // for RT_ITEM_XP, an empty type means the client picks the equipped item of the ProductCategory
+    ProductCategory: string;
+    Amount: number;
+    Tier: number;
+    Rarity: TRarity;
 }
 
 export interface IIgnore {

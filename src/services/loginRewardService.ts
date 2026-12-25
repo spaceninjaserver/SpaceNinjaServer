@@ -1,6 +1,8 @@
 import type { IInventoryChanges } from "../types/purchaseTypes.ts";
 import type { TAccountDocument } from "./loginService.ts";
-import { mixSeeds, SRng } from "./rngService.ts";
+import type { ILegacyLoginReward } from "../types/loginTypes.ts";
+import type { TEquipmentKey } from "../types/inventoryTypes/inventoryTypes.ts";
+import { getRandomElement, getRandomReward, mixSeeds, SRng } from "./rngService.ts";
 import type { TInventoryDatabaseDocument } from "../models/inventoryModels/inventoryModel.ts";
 import { addBooster, updateCurrency } from "./inventoryService.ts";
 import { handleStoreItemAcquisition } from "./purchaseService.ts";
@@ -11,7 +13,13 @@ import {
     ExportWeapons,
     type TRarity
 } from "warframe-public-export-plus";
-import { fromStoreItem, getBoosterPack, toStoreItem } from "./itemDataService.ts";
+import {
+    fromStoreItem,
+    getBoosterPack,
+    getLegacyLoginRewardsManifest,
+    getXpPerRankSquared,
+    toStoreItem
+} from "./itemDataService.ts";
 import { logger } from "../utils/logger.ts";
 import gameToBuildVersionInt from "../constants/gameToBuildVersionInt.ts";
 import { wikiDateToBuildVersionInt } from "../helpers/versionHelper.ts";
@@ -221,9 +229,15 @@ export const setAccountGotLoginRewardToday = (
     account.LastLoginRewardDate = Math.trunc(Date.now() / 86400000) * 86400;
 };
 
+export const setAccountGotLegacyLoginRewardToday = (account: TAccountDocument): void => {
+    const today = Math.trunc(Date.now() / 86400000) * 86400;
+    account.LegacyLoginStreak = account.LastLegacyLoginRewardDate == today - 86400 ? account.LegacyLoginStreak + 1 : 1;
+    account.LastLegacyLoginRewardDate = today;
+};
+
 const randomRewardsWeights: Record<TRarity, number> = {
     COMMON: 151,
-    UNCOMMON: 0,
+    UNCOMMON: 44, // only used by pre-U18 rewards
     RARE: 4,
     LEGENDARY: 0
 };
@@ -597,3 +611,47 @@ export const legacyMilestones: (ILoginReward & { minBuildVersionInt?: number })[
         minBuildVersionInt: gameToBuildVersionInt["23.9.1"]
     }
 ];
+
+export const getLegacyLoginRewards = async (
+    loginStreak: number,
+    inventory: TInventoryDatabaseDocument,
+    buildVersion: number
+): Promise<ILegacyLoginReward[]> => {
+    const tier = loginStreak >= 7 ? 3 : loginStreak >= 3 ? 2 : 1;
+    const manifest = await getLegacyLoginRewardsManifest(buildVersion);
+    const pool = manifest
+        .filter(reward => reward.Tier == tier)
+        .map(reward => ({
+            ...reward,
+            Amount: Math.max(1, Math.round(reward.Amount * (inventory.dailyTributeRewardMultiplier ?? 1)))
+        }));
+    if (buildVersion < gameToBuildVersionInt["5.2.0"]) {
+        for (const reward of pool) {
+            if (reward.RewardType == "RT_ITEM_XP") {
+                const items = inventory[reward.ProductCategory as TEquipmentKey].filter(({ ItemType, XP }) => {
+                    const introducedAt = (
+                        (ExportWarframes[ItemType] ?? ExportWeapons[ItemType]) as { introducedAt?: number } | undefined
+                    )?.introducedAt;
+                    return (
+                        !!introducedAt &&
+                        buildVersion >= wikiDateToBuildVersionInt(introducedAt) &&
+                        (XP ?? 0) < getXpPerRankSquared(ItemType) * 30 ** 2
+                    );
+                });
+                reward.ItemType = getRandomElement(items)?.ItemType ?? "";
+            }
+        }
+        const usableRewards = pool.filter(reward => reward.RewardType != "RT_ITEM_XP" || reward.ItemType);
+        while (usableRewards.length < 3) {
+            usableRewards.push(...usableRewards);
+        }
+        return usableRewards;
+    }
+    if (buildVersion < gameToBuildVersionInt["8.0.0"]) {
+        // client picks from the pool itself: U5.1 lets choose 1 of 3, later versions roll by rarity
+        return pool;
+    }
+    return [
+        getRandomReward(pool.map(reward => ({ reward, probability: randomRewardsWeights[reward.Rarity] })))!.reward
+    ];
+};

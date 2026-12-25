@@ -30,6 +30,8 @@ const databaseAccountSchema = new Schema<IDatabaseAccountJson>(
         LatestEventMessageDate: { type: Date, default: 0 },
         LastLoginRewardDate: { type: Number, default: 0 },
         LoginDays: { type: Number, default: 1 },
+        LastLegacyLoginRewardDate: { type: Number, default: 0 },
+        LegacyLoginStreak: { type: Number, default: 0 },
         DailyFirstWinDate: { type: Number, default: 0 },
         receivedEventMessages: { type: [String], default: undefined }
     },

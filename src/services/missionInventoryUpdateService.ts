@@ -11,6 +11,7 @@ import {
     ExportAnimals,
     ExportEnemies,
     ExportFusionBundles,
+    ExportGear,
     ExportRelics,
     ExportRewards,
     ExportRecipes,
@@ -467,21 +468,21 @@ export const addMissionInventoryUpdates = async (
             case "BonusMiscItems": {
                 const miscItems: ITypeCount[] = [];
                 const recipes: ITypeCount[] = [];
-                // Some old versions puts Recipes into MiscItems, so we need to separate them out to add them to the correct place
+                const consumables: ITypeCount[] = [];
+                // Some old versions puts Recipes and Consumables into MiscItems, so we need to separate them out to add them to the correct place
                 // https://onlyg.it/OpenWF/SpaceNinjaServer/issues/4019
                 for (const item of value) {
                     if (item.ItemType in ExportRecipes || item.ItemType in supplementalRecipes) {
                         recipes.push(item);
+                    } else if (item.ItemType in ExportGear) {
+                        consumables.push(item);
                     } else {
                         miscItems.push(item);
                     }
                 }
-                if (miscItems.length > 0) {
-                    addMiscItemsComplex(inventory, miscItems);
-                }
-                if (recipes.length > 0) {
-                    addRecipes(inventory, recipes);
-                }
+                addMiscItemsComplex(inventory, miscItems);
+                addRecipes(inventory, recipes);
+                addConsumables(inventory, consumables);
                 break;
             }
             case "Consumables":
