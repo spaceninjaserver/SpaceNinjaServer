@@ -133,6 +133,16 @@ import { libraryTargetToAvatar } from "../constants/synthesis.ts";
 import { nightwalkEmailItems } from "../constants/emailItems.ts";
 import { buildVersionToInt, wikiDateToBuildVersionInt } from "../helpers/versionHelper.ts";
 import baro from "../constants/baro.ts";
+import { duviriBonusRewards, eDuviriTier } from "../constants/duviri.ts";
+
+const unpackDuviriTier = (T: number = 0): { tier: number; bonusTier: number } => {
+    const tier = T % 64;
+    // The Circuit sends the stage number instead of a bonus tier.
+    return {
+        tier,
+        bonusTier: tier == eDuviriTier.ENDLESS_INTRINSICS || tier == eDuviriTier.ENDLESS_BOON ? 0 : Math.trunc(T / 64)
+    };
+};
 
 const getRotations = async (
     rewardInfo: IRewardInfo,
@@ -149,7 +159,8 @@ const getRotations = async (
     }
 
     // For isleweaver, simply roll A & B. (https://onlyg.it/OpenWF/SpaceNinjaServer/issues/3182)
-    if (rewardInfo.T == 17 || rewardInfo.T == 19) {
+    const { tier } = unpackDuviriTier(rewardInfo.T);
+    if (tier == eDuviriTier.MURMURINVASIONFINAL_REWARDS || tier == eDuviriTier.STEELMURMURINVASIONFINAL_REWARDS) {
         return [0, 1];
     }
 
@@ -2496,6 +2507,7 @@ async function getRandomMissionDrops(
     const region = await getRegion(RewardInfo.node, buildVersion);
     if (region) {
         let rewardManifests: readonly string[];
+        const { tier: duviriTier, bonusTier: duviriBonusTier } = unpackDuviriTier(RewardInfo.T);
         if (RewardInfo.periodicMissionTag == "EliteAlert" || RewardInfo.periodicMissionTag == "EliteAlertB") {
             rewardManifests = ["/Lotus/Types/Game/MissionDecks/EliteAlertMissionRewards/EliteAlertMissionRewards"];
         } else if (
@@ -2522,7 +2534,7 @@ async function getRandomMissionDrops(
         } else if (RewardInfo.node == "SolNode257") {
             //  The Perita Rebellion Hard mode "The Guilty" drops a random Tektolyst Artifact Arcane as same as Dactolyst rotations C
             rewardManifests = ["/Lotus/Types/Game/MissionDecks/TauMissionRewards/OldPeaceTwelveRewardsDactolyst"];
-        } else if (RewardInfo.T == 13) {
+        } else if (duviriTier == eDuviriTier.WARFRAME_STATIC_ARENA) {
             // Undercroft extra/side portal (normal mode), gives 1 Pathos Clamp + Duviri Arcane.
             drops.push({
                 StoreItem: "/Lotus/StoreItems/Types/Gameplay/Duviri/Resource/DuviriDragonDropItem",
@@ -2531,43 +2543,29 @@ async function getRandomMissionDrops(
             rewardManifests = [
                 "/Lotus/Types/Game/MissionDecks/DuviriEncounterRewards/DuviriStaticUndercroftResourceRewards"
             ];
-        } else if (RewardInfo.T == 14) {
-            // Undercroft extra/side portal (steel path), gives 3 Pathos Clamps + Eidolon Arcane.
+        } else if (duviriTier == eDuviriTier.STEELPATHWARFRAME_STATIC_ARENA) {
+            // Undercroft extra/side portal (steel path), gives 3 Pathos Clamps + 2 Steel Essence + Eidolon Arcane.
             drops.push({
                 StoreItem: "/Lotus/StoreItems/Types/Gameplay/Duviri/Resource/DuviriDragonDropItem",
                 ItemCount: 3
             });
+            drops.push({
+                StoreItem: "/Lotus/StoreItems/Types/Items/MiscItems/SteelEssence",
+                ItemCount: 2
+            });
             rewardManifests = [
                 "/Lotus/Types/Game/MissionDecks/DuviriEncounterRewards/DuviriSteelPathStaticUndercroftResourceRewards"
             ];
-        } else if (RewardInfo.T == 15) {
-            rewardManifests = [
-                mission?.Tier == 1
-                    ? "/Lotus/Types/Game/MissionDecks/DuviriEncounterRewards/DuviriKullervoSteelPathRNGRewards"
-                    : "/Lotus/Types/Game/MissionDecks/DuviriEncounterRewards/DuviriKullervoNormalRNGRewards"
-            ];
-        } else if (RewardInfo.T == 17) {
+        } else if (duviriTier == eDuviriTier.MURMURINVASIONFINAL_REWARDS) {
             if (mission?.Tier == 1) {
                 logger.warn(`non-steel path duviri murmur tier used on steel path?!`);
-            }
-            if (config.worldState?.eightClaw) {
-                drops.push({
-                    StoreItem: "/Lotus/StoreItems/Types/Gameplay/DuviriMITW/Resources/DuviriMurmurItemEvent",
-                    ItemCount: 10
-                });
             }
             drops.push({
                 StoreItem: "/Lotus/StoreItems/Types/Gameplay/Duviri/Resource/DuviriDragonDropItem",
                 ItemCount: 10
             });
             rewardManifests = ["/Lotus/Types/Game/MissionDecks/DuviriEncounterRewards/DuviriMurmurFinalChestRewards"];
-        } else if (RewardInfo.T == 19) {
-            if (config.worldState?.eightClaw) {
-                drops.push({
-                    StoreItem: "/Lotus/StoreItems/Types/Gameplay/DuviriMITW/Resources/DuviriMurmurItemEvent",
-                    ItemCount: 15
-                });
-            }
+        } else if (duviriTier == eDuviriTier.STEELMURMURINVASIONFINAL_REWARDS) {
             drops.push({
                 StoreItem: "/Lotus/StoreItems/Types/Gameplay/Duviri/Resource/DuviriDragonDropItem",
                 ItemCount: 15
@@ -2575,18 +2573,24 @@ async function getRandomMissionDrops(
             rewardManifests = [
                 "/Lotus/Types/Game/MissionDecks/DuviriEncounterRewards/DuviriMurmurFinalSteelChestRewards"
             ];
-        } else if (
-            RewardInfo.T == 70 ||
-            RewardInfo.T == 6 // https://onlyg.it/OpenWF/SpaceNinjaServer/issues/2526
-        ) {
-            // Orowyrm chest, gives 10 Pathos Clamps, or 15 on Steel Path.
+        } else if (duviriTier == eDuviriTier.DRAGON || duviriTier == eDuviriTier.STEELDRAGON) {
+            // Orowyrm chest, gives 10 Pathos Clamps, or 15 + 5 Steel Essence on Steel Path.
             drops.push({
                 StoreItem: "/Lotus/StoreItems/Types/Gameplay/Duviri/Resource/DuviriDragonDropItem",
-                ItemCount: mission?.Tier == 1 ? 15 : 10
+                ItemCount: duviriTier == eDuviriTier.STEELDRAGON ? 15 : 10
             });
+            if (duviriTier == eDuviriTier.STEELDRAGON) {
+                drops.push({
+                    StoreItem: "/Lotus/StoreItems/Types/Items/MiscItems/SteelEssence",
+                    ItemCount: 5
+                });
+            }
             rewardManifests = [];
         } else {
             rewardManifests = region.rewardManifests;
+        }
+        if (duviriBonusTier in duviriBonusRewards) {
+            rewardManifests = [...rewardManifests, duviriBonusRewards[duviriBonusTier]];
         }
 
         let rotations: number[] = [];

@@ -1728,6 +1728,66 @@ const supplementalMissionDecks: Record<string, TMissionDeck> = {
                 itemCount: 1
             }
         ]
+    ],
+    "/Lotus/Types/Game/MissionDecks/DuviriEncounterRewards/DuviriMurmurEventResourceRewards": [
+        [
+            {
+                type: "/Lotus/StoreItems/Types/Gameplay/DuviriMITW/Resources/DuviriMurmurItemEvent",
+                itemCount: 18,
+                probability: 0.195
+            },
+            {
+                type: "/Lotus/StoreItems/Types/Gameplay/DuviriMITW/Resources/DuviriMurmurItemEvent",
+                itemCount: 19,
+                probability: 0.195
+            },
+            {
+                type: "/Lotus/StoreItems/Types/Gameplay/DuviriMITW/Resources/DuviriMurmurItemEvent",
+                itemCount: 20,
+                probability: 0.22
+            },
+            {
+                type: "/Lotus/StoreItems/Types/Gameplay/DuviriMITW/Resources/DuviriMurmurItemEvent",
+                itemCount: 21,
+                probability: 0.195
+            },
+            {
+                type: "/Lotus/StoreItems/Types/Gameplay/DuviriMITW/Resources/DuviriMurmurItemEvent",
+                itemCount: 22,
+                probability: 0.195
+            }
+        ],
+        []
+    ],
+    "/Lotus/Types/Game/MissionDecks/DuviriEncounterRewards/DuviriMurmurEventSteelResourceRewards": [
+        [
+            {
+                type: "/Lotus/StoreItems/Types/Gameplay/DuviriMITW/Resources/DuviriMurmurItemEvent",
+                itemCount: 22,
+                probability: 0.195
+            },
+            {
+                type: "/Lotus/StoreItems/Types/Gameplay/DuviriMITW/Resources/DuviriMurmurItemEvent",
+                itemCount: 23,
+                probability: 0.195
+            },
+            {
+                type: "/Lotus/StoreItems/Types/Gameplay/DuviriMITW/Resources/DuviriMurmurItemEvent",
+                itemCount: 24,
+                probability: 0.22
+            },
+            {
+                type: "/Lotus/StoreItems/Types/Gameplay/DuviriMITW/Resources/DuviriMurmurItemEvent",
+                itemCount: 25,
+                probability: 0.195
+            },
+            {
+                type: "/Lotus/StoreItems/Types/Gameplay/DuviriMITW/Resources/DuviriMurmurItemEvent",
+                itemCount: 26,
+                probability: 0.195
+            }
+        ],
+        []
     ]
 };
 
