@@ -425,6 +425,7 @@ dict = {
     worldState_operationAtramentumProgressOverride: `行动代号:墨痕 进度`,
     worldState_qtccAlerts: `癌症征服任务警报`,
     worldState_destiny2TributeAlert: `致敬命运2警报`,
+    worldState_designCouncilChallenge1: `[UNTRANSLATED] Design Council Challenge Alert #1`,
     worldState_evilBaroStage: `邪恶Baro`,
     worldState_evilBaroYear: `[UNTRANSLATED] Evil Baro Year`,
     worldState_baroRelayOverride: `Baro 中继站覆盖`,

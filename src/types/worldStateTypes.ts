@@ -131,6 +131,9 @@ export interface IAlertMissionInfo {
     questReq?: string;
     vipAgent?: string;
     leadersAlwaysAllowed?: true;
+    fxLayer?: string;
+    eomBoss?: string;
+    exclusiveWeapon?: string;
     goalTag?: string;
     levelAuras?: string[];
     icon?: string;

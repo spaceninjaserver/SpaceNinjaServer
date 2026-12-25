@@ -291,6 +291,35 @@ export const configAlerts = {
         Tag: "LotusGift",
         ForceUnlock: true,
         minBuildVersion: gameToBuildVersionInt["43.0.0"]
+    },
+    designCouncilChallenge1: {
+        _id: { $oid: "590389d7309d630864150bdc" },
+        Activation: { $date: { $numberLong: "1493406000000" } },
+        Expiry: { $date: { $numberLong: "2000000000000" } },
+        MissionInfo: {
+            location: "SolNode131",
+            missionType: "MT_DEFENSE",
+            faction: "FC_INFESTATION",
+            difficulty: 1,
+            missionReward: {
+                credits: 50000,
+                items: ["/Lotus/StoreItems/Types/Recipes/Components/OrokinCatalystBlueprint"]
+            },
+            levelOverride: "/Lotus/Levels/Proc/Grineer/GrineerShipyardsDefense",
+            enemySpec: "/Lotus/Types/Game/EnemySpecs/InfestedDefenseB",
+            customAdvancedSpawners: ["/Lotus/Types/Enemies/AdvancedSpawners/GrineerWorkerSpawner"],
+            minEnemyLevel: 90,
+            maxEnemyLevel: 120,
+            maxRotations: 2,
+            descText: "/Lotus/Language/Alerts/CouncilChallengeDesc",
+            fxLayer: "LightningStorm",
+            leadersAlwaysAllowed: true,
+            eomBoss: "/Lotus/Types/Enemies/Infested/AiWeek/Quadrupeds/Juggernaut",
+            exclusiveWeapon: "/Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon"
+        },
+        Tag: "CouncilChallenge",
+        ForceUnlock: true,
+        minBuildVersion: gameToBuildVersionInt["20.4.0"]
     }
 } as const satisfies Record<string, TConfigAlert>;
 

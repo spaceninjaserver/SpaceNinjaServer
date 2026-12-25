@@ -425,6 +425,7 @@ dict = {
     worldState_operationAtramentumProgressOverride: `Operation: Atramentum-Fortschritt`,
     worldState_qtccAlerts: `Quest zum Kampf gegen Krebs-Alarmierungen`,
     worldState_destiny2TributeAlert: `Destiny 2 Tribut-Alarmierung`,
+    worldState_designCouncilChallenge1: `[UNTRANSLATED] Design Council Challenge Alert #1`,
     worldState_evilBaroStage: `Böser Baro`,
     worldState_evilBaroYear: `[UNTRANSLATED] Evil Baro Year`,
     worldState_baroRelayOverride: `Baro Relais-Überschreibung`,
