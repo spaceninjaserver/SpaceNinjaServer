@@ -885,6 +885,7 @@ single.on("route_load", function (event) {
 
 function loc(tag) {
     return ((window.dict ?? {})[tag] ?? tag)
+        .replace("[UNTRANSLATED]", "[EN]")
         .replaceAll("|DISPLAYNAME|", document.querySelector(".displayname").textContent)
         .replaceAll("|EMAIL|", localStorage.getItem("email"));
 }
@@ -898,7 +899,7 @@ function locNotes(elm) {
 
 function updateLocElements() {
     document.querySelectorAll("[data-loc]").forEach(elm => {
-        elm.innerHTML = loc(elm.getAttribute("data-loc"));
+        elm.innerHTML = loc(elm.getAttribute("data-loc")).replace("[EN]", '<abbr title="UNTRANSLATED">[EN]</abbr>');
     });
     document.querySelectorAll("[data-loc-placeholder]").forEach(elm => {
         elm.placeholder = loc(elm.getAttribute("data-loc-placeholder"));
