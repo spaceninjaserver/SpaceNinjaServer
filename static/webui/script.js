@@ -269,7 +269,11 @@ function addConfigNote(label, note) {
         return;
     }
     const abbr = document.createElement("abbr");
-    applyLocAttrs(abbr, note);
+    abbr.setAttribute("data-loc-notes", JSON.stringify(note));
+    applyLocAttrs(
+        abbr,
+        note.find(x => "data-loc-inc" in x)
+    );
     abbr.innerHTML = icons.note;
     label.after(" ", abbr);
 }
@@ -885,10 +889,11 @@ function loc(tag) {
         .replaceAll("|EMAIL|", localStorage.getItem("email"));
 }
 
-function locTitle(elm) {
-    const text = loc(elm.getAttribute("data-loc-title"));
-    const val = elm.getAttribute("data-loc-title-replace");
-    return val === null ? text : text.replace("|VAL|", val);
+function locNotes(elm) {
+    return JSON.parse(elm.getAttribute("data-loc-notes"))
+        .filter(note => "data-loc-title" in note)
+        .map(note => loc(note["data-loc-title"]).replace("|VAL|", note["data-loc-title-replace"]))
+        .join(". ");
 }
 
 function updateLocElements() {
@@ -899,7 +904,10 @@ function updateLocElements() {
         elm.placeholder = loc(elm.getAttribute("data-loc-placeholder"));
     });
     document.querySelectorAll("[data-loc-title]").forEach(elm => {
-        elm.title = locTitle(elm);
+        elm.title = loc(elm.getAttribute("data-loc-title"));
+    });
+    document.querySelectorAll("[data-loc-notes]").forEach(elm => {
+        elm.title = locNotes(elm);
     });
     $(".inventory-update-note").text(
         loc(window.have_game_ws ? "general_inventoryUpdateNoteGameWs" : "general_inventoryUpdateNote")
@@ -932,7 +940,8 @@ function updateLocElements() {
                 })
                 .join(", ");
             const incText = `${loc("worldState_incompatibleWith")} ${incWith}`;
-            elm.title = elm.hasAttribute("data-loc-title") ? `${locTitle(elm)}\n\n${incText}` : incText;
+            const notes = locNotes(elm);
+            elm.title = notes ? `${notes}\n\n${incText}` : incText;
         });
         document.querySelectorAll("[data-loc-replace]").forEach(elm => {
             elm.innerHTML = elm.innerHTML

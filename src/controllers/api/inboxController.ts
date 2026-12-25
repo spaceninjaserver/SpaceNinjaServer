@@ -138,7 +138,8 @@ const createNewEventMessages = async (account: TAccountDocument, buildVersion: n
             msg: "/Lotus/Language/Items/EventDoubleCreditsDesc",
             icon: "/Lotus/Interface/Icons/Npcs/Lotus_d.png",
             startDate: new Date(),
-            CrossPlatform: true
+            CrossPlatform: true,
+            minBuildVersion: gameToBuildVersionInt["10.3.3"]
         });
     }
     if (config.worldState?.affinityBoostMultiplier && claimEventMessage(account, "affinityBoost")) {
@@ -149,7 +150,8 @@ const createNewEventMessages = async (account: TAccountDocument, buildVersion: n
             msg: "/Lotus/Language/Items/EventDoubleAffinityDesc",
             icon: "/Lotus/Interface/Icons/Npcs/Lotus_d.png",
             startDate: new Date(),
-            CrossPlatform: true
+            CrossPlatform: true,
+            minBuildVersion: gameToBuildVersionInt["10.3.3"]
         });
     }
     if (config.worldState?.resourceBoostMultiplier && claimEventMessage(account, "resourceBoost")) {
@@ -160,7 +162,8 @@ const createNewEventMessages = async (account: TAccountDocument, buildVersion: n
             msg: "/Lotus/Language/Items/EventDoubleResourceDesc",
             icon: "/Lotus/Interface/Icons/Npcs/Lotus_d.png",
             startDate: new Date(),
-            CrossPlatform: true
+            CrossPlatform: true,
+            minBuildVersion: gameToBuildVersionInt["21.0.0"]
         });
     }
     if (config.worldState?.galleonOfGhouls && claimEventMessage(account, "galleonOfGhouls")) {

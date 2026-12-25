@@ -5,6 +5,7 @@ dict = {
     general_setButton: `Set`,
     general_none: `None`,
     general_enabledFromVersion: `Enabled from version |VAL|`,
+    general_worksFromVersion: `Works from version |VAL|`,
     general_enabledForAllVersions: `Enabled for all versions`,
     general_disabledForAllVersions: `Disabled for all versions`,
     general_bulkActions: `Bulk Actions`,

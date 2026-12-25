@@ -6,6 +6,7 @@ dict = {
     general_setButton: `设置`,
     general_none: `无`,
     general_enabledFromVersion: `[UNTRANSLATED] Enabled from version |VAL|`,
+    general_worksFromVersion: `[UNTRANSLATED] Works from version |VAL|`,
     general_enabledForAllVersions: `[UNTRANSLATED] Enabled for all versions`,
     general_disabledForAllVersions: `[UNTRANSLATED] Disabled for all versions`,
     general_bulkActions: `批量操作`,

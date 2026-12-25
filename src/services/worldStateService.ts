@@ -4400,7 +4400,10 @@ export const getWorldState = (
             _id: toOid2("5b23106f283a555109666672", buildVersion),
             Activation: toMongoDate2(1740164400000, buildVersion),
             ExpiryDate: toMongoDate2(2000000000000, buildVersion),
-            UpgradeType: "GAMEPLAY_MONEY_REWARD_AMOUNT",
+            UpgradeType:
+                buildVersion < gameToBuildVersionInt["15.14.1"]
+                    ? "GAMEPLAY_MONEY_PICKUP_AMOUNT"
+                    : "GAMEPLAY_MONEY_REWARD_AMOUNT",
             OperationType: "MULTIPLY",
             Value: config.worldState.creditBoostMultiplier,
             LocalizeTag: "",

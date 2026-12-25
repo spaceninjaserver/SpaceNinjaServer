@@ -46,10 +46,14 @@ function toDisableAttrs(value: number): TWebuiLoc {
     return { "data-loc-title": "general_toDisable", "data-loc-title-replace": String(value) };
 }
 
+function fromVersionAttrs(version: string): TWebuiLoc {
+    return { "data-loc-title": "general_worksFromVersion", "data-loc-title-replace": version };
+}
+
 type TServerCheat = {
     key: string;
     label?: TWebuiLoc; // defaults to "worldState_<option name>"
-    note?: TWebuiLoc; // shown as a (!) icon after the label, its text is shown as a tooltip on hover
+    note?: TWebuiLoc[]; // shown as a (!) icon after the label, combined text is shown as a tooltip on hover
     sameRow?: true; // shown in the same row as the previous option
     sameGroup?: true; // toggle shown in the same wrapping row as the previous one
     groupLabel?: TWebuiLoc; // heading of the group that this option starts
@@ -285,24 +289,24 @@ const serverCheats = {
                 key: "worldState.creditBoostMultiplier",
                 type: "int",
                 ...worldStateNumberOptions.creditBoostMultiplier,
-                note: toDisableAttrs(0)
+                note: [fromVersionAttrs("9.5"), toDisableAttrs(0)]
             },
             {
                 key: "worldState.affinityBoostMultiplier",
                 type: "int",
                 ...worldStateNumberOptions.affinityBoostMultiplier,
-                note: toDisableAttrs(0)
+                note: [fromVersionAttrs("9.5"), toDisableAttrs(0)]
             },
             {
                 key: "worldState.resourceBoostMultiplier",
                 type: "int",
                 ...worldStateNumberOptions.resourceBoostMultiplier,
-                note: toDisableAttrs(0)
+                note: [fromVersionAttrs("10.8"), toDisableAttrs(0)]
             },
             {
                 key: "worldState.resourceBoostAffectsAllPickups",
                 type: "boolean",
-                note: descAttrs("worldState_resourceBoostAffectsAllPickupsDesc"),
+                note: [descAttrs("worldState_resourceBoostAffectsAllPickupsDesc")],
                 sameRow: true
             }
         ]
@@ -392,13 +396,13 @@ const serverCheats = {
                 key: "worldState.invasionSimulatedHours",
                 type: "int",
                 ...worldStateNumberOptions.invasionSimulatedHours,
-                note: toDisableAttrs(0)
+                note: [toDisableAttrs(0)]
             },
             {
                 key: "worldState.invasionSpreadHours",
                 type: "int",
                 ...worldStateNumberOptions.invasionSpreadHours,
-                note: toDisableAttrs(0)
+                note: [toDisableAttrs(0)]
             },
             {
                 key: "worldState.invasionRestHoursOverride",
@@ -726,7 +730,7 @@ const serverCheats = {
                 key: "worldState.communitySynthesisTarget",
                 type: "int",
                 ...worldStateNumberOptions.communitySynthesisTarget,
-                note: toDisableAttrs(0)
+                note: [toDisableAttrs(0)]
             },
             {
                 key: "worldState.communitySynthesisProgress",
@@ -853,7 +857,7 @@ const toWebuiCheats = (): Record<string, IWebuiServerCheatCard> => {
                         const other = cheatsByKey.get(key);
                         return other ? getCheatLabelKey(other) : key;
                     });
-                    return { ...cheat, note: { ...cheat.note, "data-loc-inc": labelKeys.join("|") } };
+                    return { ...cheat, note: [...(cheat.note ?? []), { "data-loc-inc": labelKeys.join("|") }] };
                 })
             }
         ])
