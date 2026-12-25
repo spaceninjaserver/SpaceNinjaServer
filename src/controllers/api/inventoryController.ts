@@ -1,5 +1,5 @@
 import type { Request, RequestHandler } from "express";
-import { getAccountForRequest, getBuildVersion } from "../../services/loginService.ts";
+import { getAccountBuildVersion, getAccountForRequest, getBuildVersion } from "../../services/loginService.ts";
 import type { TInventoryDatabaseDocument } from "../../models/inventoryModels/inventoryModel.ts";
 import { config, shouldDoServerQol } from "../../services/configService.ts";
 import { allDailyAffiliationKeys } from "../../helpers/dailyAffiliationHelpers.ts";
@@ -21,12 +21,10 @@ import {
     loadoutKeysLegacy
 } from "../../types/inventoryTypes/inventoryTypes.ts";
 import type { IPolarity } from "../../types/inventoryTypes/commonInventoryTypes.ts";
-import type { ICountedItem } from "warframe-public-export-plus";
 import { ExportArcanes, ExportResources, ExportWarframes, ExportWeapons } from "warframe-public-export-plus";
 import { applyCheatsToInfestedFoundry, handleSubsumeCompletion } from "../../services/infestedFoundryService.ts";
 import {
     addEmailItem,
-    addItem,
     addMiscItems,
     addMods,
     checkCalendarAutoAdvance,
@@ -73,8 +71,9 @@ import { unixTimesInMs } from "../../constants/timeConstants.ts";
 import { DailyDeal } from "../../models/worldStateModel.ts";
 import { eEquipmentFeatures } from "../../types/equipmentTypes.ts";
 import { generateRewardSeed } from "../../services/rngService.ts";
-import { getCalendarSeason, getInvasionByOid, getWorldStateTime } from "../../services/worldStateService.ts";
-import { createMessage, getInboxFilter } from "../../services/inboxService.ts";
+import { getCalendarSeason, getWorldStateTime } from "../../services/worldStateService.ts";
+import { payCompletedInvasions } from "../../services/invasionService.ts";
+import { getInboxFilter } from "../../services/inboxService.ts";
 import gameToBuildVersionInt from "../../constants/gameToBuildVersionInt.ts";
 import { PendingTrade } from "../../models/tradingModel.ts";
 import { exportTrade } from "../../services/tradingService.ts";
@@ -113,10 +112,8 @@ export const inventoryController: RequestHandler = async (request, response) => 
             const daysPassed = today - lastLoginDay;
 
             const petStatsDecay =
-                !shouldDoServerQol(
-                    "noPetStatDecay",
-                    account.BuildLabel ? buildVersionToInt(account.BuildLabel) : buildVersion
-                ) && inventory.KubrowPets.some(x => x.Details.Integrity !== undefined);
+                !shouldDoServerQol("noPetStatDecay", getAccountBuildVersion(account)) &&
+                inventory.KubrowPets.some(x => x.Details.Integrity !== undefined);
             const integrityDecays =
                 petStatsDecay &&
                 !(await getPersonalRooms(account._id.toString(), "Ship.Features")).Ship.Features.includes(
@@ -287,66 +284,7 @@ export const inventoryController: RequestHandler = async (request, response) => 
         //await inventory.save();
     }
 
-    for (let i = 0; i != inventory.QualifyingInvasions.length; ) {
-        const qi = inventory.QualifyingInvasions[i];
-        let completion = qi.Completion;
-        if (!completion) {
-            const invasion = await getInvasionByOid(qi.invasionId.toString());
-            if (!invasion) {
-                logger.debug(`removing QualifyingInvasions entry for unknown invasion: ${qi.invasionId.toString()}`);
-                inventory.QualifyingInvasions.splice(i, 1);
-                continue;
-            }
-            if (invasion.Completed) {
-                completion = {
-                    Faction: invasion.Faction,
-                    DefenderFaction: invasion.DefenderFaction,
-                    AttackerReward: [...(invasion.AttackerReward.countedItems ?? [])],
-                    DefenderReward: [...(invasion.DefenderReward.countedItems ?? [])]
-                };
-            }
-        }
-        if (completion) {
-            let factionSidedWith: string | undefined;
-            let battlePay: readonly ICountedItem[] | undefined;
-            if (qi.Delta >= 3) {
-                factionSidedWith = completion.Faction;
-                battlePay = completion.AttackerReward;
-            } else if (qi.Delta <= -3) {
-                factionSidedWith = completion.DefenderFaction;
-                battlePay = completion.DefenderReward;
-            }
-            if (factionSidedWith && battlePay?.length) {
-                logger.debug(`invasion pay from ${factionSidedWith}`, { battlePay });
-                // Decoupling rewards from the inbox message because it may delete itself without being read
-                for (const item of battlePay) {
-                    await addItem(inventory, item.ItemType, item.ItemCount);
-                }
-                await createMessage(account._id, [
-                    {
-                        sndr:
-                            factionSidedWith == "FC_GRINEER"
-                                ? "/Lotus/Language/Menu/GrineerInvasionLeader"
-                                : "/Lotus/Language/Menu/CorpusInvasionLeader",
-                        msg: `/Lotus/Language/G1Quests/${factionSidedWith}_InvasionThankyouMessageBody`,
-                        sub: `/Lotus/Language/G1Quests/${factionSidedWith}_InvasionThankyouMessageSubject`,
-                        countedAtt: battlePay,
-                        attVisualOnly: true,
-                        icon:
-                            factionSidedWith == "FC_GRINEER"
-                                ? "/Lotus/Interface/Icons/Npcs/EliteRifleLancerAvatar.png" // Source: https://www.reddit.com/r/Warframe/comments/1aj4usx/battle_pay_worth_10_plat/, https://www.youtube.com/watch?v=XhNZ6ai6BOY
-                                : "/Lotus/Interface/Icons/Npcs/CrewmanNormal.png", // My best source for this is https://www.youtube.com/watch?v=rxrCCFm73XE around 1:37
-                        // TOVERIFY: highPriority?
-                        endDate: new Date(Date.now() + 86400_000) // TOVERIFY: This type of inbox message seems to automatically delete itself. We'll just delete it after 24 hours, but it's not clear if this is correct.
-                    }
-                ]);
-            }
-            logger.debug(`removing QualifyingInvasions entry for completed invasion: ${qi.invasionId.toString()}`);
-            inventory.QualifyingInvasions.splice(i, 1);
-            continue;
-        }
-        ++i;
-    }
+    await payCompletedInvasions(getAccountBuildVersion(account), inventory);
 
     {
         const now = Date.now();
@@ -379,7 +317,7 @@ export const inventoryController: RequestHandler = async (request, response) => 
             pet.Details.InteractionBonusCap ??= 3;
         }
     }
-    migratePetSlots(inventory, account.BuildLabel ? buildVersionToInt(account.BuildLabel) : buildVersion);
+    migratePetSlots(inventory, getAccountBuildVersion(account));
     await handleTauMemories(inventory);
     await handleProgressEmails(inventory);
     await handleTauEmails(inventory);
@@ -1039,6 +977,10 @@ export const getInventoryResponse = async (
     }
     toLegacyDate(inventoryResponse.TrainingDate);
     toLegacyDate(inventoryResponse.NextRefill!);
+
+    for (const qi of inventoryResponse.QualifyingInvasions) {
+        toLegacyOid(qi._id);
+    }
 
     if (inventoryResponse.PersonalGoalProgress) {
         for (const progress of inventoryResponse.PersonalGoalProgress) {

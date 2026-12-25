@@ -5,6 +5,7 @@ import type { IFusionTreasure } from "../types/inventoryTypes/inventoryTypes.ts"
 import type { TInventoryDatabaseDocument } from "../models/inventoryModels/inventoryModel.ts";
 import type { IColor } from "../types/inventoryTypes/commonInventoryTypes.ts";
 import gameToBuildVersionInt from "../constants/gameToBuildVersionInt.ts";
+import { EPOCH } from "../constants/timeConstants.ts";
 import { buildVersionToInt } from "./versionHelper.ts";
 
 // TODO: Move to versionHelper?
@@ -67,6 +68,10 @@ export const toLegacyDate = (date: IMongoDateWithLegacySupport): void => {
         (date as { sec?: number }).sec = Math.floor(ms / 1000);
         (date as { usec?: number }).usec = (ms % 1000) * 1000;
     }
+};
+
+export const idToDay = (id: string): number => {
+    return Math.trunc((parseInt(id.substring(0, 8), 16) * 1000 - EPOCH) / 86400_000);
 };
 
 export const fromOid = (oid: IOidWithLegacySupport): string => {

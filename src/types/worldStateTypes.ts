@@ -398,7 +398,8 @@ export interface IConstructionEventDatabase {
     Destroyed?: boolean;
 }
 
-interface IInvasionMissionInfo {
+// Before U19, this was a full mission info.
+export interface IInvasionMissionInfo extends Partial<Omit<IAlertMissionInfo, "faction">> {
     seed: number;
     faction: string;
 }

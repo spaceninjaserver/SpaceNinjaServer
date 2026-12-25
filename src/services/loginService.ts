@@ -178,6 +178,11 @@ export const getBuildVersion = (req: Request, account: Pick<TAccountDocument, "B
     }
 };
 
+// Unlike getBuildVersion, this is the version the player last used even if the WebUI is requesting this.
+export const getAccountBuildVersion = (account: Pick<TAccountDocument, "BuildLabel">): number => {
+    return account.BuildLabel ? buildVersionToInt(account.BuildLabel) : BV_LATEST;
+};
+
 export const isAdministrator = (account: Pick<TAccountDocument, "DisplayName">): boolean => {
     return (config.administratorNames?.indexOf(account.DisplayName) ?? -1) != -1;
 };

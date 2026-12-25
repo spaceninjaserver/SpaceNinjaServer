@@ -1,9 +1,7 @@
 import type { RequestHandler } from "express";
-import { getAccountForRequest, hasPermission } from "../../services/loginService.ts";
+import { getAccountBuildVersion, getAccountForRequest, hasPermission } from "../../services/loginService.ts";
 import { getInventory } from "../../services/inventoryService.ts";
 import { getSyndicate } from "../../services/itemDataService.ts";
-import { buildVersionToInt } from "../../helpers/versionHelper.ts";
-import { BV_LATEST } from "../../constants/gameVersions.ts";
 import { getTitleBounds } from "../../helpers/syndicateStandingHelper.ts";
 import { broadcastInventoryUpdate } from "../../services/wsService.ts";
 
@@ -15,7 +13,7 @@ export const setSyndicateStandingController: RequestHandler = async (req, res) =
     }
     const request = req.body as ISetSyndicateStandingRequest;
     const inventory = await getInventory(account._id, "Affiliations");
-    const buildVersion = account.BuildLabel ? buildVersionToInt(account.BuildLabel) : BV_LATEST;
+    const buildVersion = getAccountBuildVersion(account);
     const meta = await getSyndicate(request.Tag, buildVersion);
     let syndicate = inventory.Affiliations.find(x => x.Tag == request.Tag);
     const bounds = meta ? getTitleBounds(meta, syndicate?.Title ?? 0) : undefined;

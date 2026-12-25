@@ -101,6 +101,7 @@ import { hubBlessingController } from "../controllers/api/hubBlessingController.
 import { iceBladeChallengeController } from "../controllers/api/iceBladeChallengeController.ts";
 import { inboxController } from "../controllers/api/inboxController.ts";
 import { infestedFoundryController } from "../controllers/api/infestedFoundryController.ts";
+import { invasionsController } from "../controllers/api/invasionsController.ts";
 import { inventoryController } from "../controllers/api/inventoryController.ts";
 import { inventorySlotsController } from "../controllers/api/inventorySlotsController.ts";
 import { joinSessionGetController, joinSessionPostController } from "../controllers/api/joinSessionController.ts";
@@ -368,6 +369,7 @@ apiRouter.post("/iceBladeChallenge.php", iceBladeChallengeController);
 apiRouter.post("/inbox.php", inboxController); // from ~U15, don't know when they changed it to GET
 apiRouter.post("/infestedFoundry.php", infestedFoundryController);
 apiRouter.post("/instantCompleteRecipe.php", claimCompletedRecipeController); // U8
+apiRouter.post("/invasions.php", invasionsController); // U20 and below
 apiRouter.post("/inventory.php", inventoryController); // used by companion app
 apiRouter.post("/inventorySlots.php", inventorySlotsController);
 apiRouter.post("/joinSession.php", joinSessionPostController);

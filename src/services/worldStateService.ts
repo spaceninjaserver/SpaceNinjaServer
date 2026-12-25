@@ -12,9 +12,6 @@ import sortieTilesets from "../../static/fixed_responses/worldState/sortieTilese
 import sortieTilesetMissions from "../../static/fixed_responses/worldState/sortieTilesetMissions.json" with { type: "json" };
 import syndicateMissions from "../../static/fixed_responses/worldState/syndicateMissions.json" with { type: "json" };
 import darvoDeals from "../constants/darvoDeals.ts";
-import invasionNodes from "../../static/fixed_responses/worldState/invasionNodes.json" with { type: "json" };
-import infestationOnlyInvasionNodes from "../../static/fixed_responses/worldState/infestationOnlyInvasionNodes.json" with { type: "json" };
-import invasionRewards from "../../static/fixed_responses/worldState/invasionRewards.json" with { type: "json" };
 import pvpChallenges from "../../static/fixed_responses/worldState/pvpChallenges.json" with { type: "json" };
 import { EPOCH, KAHL_EPOCH, unixTimesInMs } from "../constants/timeConstants.ts";
 import { applyFeaturedGuildLimits } from "../helpers/featuredGuildHelper.ts";
@@ -24,7 +21,7 @@ import { anniversaryDefaultYear, anniversaryEvents } from "../constants/annivers
 import { constructionEventRelays } from "../constants/constructionEvents.ts";
 import { duviriMoods } from "../constants/duviri.ts";
 import { getRandomElement, getRandomInt, sequentiallyUniqueRandomElement, SRng } from "./rngService.ts";
-import type { IMissionReward, IRegion, ITilesetMission, TFaction, TMissionType } from "warframe-public-export-plus";
+import type { IRegion, ITilesetMission, TFaction, TMissionType } from "warframe-public-export-plus";
 import { ExportRegions, ExportTilesets, ExportRecipes } from "warframe-public-export-plus";
 import type {
     ICalendarDay,
@@ -32,7 +29,6 @@ import type {
     ICalendarSeason,
     IAlert,
     IGoal,
-    IInvasion,
     ILiteSortie,
     IPrimeVaultTrader,
     IPrimeVaultTraderOffer,
@@ -57,9 +53,8 @@ import type {
 import { toMongoDate, toMongoDate2, toOid, toOid2, fromMongoDate } from "../helpers/inventoryHelpers.ts";
 import { logger } from "../utils/logger.ts";
 import { sendWsBroadcastToGame } from "./wsService.ts";
-import { isValidObjectId, Types } from "mongoose";
-import type { ITypeCount } from "../types/commonTypes.ts";
-import type { IInvasionCompletion, IMissionDatabase } from "../types/inventoryTypes/inventoryTypes.ts";
+import { isValidObjectId } from "mongoose";
+import type { IMissionDatabase } from "../types/inventoryTypes/inventoryTypes.ts";
 import {
     ConstructionEvent,
     ConstructionProject,
@@ -69,11 +64,11 @@ import {
     Invasion
 } from "../models/worldStateModel.ts";
 import { toStoreItem, fromStoreItem, getRegions, getSyndicateSync } from "./itemDataService.ts";
+import { invasionToClient, updateInvasions } from "./invasionService.ts";
 import { factionToInt, getConquest, getMissionTypeForLegacyOverride } from "./conquestService.ts";
 import { getDescent } from "./descentService.ts";
 import { catBreadHash } from "../helpers/stringHelpers.ts";
 import { Guild } from "../models/guildModel.ts";
-import { Inventory } from "../models/inventoryModels/inventoryModel.ts";
 import { Account } from "../models/loginModel.ts";
 import { Inbox } from "../models/inboxModel.ts";
 import { goalEventMessagesByTag } from "./inboxService.ts";
@@ -1646,127 +1641,12 @@ const getAllVarziaManifests = (buildVersion: number): IPrimeVaultTraderOffer[] =
     ];
 };
 
-// Only kept so progress in legacy invasions still pays out
-const createLegacyInvasion = (day: number, idx: number, buildVersion: number): IInvasion => {
-    const id = day * 3 + idx;
-    const defender = (["FC_GRINEER", "FC_CORPUS", day % 2 ? "FC_GRINEER" : "FC_CORPUS"] as const)[idx];
-    const node = sequentiallyUniqueRandomElement(invasionNodes[defender], id, 5, 690175)!; // Can't repeat the other 2 on this day nor the last 3
-    const rng = new SRng(new SRng(id).randomInt(0, 1_000_000));
-    // Some nodes (Venus, Mars and the boss nodes) are only invaded by the Infested.
-    const isInfestationOutbreak = rng.randomInt(0, 1) == 0 || infestationOnlyInvasionNodes[defender].includes(node);
-    const attacker = isInfestationOutbreak ? "FC_INFESTATION" : defender == "FC_GRINEER" ? "FC_CORPUS" : "FC_GRINEER";
-    const startMs = EPOCH + day * 86400_000;
-    const oid =
-        ((startMs / 1000) & 0xffffffff).toString(16).padStart(8, "0") +
-        "fd148cb8" +
-        (idx & 0xffffffff).toString(16).padStart(8, "0");
-    const progress = (Date.now() - startMs) / 86400_000;
-    const countMultiplier = isInfestationOutbreak || rng.randomInt(0, 1) ? -1 : 1; // if defender is winning, count is negative
-    const fiftyPercent = rng.randomInt(1000, 29000); // introduce some 'yitter' for the percentages
-    const rewardFloat = rng.randomFloat();
-    // Chances are from https://wiki.warframe.com/w/Invasion#Chances: ~2% for the rare blueprints, ~76% for the resource, the rest for weapon parts.
-    const rewardTier = rewardFloat < 0.0201 ? "RARE" : rewardFloat < 0.7788 ? "COMMON" : "UNCOMMON";
-    const attackerReward: IMissionReward = {};
-    const defenderReward: IMissionReward = {};
-    if (isInfestationOutbreak) {
-        defenderReward.countedItems = [
-            rng.randomElement(invasionRewards[rng.randomInt(0, 1) ? "FC_INFESTATION" : defender][rewardTier])!
-        ];
-    } else {
-        attackerReward.countedItems = [rng.randomElement(invasionRewards[attacker][rewardTier])!];
-        defenderReward.countedItems = [rng.randomElement(invasionRewards[defender][rewardTier])!];
-    }
-    return {
-        _id: toOid2(oid, buildVersion),
-        Faction: attacker,
-        DefenderFaction: defender,
-        Node: node,
-        Count: Math.round(
-            (progress < 0.5 ? progress * 2 * fiftyPercent : fiftyPercent + (30_000 - fiftyPercent) * (progress - 0.5)) *
-                countMultiplier
-        ),
-        Goal: 30000, // Value seems to range from 30000 to 98000 in intervals of 1000. Higher values are increasingly rare. I don't think this is relevant for the frontend besides dividing count by it.
-        LocTag: isInfestationOutbreak
-            ? ExportRegions[node].missionType == "MT_ASSASSINATION"
-                ? "/Lotus/Language/Menu/InfestedInvasionBoss"
-                : "/Lotus/Language/Menu/InfestedInvasionGeneric"
-            : attacker == "FC_CORPUS"
-              ? "/Lotus/Language/Menu/CorpusInvasionGeneric"
-              : "/Lotus/Language/Menu/GrineerInvasionGeneric",
-        Completed: startMs + 86400_000 < Date.now(), // Sorta unfaithful. Invasions on live are (at least in part) in fluenced by people completing them. And otherwise also probably not hardcoded to last 24 hours.
-        ChainID: { $oid: oid },
-        AttackerReward: attackerReward,
-        AttackerMissionInfo: {
-            seed: rng.randomInt(0, 1_000_000),
-            faction: defender
-        },
-        DefenderReward: defenderReward,
-        DefenderMissionInfo: {
-            seed: rng.randomInt(0, 1_000_000),
-            faction: attacker
-        },
-        Activation: toMongoDate2(startMs, buildVersion)
-    };
-};
-
-const allInvasionNodes = [...invasionNodes.FC_GRINEER, ...invasionNodes.FC_CORPUS];
-
-const isInfestationOnlyInvasionNode = (node: string): boolean =>
-    infestationOnlyInvasionNodes.FC_GRINEER.includes(node) || infestationOnlyInvasionNodes.FC_CORPUS.includes(node);
-
-const getAdjacentInvasionNodes = (node: string): string[] => {
-    const region = ExportRegions[node];
-    return Object.entries(ExportRegions)
-        .filter(
-            ([key, value]) =>
-                key != node &&
-                value.systemName == region.systemName &&
-                (region.nextNodes.includes(key) || value.nextNodes.includes(node))
-        )
-        .map(([key]) => key);
-};
-
-const maxInvasionOccupationMs = 24 * unixTimesInMs.hour;
-
-const invasionToClient = (invasion: IInvasionDatabase, buildVersion: number): IInvasion => {
-    const isInfestationOutbreak = invasion.Faction == "FC_INFESTATION";
-    // Client shows outbreak progress as 100% + Count/Goal, so Count must not be positive.
-    const count = Math.max(
-        Math.min(Math.trunc(invasion.Count), isInfestationOutbreak ? 0 : invasion.Goal),
-        -invasion.Goal
-    );
-    return {
-        _id: toOid2(invasion._id, buildVersion),
-        Faction: invasion.Faction,
-        DefenderFaction: invasion.DefenderFaction,
-        Node: invasion.Node,
-        Count: count,
-        Goal: invasion.Goal,
-        LocTag: isInfestationOutbreak
-            ? ExportRegions[invasion.Node].missionType == "MT_ASSASSINATION"
-                ? "/Lotus/Language/Menu/InfestedInvasionBoss"
-                : "/Lotus/Language/Menu/InfestedInvasionGeneric"
-            : invasion.Faction == "FC_CORPUS"
-              ? "/Lotus/Language/Menu/CorpusInvasionGeneric"
-              : "/Lotus/Language/Menu/GrineerInvasionGeneric",
-        Completed: !!invasion.CompletedAt,
-        ChainID: toOid2(invasion.ChainID ?? invasion._id, buildVersion),
-        AttackerReward: invasion.AttackerReward.length ? { countedItems: invasion.AttackerReward } : {},
-        AttackerMissionInfo: {
-            seed: invasion.AttackerSeed,
-            faction: invasion.DefenderFaction
-        },
-        DefenderReward: invasion.DefenderReward.length ? { countedItems: invasion.DefenderReward } : {},
-        DefenderMissionInfo: {
-            seed: invasion.DefenderSeed,
-            faction: invasion.Faction
-        },
-        Activation: toMongoDate2(invasion.Activation.getTime(), buildVersion)
-    };
-};
-
 // Winning attackers occupy the node with the enemy specs of one of their own nodes with the same mission type, e.g. Corpus on SolNode31 used SolNode126's.
-const createInvasionOccupation = (invasion: IInvasionDatabase, buildVersion: number): INodeOverride | undefined => {
+const createInvasionOccupation = (
+    invasion: IInvasionDatabase,
+    regions: Record<string, IRegion>,
+    buildVersion: number
+): INodeOverride | undefined => {
     if (!invasion.CompletedAt || invasion.Count <= 0 || invasion.Faction == "FC_INFESTATION") {
         return undefined;
     }
@@ -1777,8 +1657,8 @@ const createInvasionOccupation = (invasion: IInvasionDatabase, buildVersion: num
     if (expiry <= Date.now()) {
         return undefined;
     }
-    const missionType = ExportRegions[invasion.Node].missionType;
-    const candidates = Object.entries(ExportRegions).filter(
+    const missionType = regions[invasion.Node].missionType;
+    const candidates = Object.entries(regions).filter(
         ([key, region]) =>
             key.startsWith("SolNode") &&
             region.faction == invasion.Faction &&
@@ -1798,77 +1678,6 @@ const createInvasionOccupation = (invasion: IInvasionDatabase, buildVersion: num
         ExtraEnemySpec: specSource.extraEnemySpec,
         Expiry: toMongoDate2(expiry, buildVersion)
     };
-};
-
-const getInvasionCompletion = (invasion: IInvasionDatabase): IInvasionCompletion => ({
-    Faction: invasion.Faction,
-    DefenderFaction: invasion.DefenderFaction,
-    AttackerReward: invasion.AttackerReward,
-    DefenderReward: invasion.DefenderReward
-});
-
-const completeInvasions = async (): Promise<void> => {
-    for (const invasion of await Invasion.find({
-        CompletedAt: { $exists: false },
-        $expr: { $gte: [{ $abs: "$Count" }, "$Goal"] }
-    })) {
-        await Invasion.updateOne({ _id: invasion._id }, { $set: { CompletedAt: new Date() } });
-        await Inventory.updateMany(
-            { "QualifyingInvasions.invasionId": invasion._id },
-            { $set: { "QualifyingInvasions.$.Completion": getInvasionCompletion(invasion) } }
-        );
-    }
-};
-
-const startInvasion = async (node: string, attacker: string, chainId?: Types.ObjectId): Promise<void> => {
-    const defender = ExportRegions[node].faction as "FC_GRINEER" | "FC_CORPUS";
-    const rewardFloat = Math.random();
-    let attackerReward: ITypeCount | undefined;
-    let defenderReward: ITypeCount;
-    let isRare = false;
-    if (attacker == "FC_INFESTATION") {
-        // ~55% defender resource, ~18% Mutagen Mass, ~9% 2x Mutagen Mass, ~18% nav coordinate
-        defenderReward = getRandomElement(
-            rewardFloat < 0.547
-                ? invasionRewards[defender].COMMON
-                : invasionRewards.FC_INFESTATION[
-                      rewardFloat < 0.729 ? "COMMON" : rewardFloat < 0.823 ? "UNCOMMON" : "RARE"
-                  ]
-        )!;
-    } else {
-        // ~6% rare blueprint, ~51% resource, ~43% weapon part
-        isRare = rewardFloat < 0.061;
-        const rewardTier = isRare ? "RARE" : rewardFloat < 0.575 ? "COMMON" : "UNCOMMON";
-        attackerReward = getRandomElement(invasionRewards[attacker as "FC_GRINEER" | "FC_CORPUS"][rewardTier])!;
-        defenderReward = getRandomElement(invasionRewards[defender][rewardTier])!;
-    }
-    const goalScale =
-        ExportRegions[node].missionType == "MT_ASSASSINATION"
-            ? 1
-            : ((30 + getRandomInt(0, 20)) / 30) * (isRare ? 2 : 1); // 30000 on boss nodes, otherwise 30000-50000, doubled for rare rewards
-    const now = new Date();
-    const _id = new Types.ObjectId();
-    const spreadHours = config.worldState?.invasionSpreadHours ?? worldStateNumberOptions.invasionSpreadHours.default;
-    await Invasion.insertOne({
-        _id,
-        Node: node,
-        Faction: attacker,
-        DefenderFaction: defender,
-        Count: 0,
-        Goal: Math.round((config.worldState?.invasionGoal ?? worldStateNumberOptions.invasionGoal.default) * goalScale),
-        AttackerReward: attackerReward ? [attackerReward] : [],
-        DefenderReward: [defenderReward],
-        AttackerSeed: getRandomInt(0, 1_000_000),
-        DefenderSeed: getRandomInt(0, 1_000_000),
-        SimulatedSide: attacker == "FC_INFESTATION" || getRandomInt(0, 1) ? -1 : 1, // Nobody fights for the Infested
-        LastSimulated: now,
-        Activation: now,
-        ChainID: chainId ?? _id,
-        SpreadAt:
-            attacker == "FC_INFESTATION" && spreadHours
-                ? new Date(now.getTime() + spreadHours * (0.5 + Math.random()) * unixTimesInMs.hour) // 1-3 hours on live
-                : undefined
-    });
 };
 
 const updateConstructionProjects = async (now: number): Promise<void> => {
@@ -2120,186 +1929,6 @@ export const populateConstructionEvents = async (worldState: IWorldState): Promi
             });
         }
     }
-};
-
-const updateInvasions = async (): Promise<void> => {
-    const simulatedHours =
-        config.worldState?.invasionSimulatedHours ?? worldStateNumberOptions.invasionSimulatedHours.default;
-    const restHours = config.worldState?.invasionRestHoursOverride;
-    const now = Date.now();
-
-    await updateConstructionProjects(now);
-
-    for (const invasion of await Invasion.find({ CompletedAt: { $exists: false } })) {
-        // Simulate the rest of the playerbase. On live, Grineer/Corpus invasions take ~36 hours, outbreaks ~10 hours and Phorid ~27 hours.
-        const simulatedMs =
-            simulatedHours *
-            unixTimesInMs.hour *
-            (invasion.Faction != "FC_INFESTATION"
-                ? 1
-                : ExportRegions[invasion.Node].missionType == "MT_ASSASSINATION"
-                  ? 0.75
-                  : 0.28);
-        const elapsed = now - invasion.LastSimulated.getTime();
-        const missions = simulatedMs ? (invasion.Goal * elapsed) / simulatedMs : 0;
-        await Invasion.updateOne(
-            { _id: invasion._id },
-            { $inc: { Count: invasion.SimulatedSide * missions }, $set: { LastSimulated: new Date(now) } }
-        );
-    }
-    await completeInvasions();
-
-    const recent = await Invasion.find({
-        $or: [{ CompletedAt: { $exists: false } }, { CompletedAt: { $gt: new Date(now - 4 * unixTimesInMs.day) } }]
-    });
-    const active = recent.filter(x => !x.CompletedAt);
-    const busyNodes = new Set(
-        recent.filter(x => !x.CompletedAt || x.CompletedAt.getTime() + maxInvasionOccupationMs > now).map(x => x.Node)
-    );
-    // Only one front per planet
-    const invadedPlanets = new Set(active.map(x => ExportRegions[x.Node].systemName));
-
-    for (const invasion of recent) {
-        if (invasion.CompletedAt && !invasion.FollowedUp) {
-            // Grineer/Corpus attackers that won move on to an adjacent node.
-            if (invasion.Count > 0 && invasion.Faction != "FC_INFESTATION") {
-                const node = getRandomElement(
-                    getAdjacentInvasionNodes(invasion.Node).filter(
-                        x =>
-                            allInvasionNodes.includes(x) &&
-                            ExportRegions[x].faction == invasion.DefenderFaction &&
-                            !isInfestationOnlyInvasionNode(x) &&
-                            !busyNodes.has(x)
-                    )
-                );
-                if (node) {
-                    await startInvasion(node, invasion.Faction, invasion.ChainID ?? invasion._id);
-                    busyNodes.add(node);
-                    invadedPlanets.add(ExportRegions[node].systemName);
-                }
-            }
-            if (invasion.Faction != "FC_INFESTATION") {
-                await ConstructionProject.updateOne(
-                    { Faction: invasion.Count > 0 ? invasion.Faction : invasion.DefenderFaction },
-                    {
-                        $inc: {
-                            Pct:
-                                config.worldState?.constructionPctPerWin ??
-                                worldStateNumberOptions.constructionPctPerWin.default
-                        }
-                    }
-                );
-            }
-            await Invasion.updateOne({ _id: invasion._id }, { $set: { FollowedUp: true } });
-        }
-    }
-
-    // Outbreaks spread to all adjacent nodes
-    for (const invasion of active) {
-        if (invasion.SpreadAt && invasion.SpreadAt.getTime() <= now) {
-            const chainId = invasion.ChainID ?? invasion._id;
-            const chainNodes = (await Invasion.find({ ChainID: chainId }, "Node")).map(x => x.Node);
-            for (const node of getAdjacentInvasionNodes(invasion.Node)) {
-                if (allInvasionNodes.includes(node) && !chainNodes.includes(node) && !busyNodes.has(node)) {
-                    await startInvasion(node, "FC_INFESTATION", chainId);
-                    busyNodes.add(node);
-                }
-            }
-            await Invasion.updateOne({ _id: invasion._id }, { $unset: { SpreadAt: 1 } });
-        }
-    }
-
-    // Each chain is a front, which rests for a while after it ended.
-    const fronts = await Invasion.find(
-        {
-            $or: [{ CompletedAt: { $exists: false } }, { CompletedAt: { $gt: new Date(now - unixTimesInMs.day) } }]
-        },
-        "Faction ChainID CompletedAt"
-    );
-    for (const [attacker, count] of [
-        ["FC_GRINEER", config.worldState?.invasionGrineerCount ?? worldStateNumberOptions.invasionGrineerCount.default],
-        ["FC_CORPUS", config.worldState?.invasionCorpusCount ?? worldStateNumberOptions.invasionCorpusCount.default],
-        [
-            "FC_INFESTATION",
-            config.worldState?.invasionOutbreakCount ?? worldStateNumberOptions.invasionOutbreakCount.default
-        ]
-    ] as const) {
-        const chainToLast = new Map<string, IInvasionDatabase>();
-        for (const invasion of fronts) {
-            if (invasion.Faction == attacker) {
-                const chainId = (invasion.ChainID ?? invasion._id).toString();
-                const last = chainToLast.get(chainId);
-                if (!last || (last.CompletedAt && (!invasion.CompletedAt || invasion.CompletedAt > last.CompletedAt))) {
-                    chainToLast.set(chainId, invasion);
-                }
-            }
-        }
-        let numFronts = 0;
-        for (const last of chainToLast.values()) {
-            if (!last.CompletedAt) {
-                ++numFronts;
-                continue;
-            }
-            const rng = new SRng(parseInt(last._id.toString().substring(16), 16));
-            const restMs =
-                typeof restHours == "number"
-                    ? restHours * unixTimesInMs.hour
-                    : (attacker == "FC_INFESTATION" ? rng.randomInt(60, 120) : rng.randomInt(6 * 60, 18 * 60)) *
-                      unixTimesInMs.minute;
-            if (last.CompletedAt.getTime() + restMs > now) {
-                ++numFronts;
-            }
-        }
-        for (; numFronts < count; ++numFronts) {
-            const node = getRandomElement(
-                attacker == "FC_INFESTATION"
-                    ? allInvasionNodes.filter(
-                          x =>
-                              !busyNodes.has(x) &&
-                              !invadedPlanets.has(ExportRegions[x].systemName) &&
-                              ExportRegions[x].missionType != "MT_ASSASSINATION" // Phorid only appears when an outbreak spreads to it
-                      )
-                    : invasionNodes[attacker == "FC_GRINEER" ? "FC_CORPUS" : "FC_GRINEER"].filter(
-                          x =>
-                              !busyNodes.has(x) &&
-                              !invadedPlanets.has(ExportRegions[x].systemName) &&
-                              !isInfestationOnlyInvasionNode(x)
-                      )
-            );
-            if (!node) {
-                break;
-            }
-            await startInvasion(node, attacker);
-            busyNodes.add(node);
-            invadedPlanets.add(ExportRegions[node].systemName);
-        }
-    }
-};
-
-export const addInvasionProgress = async (oid: string, delta: number): Promise<IInvasionCompletion | undefined> => {
-    if (isValidObjectId(oid) && delta) {
-        await Invasion.updateOne({ _id: oid, CompletedAt: { $exists: false } }, { $inc: { Count: Math.sign(delta) } });
-        await completeInvasions();
-        const invasion = await Invasion.findById(oid);
-        if (invasion?.CompletedAt) {
-            return getInvasionCompletion(invasion);
-        }
-    }
-    return undefined;
-};
-
-export const getInvasionByOid = async (oid: string): Promise<IInvasion | undefined> => {
-    const arr = oid.split("fd148cb8");
-    if (arr.length == 2 && arr[0].length == 8 && arr[1].length == 8) {
-        return createLegacyInvasion(idToDay(oid), parseInt(arr[1], 16), BV_LATEST);
-    }
-    if (isValidObjectId(oid)) {
-        const invasion = await Invasion.findById(oid);
-        if (invasion) {
-            return invasionToClient(invasion, BV_LATEST);
-        }
-    }
-    return undefined;
 };
 
 export const getWorldStateTime = (): {
@@ -4899,21 +4528,30 @@ const convertGoalsToV9 = (goals: IGoal[]): void => {
 
 export const populateInvasions = async (worldState: IWorldState): Promise<void> => {
     const buildVersion = buildVersionToInt(worldState.BuildLabel);
-    // Sheev parts were added in 19.6.3, so versions prior to that may take too kindly to seeing invasions.
-    if (buildVersion <= gameToBuildVersionInt["19.5.3"]) return;
+    if (buildVersion < gameToBuildVersionInt["11.3.0"]) return; // Before that, invasions were only an event
+    const regions = await getRegions(buildVersion);
     const invasions = await Invasion.find({
         $or: [
             { CompletedAt: { $exists: false } },
-            { CompletedAt: { $gt: new Date(Date.now() - maxInvasionOccupationMs) } } // Completed invasions stay while the winner occupies the node
+            { CompletedAt: { $gt: new Date(Date.now() - unixTimesInMs.day) } } // Completed invasions stay while the winner occupies the node
         ]
     });
     for (const invasion of invasions) {
-        worldState.Invasions.push(invasionToClient(invasion, buildVersion));
-        const occupation = createInvasionOccupation(invasion, buildVersion);
+        // Some nodes belonged to another faction before 18.16.0.
+        if (
+            buildVersion < gameToBuildVersionInt["19.0.0"] &&
+            regions[invasion.Node].faction != invasion.DefenderFaction
+        ) {
+            continue;
+        }
+        worldState.Invasions.push(invasionToClient(invasion, regions, buildVersion));
+        if (buildVersion < gameToBuildVersionInt["19.0.0"]) continue; // Occupations were added in U19
+        const occupation = createInvasionOccupation(invasion, regions, buildVersion);
         if (occupation) {
             worldState.NodeOverrides.push(occupation);
         }
     }
+    if (buildVersion < gameToBuildVersionInt["19.0.0"]) return;
     const projects = await ConstructionProject.find({});
     worldState.ProjectPct = [
         projects.find(x => x.Faction == "FC_GRINEER")?.Pct ?? 0,
@@ -5024,10 +4662,6 @@ export const populateDailyDeal = async (worldState: IWorldState): Promise<void> 
 
 export const idToBountyCycle = (id: string): number => {
     return Math.round((parseInt(id.substring(0, 8), 16) - bountyEpoch) / eidolonCycleDuration);
-};
-
-export const idToDay = (id: string): number => {
-    return Math.trunc((parseInt(id.substring(0, 8), 16) * 1000 - EPOCH) / 86400_000);
 };
 
 export const idToWeek = (id: string): number => {
@@ -6072,7 +5706,11 @@ export const populateIceBladeChampion = async (worldState: IWorldState): Promise
 };
 
 export const updateWorldStateCollections = async (): Promise<void> => {
-    await Promise.all([updateFissures(), updateDailyDeal(), updateInvasions()]);
+    await Promise.all([
+        updateFissures(),
+        updateDailyDeal(),
+        updateConstructionProjects(Date.now()).then(updateInvasions)
+    ]);
 };
 
 const pushConclaveDaily = (

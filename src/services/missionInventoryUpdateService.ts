@@ -104,14 +104,11 @@ import {
 } from "../helpers/nemesisHelpers.ts";
 import { Loadout } from "../models/inventoryModels/loadoutModel.ts";
 import {
-    addInvasionProgress,
-    getInvasionByOid,
     getLiteSortie,
     getSortie,
     getWorldState,
     populateConstructionEvents,
     idToBountyCycle,
-    idToDay,
     idToWeek,
     pushClassicBounties,
     getAlertByOid,
@@ -120,7 +117,7 @@ import {
 import { config, shouldDoServerQol } from "./configService.ts";
 import libraryDailyTasks from "../../static/fixed_responses/libraryDailyTasks.json" with { type: "json" };
 import type { IGoal, ISyndicateJob, ISyndicateMissionInfo } from "../types/worldStateTypes.ts";
-import { convertFromLegacyFingerprint, fromOid, toObjectId, toOid2 } from "../helpers/inventoryHelpers.ts";
+import { convertFromLegacyFingerprint, fromOid, idToDay, toObjectId, toOid2 } from "../helpers/inventoryHelpers.ts";
 import type { TAccountDocument } from "./loginService.ts";
 import type { ITypeCount } from "../types/commonTypes.ts";
 import type { IEquipmentClient } from "../types/equipmentTypes.ts";
@@ -128,7 +125,7 @@ import { Guild } from "../models/guildModel.ts";
 import { handleGuildGoalProgress } from "./guildService.ts";
 import { importLoadOutConfig } from "./importService.ts";
 import gameToBuildVersionInt from "../constants/gameToBuildVersionInt.ts";
-import { corpusDeathSquadInfo, grineerDeathSquadInfo } from "./invasionService.ts";
+import { getInvasionByOid, updateQualifyingInvasions } from "./invasionService.ts";
 import { libraryTargetToAvatar } from "../constants/synthesis.ts";
 import { nightwalkEmailItems } from "../constants/emailItems.ts";
 import { buildVersionToInt, wikiDateToBuildVersionInt } from "../helpers/versionHelper.ts";
@@ -848,57 +845,7 @@ export const addMissionInventoryUpdates = async (
                 break;
             }
             case "InvasionProgress": {
-                for (const clientProgress of value) {
-                    const completion = await addInvasionProgress(fromOid(clientProgress._id), clientProgress.Delta);
-                    if (inventory.finishInvasionsInOneMission) {
-                        clientProgress.Delta *= 3;
-                        clientProgress.AttackerScore *= 3;
-                        clientProgress.DefenderScore *= 3;
-                    }
-                    const dbProgress = inventory.QualifyingInvasions.find(x =>
-                        x.invasionId.equals(fromOid(clientProgress._id))
-                    );
-                    if (dbProgress) {
-                        dbProgress.Delta += clientProgress.Delta;
-                        dbProgress.AttackerScore += clientProgress.AttackerScore;
-                        dbProgress.DefenderScore += clientProgress.DefenderScore;
-                        dbProgress.Completion = completion;
-                    } else {
-                        inventory.QualifyingInvasions.push({
-                            invasionId: new Types.ObjectId(fromOid(clientProgress._id)),
-                            Delta: clientProgress.Delta,
-                            AttackerScore: clientProgress.AttackerScore,
-                            DefenderScore: clientProgress.DefenderScore,
-                            Completion: completion
-                        });
-                    }
-                    const invasion = await getInvasionByOid(fromOid(clientProgress._id));
-                    if (invasion && invasion.Faction != "FC_INFESTATION") {
-                        const factionSidedWith = clientProgress.AttackerScore
-                            ? invasion.Faction
-                            : invasion.DefenderFaction;
-                        const info = factionSidedWith != "FC_GRINEER" ? grineerDeathSquadInfo : corpusDeathSquadInfo;
-                        if (!inventory[info.booleanKey] && !inventory.noDeathMarks) {
-                            const numberKey = info.numberKey;
-                            inventory[numberKey] ??= 0;
-                            inventory[numberKey] += clientProgress.AttackerScore + clientProgress.DefenderScore;
-                            if (inventory[numberKey] >= 5) {
-                                inventory[numberKey] = 0;
-                                const isRepeatMark = inventory[info.booleanKey] !== undefined;
-                                inventory[info.booleanKey] = true;
-                                await createMessage(inventory.accountOwnerId, [
-                                    {
-                                        sndr: info.inboxSender,
-                                        msg: isRepeatMark ? info.inboxMessageRepeat : info.inboxMessage,
-                                        sub: info.inboxTitle,
-                                        icon: info.inboxIcon,
-                                        highPriority: true
-                                    }
-                                ]);
-                            }
-                        }
-                    }
-                }
+                await updateQualifyingInvasions(buildVersion, inventory, value);
                 break;
             }
             case "CalendarProgress": {
@@ -1494,18 +1441,15 @@ export const addMissionRewards = async (
 
     //inventory change is what the client has not rewarded itself, also the client needs to know the credit changes for display
 
-    if (invasionProgress) {
-        for (const clientProgress of invasionProgress) {
-            const dbProgress = inventory.QualifyingInvasions.find(x =>
-                x.invasionId.equals(fromOid(clientProgress._id))
-            );
-            if (dbProgress) {
-                const run =
-                    (clientProgress.AttackerScore > clientProgress.DefenderScore
-                        ? dbProgress.AttackerScore
-                        : dbProgress.DefenderScore) - 1;
-                missionCompletionCredits += 1000 * Math.min(run, 10);
-            }
+    // Factions pay extra for repeated missions since U19
+    if (rewardInfo.invasionId && buildVersion >= gameToBuildVersionInt["19.0.0"]) {
+        const invasion = await getInvasionByOid(rewardInfo.invasionId);
+        const progress = inventory.QualifyingInvasions.find(x => x.invasionId.equals(rewardInfo.invasionId));
+        if (invasion && progress) {
+            const isAttacker = rewardInfo.invasionAllyFaction == invasion.Faction;
+            const missions = isAttacker ? progress.AttackerScore : progress.DefenderScore;
+            const previousMissions = invasionProgress ? missions - 1 : missions; // U20 and below count this mission later, via invasions.php
+            missionCompletionCredits += 1000 * Math.min(previousMissions, 10);
         }
     }
 
