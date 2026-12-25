@@ -240,11 +240,7 @@ export const infestedFoundryController: RequestHandler = async (req, res) => {
             res.json({
                 InventoryChanges: {
                     Recipes: recipeChanges,
-                    InfestedFoundry: {
-                        XP: inventory.InfestedFoundry.XP,
-                        Resources: inventory.InfestedFoundry.Resources,
-                        Slots: inventory.InfestedFoundry.Slots
-                    },
+                    InfestedFoundry: inventory.toJSON<IInventoryClient>().InfestedFoundry!,
                     MiscItems: miscItemChanges
                 }
             });
