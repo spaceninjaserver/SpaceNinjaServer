@@ -68,10 +68,4 @@ webuiRouter.get("/webui/config.js", (_req, res) => {
     res.send("webui_conf=" + JSON.stringify(client_config));
 });
 
-// Serve translations
-webuiRouter.get("/webui/translations/:file", async (req, res) => {
-    res.set("Content-Type", "text/javascript;charset=utf8");
-    res.send(await fs.readFile(path.join(baseDir, `static/webui/translations/${req.params.file}`)));
-});
-
 export { webuiRouter };
