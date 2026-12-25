@@ -117,6 +117,7 @@ export interface IAlertMissionInfo {
     faction: TFaction;
     difficulty: number;
     archwingRequired?: boolean;
+    isSharkwingMission?: boolean;
     requiredItems?: string[];
     consumeRequiredItems?: boolean;
     missionReward?: IMissionReward & { randomizedItems?: string };

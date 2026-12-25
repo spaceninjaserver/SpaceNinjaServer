@@ -5342,7 +5342,13 @@ const updateDailyDeal = async (): Promise<void> => {
     } while (darvoEnd < Date.now() + 6 * unixTimesInMs.minute && ++darvoIndex);
 };
 
-const alertStandardResources = [
+interface IAlertResource {
+    path: string;
+    qty: number;
+    minBuildVersion?: number;
+}
+
+const alertStandardResources: IAlertResource[] = [
     { path: "/Lotus/Types/Items/MiscItems/AlloyPlate", qty: 1500 },
     { path: "/Lotus/Types/Items/MiscItems/Circuits", qty: 1500 },
     { path: "/Lotus/Types/Items/MiscItems/ControlModule", qty: 1 },
@@ -5356,7 +5362,22 @@ const alertStandardResources = [
     { path: "/Lotus/Types/Items/MiscItems/Plastids", qty: 300 },
     { path: "/Lotus/Types/Items/MiscItems/PolymerBundle", qty: 300 },
     { path: "/Lotus/Types/Items/MiscItems/Rubedo", qty: 450 },
-    { path: "/Lotus/Types/Items/MiscItems/Salvage", qty: 300 }
+    { path: "/Lotus/Types/Items/MiscItems/Salvage", qty: 300 },
+    { path: "/Lotus/Types/Items/MiscItems/ArgonCrystal", qty: 1, minBuildVersion: gameToBuildVersionInt["14.0.0"] },
+    { path: "/Lotus/Types/Items/MiscItems/OxiumAlloy", qty: 300, minBuildVersion: gameToBuildVersionInt["10.8.0"] },
+    { path: "/Lotus/Types/Items/MiscItems/Tellurium", qty: 1, minBuildVersion: gameToBuildVersionInt["15.5.0"] }
+];
+
+const alertSpecialResources: IAlertResource[] = [
+    { path: "/Lotus/Types/Game/KubrowPet/Eggs/KubrowEgg", qty: 1, minBuildVersion: gameToBuildVersionInt["14.0.0"] },
+    {
+        path: "/Lotus/Types/Game/CatbrowPet/CatbrowGeneticSignature",
+        qty: 5,
+        minBuildVersion: gameToBuildVersionInt["18.5.0"]
+    },
+    { path: "/Lotus/Types/Items/MiscItems/Eventium", qty: 5, minBuildVersion: gameToBuildVersionInt["14.0.0"] },
+    { path: "/Lotus/Types/Items/MiscItems/Alertium", qty: 1, minBuildVersion: gameToBuildVersionInt["17.12.0"] },
+    { path: "/Lotus/Types/Items/MiscItems/VoidTearDrop", qty: 20, minBuildVersion: gameToBuildVersionInt["18.13.3"] }
 ];
 
 const alertAuras = [
@@ -5571,7 +5592,7 @@ const getEligibleAlertNodes = (regions: Record<string, IRegion>, buildVersion: n
 
         if (
             nodeData.systemIndex == 16 || // Deimos/Derelict
-            nodeData.systemIndex > 18 // Kuva fortress and more modern things
+            nodeData.systemIndex >= 18 // Kuva fortress and more modern things
         ) {
             continue;
         }
@@ -5759,226 +5780,127 @@ const generateSeededAlert = async (alertIndex: number, buildVersion: number): Pr
     const nodeData = regions[node];
 
     const isPreU14 = buildVersion < gameToBuildVersionInt["14.0.0"];
+    const isPreStarChart3 = buildVersion < gameToBuildVersionInt["18.16.0"];
     const isArch = isArchwingMission(nodeData);
 
-    const factions = (
-        (isArch ? ["FC_GRINEER", "FC_CORPUS"] : ["FC_GRINEER", "FC_CORPUS", "FC_INFESTATION"]) satisfies TFaction[]
-    ).filter(faction => Object.values(regions).some(node => node.faction == faction && node.enemySpec));
-    const faction: TFaction = rng.randomInt(0, 9) < 7 ? (nodeData.faction as TFaction) : rng.randomElement(factions)!;
+    const modernRegions: Partial<Record<string, IRegion>> = ExportRegions;
+    const tileset = modernRegions[node]?.tileset;
+    const candidates = eligibleNodes
+        .filter(id => isPreStarChart3 || id == node || (tileset && modernRegions[id]?.tileset == tileset))
+        .map(id => regions[id])
+        .filter(x => isArchwingMission(x) == isArch && (x.faction == "FC_OROKIN") == (nodeData.faction == "FC_OROKIN"));
+    const missionType = rng.randomElement([...new Set(candidates.map(x => x.missionType))])!;
+    const sameTypeNodes = candidates.filter(x => x.missionType == missionType);
+    const { levelOverride, customAdvancedSpawners, ...levelNode } = rng.randomElement(sameTypeNodes)!;
 
-    const missionTypes: TMissionType[] = [
-        "MT_SURVIVAL",
-        "MT_DEFENSE",
-        "MT_RESCUE",
-        "MT_CAPTURE",
-        "MT_EXTERMINATION",
-        "MT_SABOTAGE",
-        "MT_MOBILE_DEFENSE",
-        "MT_INTEL"
-    ];
-    let missionType: TMissionType;
-    let levelOverride = nodeData.levelOverride;
-    let enemySpec = nodeData.enemySpec;
-    let extraEnemySpec = nodeData.extraEnemySpec;
-
-    if (isPreU14) {
-        missionType = nodeData.missionType;
-    } else {
-        missionType = rng.randomInt(0, 9) < 7 ? nodeData.missionType : rng.randomElement(missionTypes)!;
-    }
-
-    if (missionType !== nodeData.missionType) {
-        levelOverride = undefined;
-    }
-
-    if (isArch) {
-        missionType = rng.randomElement(
-            faction == "FC_GRINEER"
-                ? ["MT_EXTERMINATION", "MT_MOBILE_DEFENSE", "MT_TERRITORY", "MT_PURSUIT"]
-                : ["MT_EXTERMINATION", "MT_MOBILE_DEFENSE", "MT_SABOTAGE", "MT_RACE"]
-        )!;
-    }
-
-    if (missionType !== nodeData.missionType || faction !== nodeData.faction) {
-        let foundEnemySpec: string | undefined = undefined;
-        let foundExtraEnemySpec: string | undefined = undefined;
-
-        if (isArch) {
-            const targetTileset =
-                faction == "FC_GRINEER" ? "ArchwingGrineerSpaceTileset" : "ArchwingCorpusTrenchrunTileset";
-            foundEnemySpec = rng.randomElement(ExportTilesets[targetTileset].missions[missionType]!.enemySpecs!)!;
-        }
-
-        if (!foundEnemySpec) {
-            const nodes = Object.values(regions).filter(node => node.faction == faction && node.enemySpec);
-            const node = nodes.find(node => node.missionType == missionType) ?? nodes[0];
-
-            foundEnemySpec = node.enemySpec;
-            foundExtraEnemySpec = node.extraEnemySpec;
-        }
-
-        enemySpec = foundEnemySpec;
-        extraEnemySpec = foundExtraEnemySpec;
-    }
-
-    const difficulty = rng.randomInt(10, 99) / 100;
-    const minEnemyLevel = 10 + Math.round(difficulty * 20);
-    const maxEnemyLevel = minEnemyLevel + rng.randomInt(5, 10);
-
-    let rewardCredits = 2000 + Math.round(difficulty * 180) * 100;
-    let rewardItems: string[] | undefined = undefined;
-    let rewardCountedItems: { ItemType: string; ItemCount: number }[] | undefined = undefined;
-    let isNightmare = false;
-
-    const filteredStdRes = [...alertStandardResources];
-    if (buildVersion >= gameToBuildVersionInt["14.0.0"]) {
-        filteredStdRes.push({ path: "/Lotus/Types/Items/MiscItems/ArgonCrystal", qty: 1 });
-    }
-    if (buildVersion >= gameToBuildVersionInt["10.8.0"]) {
-        filteredStdRes.push({ path: "/Lotus/Types/Items/MiscItems/OxiumAlloy", qty: 300 });
-    }
-    if (buildVersion >= gameToBuildVersionInt["15.5.0"]) {
-        filteredStdRes.push({ path: "/Lotus/Types/Items/MiscItems/Tellurium", qty: 1 });
-    }
-
-    const filteredSpecRes: { path: string; qty: number }[] = [];
-    if (buildVersion >= gameToBuildVersionInt["14.0.0"]) {
-        filteredSpecRes.push({ path: "/Lotus/Types/Game/KubrowPet/Eggs/KubrowEgg", qty: 1 });
-    }
-    if (buildVersion >= gameToBuildVersionInt["18.5.0"]) {
-        filteredSpecRes.push({ path: "/Lotus/Types/Game/CatbrowPet/CatbrowGeneticSignature", qty: 5 });
-    }
-    if (buildVersion >= gameToBuildVersionInt["14.0.0"]) {
-        filteredSpecRes.push({ path: "/Lotus/Types/Items/MiscItems/Eventium", qty: 5 });
-    }
-    if (buildVersion >= gameToBuildVersionInt["17.12.0"]) {
-        filteredSpecRes.push({ path: "/Lotus/Types/Items/MiscItems/Alertium", qty: 1 });
-    }
-    if (buildVersion >= gameToBuildVersionInt["18.13.3"]) {
-        filteredSpecRes.push({ path: "/Lotus/Types/Items/MiscItems/VoidTearDrop", qty: 20 });
-    }
-
-    const filteredOrkinBP = [...alertOrokinBP];
-    if (buildVersion >= gameToBuildVersionInt["13.0.0"]) {
-        filteredOrkinBP.push("/Lotus/Types/Recipes/Components/FormaBlueprint");
-    }
-
-    const categories: { name: string; weight: number }[] = [
-        { name: "CREDITS", weight: 60 },
-        { name: "STANDARD_RESOURCES", weight: 120 },
-        { name: "ENDO", weight: 40 },
-        { name: "ALT_HELMETS", weight: 80 },
-        { name: "WEAPONS", weight: 35 },
-        { name: "AURAS", weight: 18 },
-        { name: "OROKIN_BP", weight: 4 }
-    ];
-    if (buildVersion >= gameToBuildVersionInt["7.11.0"]) categories.push({ name: "VAUBAN_PARTS", weight: 7 });
-    if (buildVersion >= gameToBuildVersionInt["9.1.0"]) categories.push({ name: "NIGHTMARE_MODS", weight: 30 });
-    if (buildVersion >= gameToBuildVersionInt["14.0.0"]) categories.push({ name: "SPECIAL_RESOURCES", weight: 10 });
-
-    let totalWeight = 0;
-    for (const cat of categories) {
-        totalWeight += cat.weight;
-    }
-    let roll = rng.randomInt(0, totalWeight * 100) / 100;
-    let selectedCategory = "STANDARD_RESOURCES";
-    for (const cat of categories) {
-        if (roll < cat.weight) {
-            selectedCategory = cat.name;
-            break;
-        }
-        roll -= cat.weight;
-    }
-
-    switch (selectedCategory) {
-        case "CREDITS": {
-            rewardCredits = 5000 + Math.round(difficulty * 150) * 100;
-            break;
-        }
-        case "STANDARD_RESOURCES": {
-            const res = rng.randomElement(filteredStdRes)!;
-            rewardCountedItems = [{ ItemType: res.path, ItemCount: res.qty }];
-            break;
-        }
-        case "ENDO": {
-            const isPreU19 = buildVersion < gameToBuildVersionInt["19.0.1"];
-            const endoRoll = rng.randomInt(0, 99);
-            if (isPreU19) {
-                let corePath = "/Lotus/Upgrades/Mods/FusionCores/CoreClassCommonThree";
-                if (endoRoll < 60) {
-                    corePath = "/Lotus/Upgrades/Mods/FusionCores/CoreClassCommonThree";
-                } else if (endoRoll < 90) {
-                    corePath = "/Lotus/Upgrades/Mods/FusionCores/CoreClassUncommonFive";
-                } else {
-                    corePath = "/Lotus/Upgrades/Mods/FusionCores/CoreClassRareFive";
-                }
-                rewardItems = [toStoreItem(corePath)];
-            } else {
-                let endoPath = "/Lotus/StoreItems/Upgrades/Mods/FusionBundles/AlertFusionBundleSmall";
-                if (endoRoll < 60) {
-                    endoPath = "/Lotus/StoreItems/Upgrades/Mods/FusionBundles/AlertFusionBundleSmall";
-                } else if (endoRoll < 90) {
-                    endoPath = "/Lotus/StoreItems/Upgrades/Mods/FusionBundles/AlertFusionBundleMedium";
-                } else {
-                    endoPath = "/Lotus/StoreItems/Upgrades/Mods/FusionBundles/AlertFusionBundleLarge";
-                }
-                rewardItems = [endoPath];
-            }
-            break;
-        }
-        case "SPECIAL_RESOURCES": {
-            const res = rng.randomElement(filteredSpecRes)!;
-            rewardCountedItems = [{ ItemType: res.path, ItemCount: res.qty }];
-            break;
-        }
-        case "AURAS": {
-            const isPreU9 = buildVersion < gameToBuildVersionInt["9.0.0"];
-            const aura = rng.randomElement(alertAuras)!;
-            if (isPreU9) {
-                const auraPath = aura
-                    .replace("/Lotus/Upgrades/Mods/Aura/", "/Lotus/Types/Cards/")
-                    .replace("AuraMod", "Buff");
-                rewardItems = [toStoreItem(auraPath)];
-            } else {
-                rewardItems = [toStoreItem(aura)];
-            }
-            break;
-        }
-        case "ALT_HELMETS": {
-            const filteredHelmets = getFilteredAlertHelmets(buildVersion);
-            const helmet = getVersionAppropriateHelmet(rng.randomElement(filteredHelmets)!, buildVersion);
-            rewardItems = [toStoreItem(helmet)];
-            break;
-        }
-        case "VAUBAN_PARTS": {
-            const part = rng.randomElement(alertVaubanParts)!;
-            rewardItems = [toStoreItem(part)];
-            break;
-        }
-        case "WEAPONS": {
-            const filteredWeapons = getFilteredAlertWeapons(buildVersion);
-            const weapon = rng.randomElement(filteredWeapons)!;
-            rewardItems = [toStoreItem(weapon)];
-            break;
-        }
-        case "NIGHTMARE_MODS": {
-            const nmMod = rng.randomElement(alertNightmareMods)!;
-            rewardItems = [toStoreItem(nmMod)];
-            isNightmare = true;
-            break;
-        }
-        case "OROKIN_BP": {
-            const specialBP = rng.randomElement(filteredOrkinBP)!;
-            rewardItems = [toStoreItem(specialBP)];
-            break;
+    const factionRoll = rng.randomInt(0, 99);
+    let enemyFaction = levelNode.faction;
+    if (factionRoll < 20) {
+        enemyFaction = "FC_INFESTATION";
+    } else if (factionRoll < 25) {
+        if (levelNode.faction == "FC_GRINEER") {
+            enemyFaction = "FC_CORPUS";
+        } else if (levelNode.faction == "FC_CORPUS") {
+            enemyFaction = "FC_GRINEER";
         }
     }
+    let enemyNode: Pick<IRegion, "faction" | "enemySpec" | "extraEnemySpec"> = levelNode;
+    if (!isArch && enemyFaction != levelNode.faction) {
+        const enemyNodes = eligibleNodes
+            .map(id => regions[id])
+            .filter(x => x.missionType == missionType && x.faction == enemyFaction && !isArchwingMission(x));
+        enemyNode = rng.randomElement(enemyNodes) ?? levelNode;
+    }
+    const { enemySpec, extraEnemySpec } = enemyNode;
+    const faction = enemyNode.faction!;
+
+    const difficulty = rng.randomInt(75, 100) / 100;
+    const levelBonus = rng.randomInt(3, 4);
+    const minEnemyLevel = nodeData.minEnemyLevel + levelBonus;
+    const maxEnemyLevel = nodeData.maxEnemyLevel + levelBonus;
+
+    const isSharkwing = missionType != "MT_DEFENSE" && !!levelOverride?.includes("GrineerOcean");
+
+    let maxWaveNum: number | undefined;
+    if (missionType == "MT_INTEL" && buildVersion >= gameToBuildVersionInt["15.13.0"]) {
+        maxWaveNum = 2; // client has no default for the number of vaults
+    } else if (!isPreStarChart3) {
+        if (missionType == "MT_DEFENSE") {
+            maxWaveNum = buildVersion < gameToBuildVersionInt["38.5.0"] ? 10 : 6;
+        } else if (missionType == "MT_SURVIVAL") {
+            maxWaveNum = 10;
+        } else if (missionType == "MT_TERRITORY") {
+            maxWaveNum = 2;
+        }
+    }
+
+    const rewardCredits = 2000 + rng.randomInt(minEnemyLevel, Math.max(minEnemyLevel, maxEnemyLevel - 1)) * 300;
+    const orokinBlueprints =
+        buildVersion >= gameToBuildVersionInt["13.0.0"]
+            ? [...alertOrokinBP, "/Lotus/Types/Recipes/Components/FormaBlueprint"]
+            : alertOrokinBP;
+    const auras =
+        buildVersion < gameToBuildVersionInt["9.0.0"]
+            ? alertAuras.map(x =>
+                  x.replace("/Lotus/Upgrades/Mods/Aura/", "/Lotus/Types/Cards/").replace("AuraMod", "Buff")
+              )
+            : alertAuras;
+    const helmets = getFilteredAlertHelmets(buildVersion).map(x => getVersionAppropriateHelmet(x, buildVersion));
+    const [smallEndo, mediumEndo, largeEndo] =
+        buildVersion < gameToBuildVersionInt["19.0.1"]
+            ? [
+                  "/Lotus/Upgrades/Mods/FusionCores/CoreClassCommonThree",
+                  "/Lotus/Upgrades/Mods/FusionCores/CoreClassUncommonFive",
+                  "/Lotus/Upgrades/Mods/FusionCores/CoreClassRareFive"
+              ]
+            : [
+                  "/Lotus/Upgrades/Mods/FusionBundles/AlertFusionBundleSmall",
+                  "/Lotus/Upgrades/Mods/FusionBundles/AlertFusionBundleMedium",
+                  "/Lotus/Upgrades/Mods/FusionBundles/AlertFusionBundleLarge"
+              ];
+
+    const { items, resources, isNightmare } = rng.randomReward<{
+        name: string;
+        probability: number;
+        items?: string[];
+        resources?: IAlertResource[];
+        isNightmare?: boolean;
+    }>([
+        { name: "CREDITS", probability: 240 },
+        { name: "STANDARD_RESOURCES", probability: 120, resources: alertStandardResources },
+        { name: "ENDO_SMALL", probability: 24, items: [smallEndo] },
+        { name: "ENDO_MEDIUM", probability: 12, items: [mediumEndo] },
+        { name: "ENDO_LARGE", probability: 4, items: [largeEndo] },
+        { name: "ALT_HELMETS", probability: 80, items: helmets },
+        { name: "WEAPONS", probability: 35, items: getFilteredAlertWeapons(buildVersion) },
+        { name: "AURAS", probability: 18, items: auras },
+        { name: "OROKIN_BP", probability: 4, items: orokinBlueprints },
+        {
+            name: "VAUBAN_PARTS",
+            probability: buildVersion >= gameToBuildVersionInt["7.11.0"] ? 7 : 0,
+            items: alertVaubanParts
+        },
+        {
+            name: "NIGHTMARE_MODS",
+            probability: buildVersion >= gameToBuildVersionInt["9.1.0"] ? 30 : 0,
+            items: alertNightmareMods,
+            isNightmare: true
+        },
+        {
+            name: "SPECIAL_RESOURCES",
+            probability: buildVersion >= gameToBuildVersionInt["14.0.0"] ? 10 : 0,
+            resources: alertSpecialResources
+        }
+    ])!;
+    const rewardItems = items && [toStoreItem(rng.randomElement(items)!)];
+    const resource = resources && rng.randomElement(resources.filter(x => buildVersion >= (x.minBuildVersion ?? 0)))!;
+    const rewardCountedItems = resource && [{ ItemType: resource.path, ItemCount: resource.qty }];
 
     let durationMs = ALERT_BASE_DURATION_MS + rng.randomInt(0, 40) * 60 * 1000;
     let multiplier = 1;
-    if (rewardItems && rewardItems.length > 0) {
+    if (rewardItems) {
         multiplier = alertDurationMultipliers.get(fromStoreItem(rewardItems[0])) ?? 1;
-    } else if (rewardCountedItems && rewardCountedItems.length > 0) {
+    } else if (rewardCountedItems) {
         multiplier = alertDurationMultipliers.get(rewardCountedItems[0].ItemType) ?? 1;
     }
     durationMs = Math.round(durationMs * multiplier);
@@ -6012,11 +5934,14 @@ const generateSeededAlert = async (alertIndex: number, buildVersion: number): Pr
             levelOverride: levelOverride,
             enemySpec: enemySpec,
             extraEnemySpec: extraEnemySpec,
+            customAdvancedSpawners: customAdvancedSpawners,
             minEnemyLevel: minEnemyLevel,
             maxEnemyLevel: maxEnemyLevel,
+            maxWaveNum: maxWaveNum,
             descText: descText,
-            nightmare: isNightmare || undefined,
-            archwingRequired: isArchwingMission(nodeData) || undefined
+            nightmare: isNightmare,
+            archwingRequired: isArch || isSharkwing || undefined,
+            isSharkwingMission: isSharkwing || undefined
         }
     };
 

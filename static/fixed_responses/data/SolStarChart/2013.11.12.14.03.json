@@ -1346,7 +1346,7 @@
     "missionType": "MT_SURVIVAL",
     "missionName": "/Lotus/Language/Missions/MissionName_Survival",
     "faction": "FC_GRINEER",
-    "minEnemyLevel": 4294967312,
+    "minEnemyLevel": 16,
     "maxEnemyLevel": 31,
     "masteryExp": 0,
     "levelOverride": "/Lotus/Levels/Proc/Grineer/GrineerGalleonSurvivalRaid",
