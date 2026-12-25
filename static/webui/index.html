@@ -106,7 +106,7 @@
                     <div class="card-header">
                         <ul class="nav nav-tabs card-header-tabs">
                             <li class="nav-item">
-                                <button class="nav-link" id="miscItems-tab" data-bs-toggle="tab" data-bs-target="#miscItems-tab-content" data-loc="inventory_addItems"></button>
+                                <button class="nav-link active" id="miscItems-tab" data-bs-toggle="tab" data-bs-target="#miscItems-tab-content" data-loc="inventory_addItems"></button>
                             </li>
                             <li class="nav-item">
                                 <button class="nav-link" id="typeName-tab" data-bs-toggle="tab" data-bs-target="#typeName-tab-content" data-loc="inventory_addItemByItemType"></button>
@@ -115,7 +115,7 @@
                     </div>
                     <div class="card-body">
                         <div class="tab-content">
-                            <div class="tab-pane" id="miscItems-tab-content">
+                            <div class="tab-pane show active" id="miscItems-tab-content">
                                 <form class="card-body input-group" onsubmit="doAcquireCountItems('miscitems');return false;">
                                     <input class="form-control" id="miscitems-count" type="number" value="1" />
                                     <input class="form-control w-50" id="acquire-type-miscitems" list="datalist-miscitems" autocomplete="off" />

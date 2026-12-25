@@ -2032,12 +2032,7 @@ const modularWeapons = [
 async function populateInventoryRoute() {
     const [data, itemMap] = await Promise.all([awaitAuthz().then(getInventoryData), window.itemListPromise]);
 
-    document.getElementById("typeName-tab").classList.remove("active");
-    document.getElementById("typeName-tab-content").classList.remove("active", "show");
     document.getElementById("typeName-type").value = "";
-
-    document.getElementById("miscItems-tab").classList.add("active");
-    document.getElementById("miscItems-tab-content").classList.add("active", "show");
 
     ["RegularCredits", "PremiumCredits", "FusionPoints", "PrimeTokens", "CrewShipFusionPoints"].forEach(currency => {
         document.getElementById(currency + "-owned").textContent = loc("currency_owned").replaceAll(
@@ -3546,6 +3541,8 @@ function addVaultItem(vaultType) {
                 updateGuild();
             });
         });
+    } else {
+        $(`#${vaultType}-count`).addClass("is-invalid").focus();
     }
 }
 
@@ -4245,6 +4242,8 @@ function doAcquireCountItems(category) {
                     toast(r.responseText);
                 });
         });
+    } else {
+        $(`#${category}-count`).addClass("is-invalid").focus();
     }
 }
 
@@ -4270,7 +4269,11 @@ function removeShipDecoration(uniqueName, count) {
 }
 
 function addItemByItemType() {
-    const ItemType = document.getElementById("typeName-type").value;
+    const ItemType = document.getElementById("typeName-type").value.trim();
+    if (!ItemType) {
+        $("#typeName-type").addClass("is-invalid").focus();
+        return;
+    }
     const ItemCount = parseInt($(`#typeName-count`).val());
     if (ItemCount != 0 && !Number.isNaN(ItemCount)) {
         revalidateAuthz().then(() => {
@@ -4302,6 +4305,8 @@ function addItemByItemType() {
                     toast(r.responseText);
                 });
         });
+    } else {
+        $("#typeName-count").addClass("is-invalid").focus();
     }
 }
 
@@ -4395,6 +4400,8 @@ function doAcquireMod() {
                     toast(r.responseText);
                 });
         });
+    } else {
+        $("#mod-count").addClass("is-invalid").focus();
     }
 }
 
@@ -5847,13 +5854,18 @@ function doChangeSupportedSyndicate(uniqueName) {
 }
 
 function doAddCurrency(currency) {
+    const delta = document.getElementById(currency + "-delta").valueAsNumber;
+    if (!delta) {
+        $(`#${currency}-delta`).addClass("is-invalid").focus();
+        return;
+    }
     revalidateAuthz().then(() => {
         $.post({
             url: "/custom/addCurrency?" + window.authz + "&guildId=" + window.guildId,
             contentType: "application/json",
             data: JSON.stringify({
                 currency,
-                delta: document.getElementById(currency + "-delta").valueAsNumber
+                delta
             })
         }).then(function (newValue) {
             if (currency.startsWith("Vault")) {
