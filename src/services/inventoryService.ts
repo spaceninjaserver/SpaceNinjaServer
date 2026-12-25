@@ -280,7 +280,6 @@ export const createInventory = async (
         await addItem(inventory, "/Lotus/Types/Friendly/PlayerControllable/Weapons/DuviriDualSwords");
 
         if (config.skipTutorial) {
-            inventory.MadeStoryModeDecision = true;
             inventory.PlayedParkourTutorial = true;
             const startingGear = await addStartingGear(inventory);
             await completeQuest(inventory, "/Lotus/Types/Keys/VorsPrize/VorsPrizeQuestKeyChain", BV_LATEST);
@@ -327,8 +326,11 @@ export const addStartingGear = async (
     buildVersion: number = BV_LATEST,
     startingGear?: Partial<TPartialStartingGear>
 ): Promise<IInventoryChanges> => {
+    if (buildVersion >= gameToBuildVersionInt["14.0.0"]) {
+        inventory.MadeStoryModeDecision = true;
+    }
     if (inventory.ReceivedStartingGear) {
-        throw new Error(`account has already received starting gear`);
+        return {};
     }
     inventory.ReceivedStartingGear = true;
 
