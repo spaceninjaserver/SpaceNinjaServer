@@ -2517,6 +2517,9 @@ async function getRandomMissionDrops(
         ) {
             // Invasion assassination has Phorid has the boss who should drop Nyx parts
             rewardManifests = ["/Lotus/Types/Game/MissionDecks/BossMissionRewards/NyxRewards"];
+        } else if (RewardInfo.alertId || RewardInfo.invasionId) {
+            // Alerts and invasions only give their own reward.
+            rewardManifests = [];
         } else if (RewardInfo.sortieId) {
             // Sortie mission types differ from the underlying node and hence also don't give rewards from the underlying nodes.
             // Assassinations in non-lite sorties are an exception to this.
@@ -2886,7 +2889,7 @@ async function getRandomMissionDrops(
             }
         }
 
-        if (RewardInfo.nightmareMode) {
+        if (RewardInfo.nightmareMode && !RewardInfo.alertId) {
             // Pre-U19 nightmare mode used a single combined pool without A/B/C rotations
             // In U19, Chilling Reload, Drifting Contact, and Streamlined Form were added
             // and the rewards were split into A/B/C pools
