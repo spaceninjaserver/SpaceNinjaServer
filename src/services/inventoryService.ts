@@ -1094,7 +1094,7 @@ export const addItem = async (
                 case "Stickers":
                     {
                         const entry = inventory.RawUpgrades.find(x => x.ItemType == typeName);
-                        if (entry && entry.ItemCount >= 10) {
+                        if (quantity > 0 && entry && entry.ItemCount >= 10) {
                             logger.debug(`adding ${quantity} pix chip(s) instead of ${typeName}`);
                             const miscItemChanges = [
                                 {

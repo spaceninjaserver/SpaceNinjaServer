@@ -4,6 +4,7 @@ import type { RequestHandler } from "express";
 import { broadcastInventoryUpdate } from "../../services/wsService.ts";
 import { logger } from "../../utils/logger.ts";
 import { BV_LATEST } from "../../constants/gameVersions.ts";
+import type { ITypeCount } from "../../types/commonTypes.ts";
 
 export const addItemsController: RequestHandler = async (req, res) => {
     const account = await getAccountForRequest(req);
@@ -13,7 +14,20 @@ export const addItemsController: RequestHandler = async (req, res) => {
     }
     const requests = req.body as IAddItemRequest[];
     const inventory = await getInventory(account._id, undefined);
+    const bins: ITypeCount[][] = [
+        inventory.MiscItems,
+        inventory.Recipes,
+        inventory.Consumables,
+        inventory.ShipDecorations,
+        inventory.RawUpgrades,
+        inventory.CrewShipRawSalvage,
+        inventory.LevelKeys
+    ];
     for (const request of requests) {
+        const owned = bins.flat().find(x => x.ItemType == request.ItemType)?.ItemCount;
+        if (owned) {
+            request.ItemCount = Math.max(request.ItemCount, -owned);
+        }
         try {
             await addItem(
                 inventory,
