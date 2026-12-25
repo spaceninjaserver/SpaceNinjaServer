@@ -22,7 +22,6 @@ dict = {
     code_deleteAccountConfirm: `Are you sure you want to delete your account |DISPLAYNAME| (|EMAIL|)? This action cannot be undone.`,
     code_deletePossessedAccountConfirm: `Are you sure you want to delete the account |DISPLAYNAME|? This action cannot be undone.`,
     code_range: `Range: |MIN| - |MAX|`,
-    code_fusionCore: `|TYPE| (|RARITY| ★ |VALUE|)`,
     code_U5Mod: `|TYPE| Mod`,
     code_updateSuffix: `|TYPE| (U|VALUE|)`,
     code_starter: `|MOD| (|FLAWED|)`,

@@ -18,8 +18,8 @@ export const intToBuildVersion = (versionInt: number): string => {
 };
 
 const wikiDateToBuildVersion = (wikiDate: number): string => {
-    const date = new Date(wikiDate * 1000);
-    return `${date.getUTCFullYear()}.${date.getUTCMonth()}.${date.getUTCDate()}.${date.getUTCHours()}.${date.getUTCMinutes()}`;
+    const date = new Date((wikiDate - 3 * 86400) * 1000);
+    return `${date.getUTCFullYear()}.${date.getUTCMonth() + 1}.${date.getUTCDate()}.${date.getUTCHours()}.${date.getUTCMinutes()}`;
 };
 
 export const wikiDateToBuildVersionInt = (wikiDate: number): number => {

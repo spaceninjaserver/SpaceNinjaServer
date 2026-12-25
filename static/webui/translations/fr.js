@@ -23,7 +23,6 @@ dict = {
     code_deleteAccountConfirm: `Supprimer |DISPLAYNAME| (|EMAIL|) ? Cette action est irreversible.`,
     code_deletePossessedAccountConfirm: `Supprimer le compte |DISPLAYNAME| ? Cette action est irreversible.`,
     code_range: `Portée: |MIN| - |MAX|`,
-    code_fusionCore: `|TYPE| (|RARITY| ★ |VALUE|)`,
     code_U5Mod: `Mod de |TYPE|`,
     code_updateSuffix: `|TYPE| (U|VALUE|)`,
     code_starter: `|MOD| (|FLAWED|)`,

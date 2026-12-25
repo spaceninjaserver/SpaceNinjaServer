@@ -23,7 +23,6 @@ dict = {
     code_deleteAccountConfirm: `Jesteś pewny że chcesz usunąć konto |DISPLAYNAME| (|EMAIL|)? Ta akcja nie może być cofnięta.`,
     code_deletePossessedAccountConfirm: `Jesteś pewny że chcesz usunąć konto |DISPLAYNAME|? Ta akcja nie może być cofnięta.`,
     code_range: `Zakres: |MIN| - |MAX|`,
-    code_fusionCore: `|TYPE| (|RARITY| ★ |VALUE|)`,
     code_U5Mod: `|TYPE| Mod`,
     code_updateSuffix: `|TYPE| (U|VALUE|)`,
     code_starter: `|MOD| (|FLAWED|)`,

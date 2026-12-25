@@ -23,7 +23,6 @@ dict = {
     code_deleteAccountConfirm: `Bist du sicher, dass du deinen Account |DISPLAYNAME| (|EMAIL|) löschen möchtest? Diese Aktion kann nicht rückgängig gemacht werden.`,
     code_deletePossessedAccountConfirm: `Bist du sicher, dass du den Account |DISPLAYNAME| löschen möchtest? Diese Aktion kann nicht rückgängig gemacht werden.`,
     code_range: `Bereich: |MIN| - |MAX|`,
-    code_fusionCore: `|TYPE| (|RARITY| ★ |VALUE|)`,
     code_U5Mod: `|TYPE|-Mod`,
     code_updateSuffix: `|TYPE| (U|VALUE|)`,
     code_starter: `|MOD| (|FLAWED|)`,

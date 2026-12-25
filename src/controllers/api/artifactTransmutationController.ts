@@ -82,9 +82,9 @@ export const artifactTransmutationController: RequestHandler = async (req, res) 
         let forcedPolarity: string | undefined;
         payload.Consumed.forEach(upgrade => {
             upgrade.ItemCount ??= 1;
-            const meta = getUpgrade(upgrade.ItemType)!;
-            counts[meta.rarity] += upgrade.ItemCount;
-            if (fromOid(upgrade.ItemId) != "" && fromOid(upgrade.ItemId) != "000000000000000000000000") {
+            const rarity = getUpgrade(upgrade.ItemType)?.rarity ?? "COMMON";
+            counts[rarity] += upgrade.ItemCount;
+            if (inventory.Upgrades.id(fromOid(upgrade.ItemId))) {
                 inventory.Upgrades.pull({ _id: fromOid(upgrade.ItemId) });
             } else {
                 addMods(inventory, [

@@ -1067,7 +1067,9 @@ const icons = {
 };
 
 const itemToString = item => item.name;
-const itemToStringWithSubtype = item => (item.subtype ? item.name + " (" + item.subtype + ")" : item.name);
+const iconStat = (locKey, icon, value) => ` <span title='${loc(locKey)}'>${icon} ${value}</span>`;
+
+const itemToStringWithSubtype = item => (item.subtype ? item.name + " " + item.subtype : item.name);
 const itemToStringWithUniqueName = item => item.name + " [" + item.uniqueName.split("/").pop() + "]";
 const itemToStringWithSubtypeAndUniqueName = item =>
     itemToStringWithSubtype(item) + " [" + item.uniqueName.split("/").pop() + "]";
@@ -1215,436 +1217,6 @@ function fetchItemList() {
                 InnateRadDamage: getAddDict("/Lotus/Language/Game/DT_RADIATION_NoIcon"),
                 InnateToxinDamage: getAddDict("/Lotus/Language/Game/DT_POISON_NoIcon")
             };
-
-            // Add mods missing in data sources
-            data.mods.push(
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/CommonModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/FusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/COMMON"))
-                        .replace("|VALUE|", "0"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/CommonLvl1ModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/FusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/COMMON"))
-                        .replace("|VALUE|", "1"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/CommonLvl2ModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/FusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/COMMON"))
-                        .replace("|VALUE|", "2"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/CommonLvl3ModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/FusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/COMMON"))
-                        .replace("|VALUE|", "3"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/UncommonModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/FusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/UNCOMMON"))
-                        .replace("|VALUE|", "0"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/UncommonLvl1ModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/FusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/UNCOMMON"))
-                        .replace("|VALUE|", "1"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/UncommonLvl2ModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/FusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/UNCOMMON"))
-                        .replace("|VALUE|", "2"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/UncommonLvl3ModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/FusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/UNCOMMON"))
-                        .replace("|VALUE|", "3"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/UncommonLvl4ModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/FusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/UNCOMMON"))
-                        .replace("|VALUE|", "4"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/UncommonLvl5ModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/FusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/UNCOMMON"))
-                        .replace("|VALUE|", "5"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/RareModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/FusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/RARE"))
-                        .replace("|VALUE|", "0"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/RareLvl1ModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/FusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/RARE"))
-                        .replace("|VALUE|", "1"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/RareLvl2ModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/FusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/RARE"))
-                        .replace("|VALUE|", "2"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/RareLvl3ModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/FusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/RARE"))
-                        .replace("|VALUE|", "3"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/RareLvl4ModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/FusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/RARE"))
-                        .replace("|VALUE|", "4"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/RareLvl5ModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/FusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/RARE"))
-                        .replace("|VALUE|", "5"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/LegacyCommonModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/LegacyFusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/COMMON"))
-                        .replace("|VALUE|", "0"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/LegacyCommonLvl1ModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/LegacyFusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/COMMON"))
-                        .replace("|VALUE|", "1"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/LegacyCommonLvl2ModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/LegacyFusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/COMMON"))
-                        .replace("|VALUE|", "2"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/LegacyCommonLvl3ModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/LegacyFusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/COMMON"))
-                        .replace("|VALUE|", "3"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/LegacyCommonLvl4ModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/LegacyFusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/COMMON"))
-                        .replace("|VALUE|", "4"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/LegacyCommonLvl5ModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/LegacyFusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/COMMON"))
-                        .replace("|VALUE|", "5"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/LegacyCommonLvl6ModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/LegacyFusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/COMMON"))
-                        .replace("|VALUE|", "6"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/LegacyCommonLvl7ModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/LegacyFusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/COMMON"))
-                        .replace("|VALUE|", "7"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/LegacyCommonLvl8ModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/LegacyFusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/COMMON"))
-                        .replace("|VALUE|", "8"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/LegacyCommonLvl9ModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/LegacyFusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/COMMON"))
-                        .replace("|VALUE|", "9"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/LegacyCommonLvl10ModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/LegacyFusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/COMMON"))
-                        .replace("|VALUE|", "10"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/LegacyUncommonModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/LegacyFusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/UNCOMMON"))
-                        .replace("|VALUE|", "0"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/LegacyUncommonLvl1ModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/LegacyFusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/UNCOMMON"))
-                        .replace("|VALUE|", "1"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/LegacyUncommonLvl2ModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/LegacyFusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/UNCOMMON"))
-                        .replace("|VALUE|", "2"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/LegacyUncommonLvl3ModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/LegacyFusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/UNCOMMON"))
-                        .replace("|VALUE|", "3"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/LegacyUncommonLvl4ModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/LegacyFusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/UNCOMMON"))
-                        .replace("|VALUE|", "4"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/LegacyUncommonLvl5ModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/LegacyFusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/UNCOMMON"))
-                        .replace("|VALUE|", "5"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/LegacyUncommonLvl6ModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/LegacyFusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/UNCOMMON"))
-                        .replace("|VALUE|", "6"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/LegacyUncommonLvl7ModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/LegacyFusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/UNCOMMON"))
-                        .replace("|VALUE|", "7"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/LegacyUncommonLvl8ModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/LegacyFusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/UNCOMMON"))
-                        .replace("|VALUE|", "8"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/LegacyUncommonLvl9ModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/LegacyFusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/UNCOMMON"))
-                        .replace("|VALUE|", "9"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/LegacyUncommonLvl10ModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/LegacyFusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/UNCOMMON"))
-                        .replace("|VALUE|", "10"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/LegacyRareModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/LegacyFusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/RARE"))
-                        .replace("|VALUE|", "0"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/LegacyRareLvl1ModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/LegacyFusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/RARE"))
-                        .replace("|VALUE|", "1"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/LegacyRareLvl2ModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/LegacyFusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/RARE"))
-                        .replace("|VALUE|", "2"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/LegacyRareLvl3ModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/LegacyFusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/RARE"))
-                        .replace("|VALUE|", "3"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/LegacyRareLvl4ModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/LegacyFusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/RARE"))
-                        .replace("|VALUE|", "4"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/LegacyRareLvl5ModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/LegacyFusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/RARE"))
-                        .replace("|VALUE|", "5"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/LegacyRareLvl6ModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/LegacyFusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/RARE"))
-                        .replace("|VALUE|", "6"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/LegacyRareLvl7ModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/LegacyFusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/RARE"))
-                        .replace("|VALUE|", "7"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/LegacyRareLvl8ModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/LegacyFusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/RARE"))
-                        .replace("|VALUE|", "8"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/LegacyRareLvl9ModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/LegacyFusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/RARE"))
-                        .replace("|VALUE|", "9"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/LegacyRareLvl10ModFuser",
-                    name: loc("code_fusionCore")
-                        .replace("|TYPE|", getAddDict("/Lotus/Language/Items/LegacyFusionPart"))
-                        .replace("|RARITY|", getAddDict("/Lotus/Language/Labels/RARE"))
-                        .replace("|VALUE|", "10"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Fusers/LegendaryModFuser",
-                    name: getAddDict("/Lotus/Language/Items/LegendaryFusionPart"),
-                    fusionLimit: 0
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/CosmeticEnhancers/Peculiars/CyoteMod",
-                    name: getAddDict("/Lotus/Language/Mods/PerculiarCyoteMod")
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarPickupBonusModIntermediate",
-                    name: getAddDict("/Lotus/Language/Items/WarframeModPickupBonus") + " " + loc("code_badItem")
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Warframe/AvatarStaminaCostMultiplierMod",
-                    name: getAddDict("/Lotus/Language/Items/WarframeModStaminaCost")
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Warframe/AvatarShieldToStaminaMod",
-                    name: getAddDict("/Lotus/Language/Items/WarframeModShieldToStamina"),
-                    fusionLimit: 3
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Warframe/AvatarStaminaMaxMod",
-                    name: getAddDict("/Lotus/Language/Items/WarframeModStaminaMax")
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Warframe/AvatarStaminaRechargeRateMod",
-                    name: getAddDict("/Lotus/Language/Items/WarframeModStaminaRechargeRate")
-                },
-                {
-                    uniqueName: "/Lotus/Upgrades/Mods/Melee/WeaponStaminaBonusMod",
-                    name: getAddDict("/Lotus/Language/Items/MeleeModStaminaBonus")
-                }
-            );
 
             // Add modular weapons
             data.OperatorAmps.push({
@@ -1846,7 +1418,7 @@ function fetchItemList() {
                     const nameToItems = {};
                     items.forEach(item => {
                         if (item.challengeType) {
-                            item.subtype = loc("worldState_nightwaveChallenge_" + item.challengeType);
+                            item.subtype = `(${loc("worldState_nightwaveChallenge_" + item.challengeType)})`;
                         }
                         item.name = item.name.replace(/<.+>/g, "").trim();
                         if (item.name == "") {
@@ -1866,6 +1438,10 @@ function fetchItemList() {
                             ].includes(item.uniqueName)
                         ) {
                             item.name = loc("code_updateSuffix").replace("|TYPE|", item.name).replace("|VALUE|", "5");
+                        }
+                        if (item.fusionCore) {
+                            item.name += ` (${item.fusionCore.rarity})`;
+                            item.subtype = `★ ${item.fusionCore.level}/${item.fusionCore.maxLevel}`;
                         }
                         if ("badReason" in item) {
                             if (item.badReason == "starter") {
@@ -2527,8 +2103,7 @@ async function populateInventoryRoute() {
                 const td = document.createElement("td");
                 td.textContent = itemMap[item.ItemType]?.name ?? item.ItemType;
                 if (item.ItemCount > 1) {
-                    td.innerHTML +=
-                        " <span title='" + loc("code_count") + "'>🗍 " + parseInt(item.ItemCount) + "</span>";
+                    td.innerHTML += iconStat("code_count", "🗍", parseInt(item.ItemCount));
                 }
                 tr.appendChild(td);
             }
@@ -2885,12 +2460,9 @@ single.getRoute("/webui/mods").on("beforeload", async function () {
                         console.warn("malformed riven", { rivenType, fingerprint });
                         td.textContent += " [Malformed Riven]";
                     }
-                    td.innerHTML +=
-                        " <span title='" + loc("code_buffsNumber") + "'>▲ " + fingerprint.buffs.length + "</span>";
-                    td.innerHTML +=
-                        " <span title='" + loc("code_cursesNumber") + "'>▼ " + fingerprint.curses.length + "</span>";
-                    td.innerHTML +=
-                        " <span title='" + loc("code_rerollsNumber") + "'>⟳ " + (fingerprint.rerolls ?? 0) + "</span>";
+                    td.innerHTML += iconStat("code_buffsNumber", "▲", fingerprint.buffs.length);
+                    td.innerHTML += iconStat("code_cursesNumber", "▼", fingerprint.curses.length);
+                    td.innerHTML += iconStat("code_rerollsNumber", "⟳", fingerprint.rerolls ?? 0);
                     tr.appendChild(td);
                 }
                 {
@@ -2922,8 +2494,9 @@ single.getRoute("/webui/mods").on("beforeload", async function () {
             }
         }
         const tr = document.createElement("tr");
-        const rank = parseInt(JSON.parse(item.UpgradeFingerprint).lvl);
-        const maxRank = itemMap[item.ItemType]?.fusionLimit ?? 5;
+        const fusionCore = itemMap[item.ItemType]?.fusionCore;
+        const rank = fusionCore?.level ?? parseInt(JSON.parse(item.UpgradeFingerprint).lvl);
+        const maxRank = fusionCore?.maxLevel ?? itemMap[item.ItemType]?.fusionLimit ?? 5;
         {
             const td = document.createElement("td");
             td.textContent = itemMap[item.ItemType]?.name ?? item.ItemType;
@@ -2934,14 +2507,14 @@ single.getRoute("/webui/mods").on("beforeload", async function () {
             } else if (itemMap[item.ItemType]?.badReason == "notraw") {
                 // Assuming this is a riven with a pending challenge, so rank would be N/A, but otherwise it's fine.
             } else if (!Number.isNaN(rank)) {
-                td.innerHTML += " <span title='" + loc("code_rank") + "'>★ " + rank + "/" + maxRank + "</span>";
+                td.innerHTML += iconStat("code_rank", "★", rank + "/" + maxRank);
             }
             tr.appendChild(td);
         }
         {
             const td = document.createElement("td");
             td.classList = "text-end text-nowrap";
-            if (rank < maxRank) {
+            if (rank < maxRank && !fusionCore) {
                 const a = document.createElement("a");
                 a.href = "#";
                 a.onclick = function (event) {
@@ -2976,24 +2549,25 @@ single.getRoute("/webui/mods").on("beforeload", async function () {
     });
     data.RawUpgrades.forEach(item => {
         if (item.ItemCount > 0) {
-            const maxRank = itemMap[item.ItemType]?.fusionLimit ?? 5;
+            const fusionCore = itemMap[item.ItemType]?.fusionCore;
+            const rank = fusionCore?.level ?? 0;
+            const maxRank = fusionCore?.maxLevel ?? itemMap[item.ItemType]?.fusionLimit ?? 5;
             const tr = document.createElement("tr");
             {
                 const td = document.createElement("td");
                 td.textContent = itemMap[item.ItemType]?.name ?? item.ItemType;
                 if (maxRank > 0) {
-                    td.innerHTML += " <span title='" + loc("code_rank") + "'>★ 0/" + maxRank + "</span>";
+                    td.innerHTML += iconStat("code_rank", "★", rank + "/" + maxRank);
                 }
                 if (item.ItemCount > 1) {
-                    td.innerHTML +=
-                        " <span title='" + loc("code_count") + "'>🗍 " + parseInt(item.ItemCount) + "</span>";
+                    td.innerHTML += iconStat("code_count", "🗍", parseInt(item.ItemCount));
                 }
                 tr.appendChild(td);
             }
             {
                 const td = document.createElement("td");
                 td.classList = "text-end text-nowrap";
-                if (maxRank != 0) {
+                if (maxRank != 0 && !fusionCore) {
                     const a = document.createElement("a");
                     a.href = "#";
                     a.onclick = function (event) {
@@ -5605,7 +5179,7 @@ single.getRoute("#guild-route").on("beforeload", function () {
                             const td = document.createElement("td");
                             td.textContent = itemMap[item.ItemType]?.name ?? item.ItemType;
                             if (item.ItemCount > 1) {
-                                td.innerHTML += ` <span title='${loc("code_count")}'>🗍 ${parseInt(item.ItemCount)}</span>`;
+                                td.innerHTML += iconStat("code_count", "🗍", parseInt(item.ItemCount));
                             }
                             tr.appendChild(td);
                         }

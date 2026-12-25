@@ -58,6 +58,7 @@ import {
     ExportWarframes,
     ExportWeapons
 } from "warframe-public-export-plus";
+import supplementalUpgradesJson from "../../static/fixed_responses/supplementalUpgrades.json" with { type: "json" };
 import dict_en_supp from "../../static/fixed_responses/supplementalDict/en.json" with { type: "json" };
 import dict_de_supp from "../../static/fixed_responses/supplementalDict/de.json" with { type: "json" };
 import dict_es_supp from "../../static/fixed_responses/supplementalDict/es.json" with { type: "json" };
@@ -1236,6 +1237,7 @@ export const supplementalSuits: Record<string, IPowersuit> = {
 };
 
 export const supplementalUpgrades: Record<string, IUpgrade> = {
+    ...(supplementalUpgradesJson as Record<string, IUpgrade>),
     // removed in 2017.03.06.29.02.13
     "/Lotus/Upgrades/Mods/Aura/PlayerElectricityImmunityAuraMod": {
         name: "/Lotus/Language/Items/PlayerElectricityImmunityBuffName",

@@ -23,7 +23,6 @@ dict = {
     code_deleteAccountConfirm: `确定要删除您的账户 |DISPLAYNAME|(|EMAIL|) 吗?此操作不可撤销.`,
     code_deletePossessedAccountConfirm: `确定要删除账户 |DISPLAYNAME| 吗?此操作不可撤销.`,
     code_range: `范围: |MIN| - |MAX|`,
-    code_fusionCore: `|TYPE| (|RARITY| ★ |VALUE|)`,
     code_U5Mod: `|TYPE| Mod `,
     code_updateSuffix: `|TYPE| (U|VALUE|)`,
     code_starter: `|MOD| (|FLAWED|)`,

@@ -23,7 +23,6 @@ dict = {
     code_deleteAccountConfirm: `Вы уверены, что хотите удалить аккаунт |DISPLAYNAME| (|EMAIL|)? Это действие нельзя отменить.`,
     code_deletePossessedAccountConfirm: `Вы уверены, что хотите удалить аккаунт |DISPLAYNAME|? Это действие нельзя отменить.`,
     code_range: `Диапазон: |MIN| - |MAX|`,
-    code_fusionCore: `|TYPE| (|RARITY| ★ |VALUE|)`,
     code_U5Mod: `Мод для |TYPE|`,
     code_updateSuffix: `|TYPE| (U|VALUE|)`,
     code_starter: `|MOD| (|FLAWED|)`,

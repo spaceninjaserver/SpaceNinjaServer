@@ -15,8 +15,7 @@ import {
     ExportRelics,
     ExportRewards,
     ExportRecipes,
-    ExportResources,
-    ExportUpgrades
+    ExportResources
 } from "warframe-public-export-plus";
 import type { IMissionInventoryUpdateRequest, IRewardInfo } from "../types/requestTypes.ts";
 import { logger } from "../utils/logger.ts";
@@ -82,6 +81,7 @@ import {
     getLevelKeyRewards,
     getMissionDeck,
     getRegion,
+    getUpgrade,
     supplementalRecipes,
     toStoreItem
 } from "./itemDataService.ts";
@@ -2038,7 +2038,7 @@ export const addMissionRewards = async (
         if (inventory.NemesisTaxedMiscItems) {
             for (const { ItemType, ItemCount } of inventory.NemesisTaxedMiscItems) {
                 RecoveredItemInfo.RecoveredMiscItems.push({ ItemType, ItemCount });
-                if (ItemType in ExportUpgrades) {
+                if (getUpgrade(ItemType)) {
                     addMods(inventory, [{ ItemType, ItemCount }]);
                 } else if (
                     ItemType in ExportResources &&

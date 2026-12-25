@@ -22,7 +22,8 @@ import gameToBuildVersionInt from "../../constants/gameToBuildVersionInt.ts";
 import type { TInventoryDatabaseDocument } from "../../models/inventoryModels/inventoryModel.ts";
 import { importEquipment, importUpgrade } from "../../services/importService.ts";
 import { Guild } from "../../models/guildModel.ts";
-import { ExportArcanes, ExportResources, ExportUpgrades, type TRarity } from "warframe-public-export-plus";
+import { getUpgrade } from "../../services/itemDataService.ts";
+import { ExportArcanes, ExportResources, type TRarity } from "warframe-public-export-plus";
 import { getInfNodes, getNemesisManifest } from "../../helpers/nemesisHelpers.ts";
 import { PendingTrade } from "../../models/tradingModel.ts";
 import type { HydratedDocument, QueryFilter } from "mongoose";
@@ -386,8 +387,7 @@ const calcuateTax = (offer: ITradeOffer): number => {
                     tax += LEGENDARY_ARCANE_TAX_RATES[(JSON.parse(item.UpgradeFingerprint!) as { lvl: number }).lvl];
                 }
             } else {
-                // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-                tax += RARITY_TAX_RATES[ExportUpgrades[item.ItemType]?.rarity ?? "COMMON"];
+                tax += RARITY_TAX_RATES[getUpgrade(item.ItemType)?.rarity ?? "COMMON"];
             }
         }
     }
@@ -396,7 +396,7 @@ const calcuateTax = (offer: ITradeOffer): number => {
             tax +=
                 RARITY_TAX_RATES[
                     // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-                    ExportUpgrades[item.ItemType]?.rarity ?? ExportArcanes[item.ItemType]?.rarity ?? "COMMON"
+                    getUpgrade(item.ItemType)?.rarity ?? ExportArcanes[item.ItemType]?.rarity ?? "COMMON"
                 ] * item.ItemCount;
         }
     }

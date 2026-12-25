@@ -14,7 +14,7 @@ import {
     ExportWarframes,
     ExportWeapons
 } from "warframe-public-export-plus";
-import { fromStoreItem, isStoreItem, supplementalSuits, toStoreItem } from "./itemDataService.ts";
+import { fromStoreItem, isStoreItem, supplementalSuits, supplementalUpgrades, toStoreItem } from "./itemDataService.ts";
 import type { IInventoryChanges } from "../types/purchaseTypes.ts";
 import { getAccountFromSuffixedName, getSuffixedName, type TAccountDocument } from "./loginService.ts";
 import {
@@ -37,6 +37,7 @@ const getItemsUnknownToBuild = (buildVersion: number): string[] => {
             supplementalSuits,
             ExportWeapons,
             ExportUpgrades,
+            supplementalUpgrades,
             ExportRelics
         ];
         for (const exp of exports) {

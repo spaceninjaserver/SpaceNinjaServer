@@ -23,7 +23,6 @@ dict = {
     code_deleteAccountConfirm: `Ви впевнені, що хочете видалити обліковий запис |DISPLAYNAME| (|EMAIL|)? Цю дію не можна скасувати.`,
     code_deletePossessedAccountConfirm: `[UNTRANSLATED] Are you sure you want to delete the account |DISPLAYNAME|? This action cannot be undone.`,
     code_range: `[UNTRANSLATED] Range: |MIN| - |MAX|`,
-    code_fusionCore: `|TYPE| (|RARITY| ★ |VALUE|)`,
     code_U5Mod: `[UNTRANSLATED] |TYPE| Mod`,
     code_updateSuffix: `[UNTRANSLATED] |TYPE| (U|VALUE|)`,
     code_starter: `|MOD| (|FLAWED|)`,
