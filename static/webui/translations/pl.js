@@ -320,6 +320,8 @@ dict = {
     cheats_fastDojoRoomDestruction: `Szybkie niszczenie pomieszczeń w dojo`,
     cheats_noDojoResearchCosts: `Brak kosztów badań w dojo`,
     cheats_noDojoResearchTime: `Brak czasu badań w dojo`,
+    cheats_noSolarRailCosts: `[UNTRANSLATED] No Solar Rail Costs`,
+    cheats_noSolarRailTime: `[UNTRANSLATED] No Solar Rail Build Time`,
     cheats_fastClanAscension: `Szybkie wstąpienie klanu`,
     cheats_missionsCanGiveAllRelics: `Misje dropią wszystkie relikty`,
     cheats_exceptionalRelicsAlwaysGiveBronzeReward: `Wyjątkowe relikty zawsze dają brązową nagrode`,

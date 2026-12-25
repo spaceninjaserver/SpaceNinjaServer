@@ -1,6 +1,8 @@
 import type { TGuildDatabaseDocument } from "../models/guildModel.ts";
 import type { IGuildCheats } from "../types/guildTypes.ts";
 import { processGuildTechProjectContributionsUpdate } from "./guildService.ts";
+import { getRecipe } from "./itemDataService.ts";
+import { BV_LATEST } from "../constants/gameVersions.ts";
 
 interface IClanLockCheat {
     isGuildInIdealState: (guild: TGuildDatabaseDocument) => boolean;
@@ -95,6 +97,29 @@ export const clanLockCheats: Partial<Record<keyof IGuildCheats, IClanLockCheat>>
             return Promise.resolve([
                 //`{"from":"000000000000000000000000","to":"clan","msg":{"dojoMsgType":3,"g":true,"a":false}}`
             ]);
+        }
+    },
+    noSolarRailCosts: {
+        isGuildInIdealState: (guild: TGuildDatabaseDocument) =>
+            (guild.VaultPendingRecipes ?? []).every(x => x.CompletionTime),
+        cleanupGuild: (guild: TGuildDatabaseDocument) => {
+            for (const pending of guild.VaultPendingRecipes!) {
+                const { buildTime } = getRecipe(pending.RecipeType, BV_LATEST)!;
+                pending.CompletionTime ??= new Date(Date.now() + (guild.noSolarRailTime ? 0 : buildTime) * 1000);
+            }
+            return Promise.resolve([]);
+        }
+    },
+    noSolarRailTime: {
+        isGuildInIdealState: (guild: TGuildDatabaseDocument) =>
+            (guild.VaultPendingRecipes ?? []).every(x => !x.CompletionTime || x.CompletionTime.getTime() <= Date.now()),
+        cleanupGuild: (guild: TGuildDatabaseDocument) => {
+            for (const pending of guild.VaultPendingRecipes!) {
+                if (pending.CompletionTime && pending.CompletionTime.getTime() > Date.now()) {
+                    pending.CompletionTime = new Date();
+                }
+            }
+            return Promise.resolve([]);
         }
     }
 };

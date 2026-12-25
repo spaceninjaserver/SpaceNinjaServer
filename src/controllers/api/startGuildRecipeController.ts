@@ -55,7 +55,10 @@ export const startGuildRecipeController: RequestHandler = async (req, res) => {
         ParentRoom: new Types.ObjectId(payload.ParentRoom),
         ParentGuildId: guild._id,
         Type: recipe.resultType,
-        RecipeType: payload.Recipe
+        RecipeType: payload.Recipe,
+        CompletionTime: guild.noSolarRailCosts
+            ? new Date(Date.now() + (guild.noSolarRailTime ? 0 : recipe.buildTime) * 1000)
+            : undefined
     });
     await vault.save();
 

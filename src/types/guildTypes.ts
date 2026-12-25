@@ -46,6 +46,8 @@ export interface IGuildCheats {
     noDojoDecoBuildStage?: boolean;
     noDojoResearchCosts?: boolean;
     noDojoResearchTime?: boolean;
+    noSolarRailCosts?: boolean;
+    noSolarRailTime?: boolean;
     fastClanAscension?: boolean;
 }
 

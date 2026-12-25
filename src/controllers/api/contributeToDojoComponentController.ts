@@ -85,7 +85,7 @@ export const contributeToDojoComponentController: RequestHandler = async (req, r
             name: "",
             description: "",
             icon: "",
-            time: recipe.buildTime,
+            time: guild.noSolarRailTime ? 0 : recipe.buildTime,
             price: recipe.buildPrice,
             ingredients: recipe.ingredients,
             resultType: recipe.resultType,

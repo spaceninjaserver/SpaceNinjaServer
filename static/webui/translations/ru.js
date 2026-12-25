@@ -320,6 +320,8 @@ dict = {
     cheats_fastDojoRoomDestruction: `Мгновенные уничтожение комнат Додзё`,
     cheats_noDojoResearchCosts: `Бесплатные исследование Додзё`,
     cheats_noDojoResearchTime: `Мгновенные исследование Додзё`,
+    cheats_noSolarRailCosts: `Бесплатное строительство Солнечных монорельсов`,
+    cheats_noSolarRailTime: `Мгновенное строительство Солнечных монорельсов`,
     cheats_fastClanAscension: `Мгновенное вознесение клана`,
     cheats_missionsCanGiveAllRelics: `Миссии могут давать все реликвии`,
     cheats_exceptionalRelicsAlwaysGiveBronzeReward: `Необычные реликвии всегда дают бронзовую награду`,

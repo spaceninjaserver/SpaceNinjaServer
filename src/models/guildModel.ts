@@ -222,6 +222,8 @@ const guildSchema = new Schema<IGuildDatabase>(
         fastDojoRoomDestruction: Boolean,
         noDojoResearchCosts: Boolean,
         noDojoResearchTime: Boolean,
+        noSolarRailCosts: Boolean,
+        noSolarRailTime: Boolean,
         fastClanAscension: Boolean,
 
         Name: { type: String, required: true, unique: true },
