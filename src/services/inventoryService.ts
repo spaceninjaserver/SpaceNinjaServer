@@ -3093,7 +3093,7 @@ export const addMissionComplete = (
     const itemIndex = Missions.findIndex(item => item.Tag === Tag);
 
     if (itemIndex !== -1) {
-        Missions[itemIndex].Completes += Completes;
+        Missions[itemIndex].Completes += Math.min(Completes, 1);
         if (Completes && Tier) {
             Missions[itemIndex].Tier = Tier;
         }
