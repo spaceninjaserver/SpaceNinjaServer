@@ -1,4 +1,6 @@
 [
+  "/Lotus/Language/Items/CarrierPrimaryPreceptDesc",
+  "/Lotus/Language/Items/CarrierPrimaryPreceptName",
   "/Lotus/Language/Items/PlayerElectricityImmunityBuffName",
   "/Lotus/Language/Items/PlayerElectricityImmunityBuffDesc",
   "/Lotus/Language/Items/PlayerFireImmunityBuffName",
@@ -11,6 +13,11 @@
   "/Lotus/Language/Items/PlayerXPBuffDesc",
   "/Lotus/Language/Items/BossNavCode",
   "/Lotus/Language/Items/BasicSolarRailName",
+  "/Lotus/Language/Items/SwiftDethStoreItemDesc",
+  "/Lotus/Language/Items/SwiftDethStoreItemName",
+  "/Lotus/Language/Items/WarriorStoreItemDesc",
+  "/Lotus/Language/Items/WarriorStoreItemName",
+  "/Lotus/Language/Mods/TnCrossAttackName",
   "/Lotus/Language/Store/ItemColorPalette",
   "/Lotus/Language/Game/Stalker",
   "/Lotus/Language/Game/Rank_Creator",

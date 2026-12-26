@@ -1141,7 +1141,7 @@ export const addItem = async (
                     if (quantity != 1) {
                         throw new Error(`unexpected acquisition quantity of Sentinels: got ${quantity}, expected 1`);
                     }
-                    return addSentinel(inventory, typeName, premiumPurchase);
+                    return addSentinel(inventory, typeName, premiumPurchase, {}, buildVersion);
                 }
                 case "Game":
                 case "JadeShadowsPart2Mission": {
@@ -1500,12 +1500,27 @@ export const giveMoaPetDefaultWeapon = (
     }
 };
 
+// Attack precepts before they were replaced by Assault Mode in U24
+const legacyAttackPrecepts: Record<string, string> = {
+    "/Lotus/Types/Sentinels/SentinelPowersuits/CarrierPowerSuit": "/Lotus/Types/Sentinels/SentinelPrecepts/BoomStick",
+    "/Lotus/Types/Sentinels/SentinelPowersuits/PrimeCarrierPowerSuit":
+        "/Lotus/Types/Sentinels/SentinelPrecepts/BoomStick",
+    "/Lotus/Types/Sentinels/SentinelPowersuits/DethCubePowerSuit": "/Lotus/Types/Sentinels/SentinelPrecepts/SwiftDeth",
+    "/Lotus/Types/Sentinels/SentinelPowersuits/PrimeDethCubePowerSuit":
+        "/Lotus/Types/Sentinels/SentinelPrecepts/SwiftDeth",
+    "/Lotus/Types/Sentinels/SentinelPowersuits/TnSentinelCrossPowerSuit":
+        "/Lotus/Types/Sentinels/SentinelPrecepts/TnCrossAttack",
+    "/Lotus/Types/Sentinels/SentinelPowersuits/WyrmPowerSuit": "/Lotus/Types/Sentinels/SentinelPrecepts/Warrior",
+    "/Lotus/Types/Sentinels/SentinelPowersuits/PrimeWyrmPowerSuit": "/Lotus/Types/Sentinels/SentinelPrecepts/Warrior"
+};
+
 //TODO: maybe genericMethod for all the add methods, they share a lot of logic
 const addSentinel = (
     inventory: TInventoryDatabaseDocument,
     sentinelName: string,
     premiumPurchase: boolean,
-    inventoryChanges: IInventoryChanges = {}
+    inventoryChanges: IInventoryChanges = {},
+    buildVersion: number = BV_LATEST
 ): IInventoryChanges => {
     // Sentinel itself occupies a slot in the sentinels bin
     combineInventoryChanges(inventoryChanges, occupySlot(inventory, eInventorySlot.SENTINELS, premiumPurchase));
@@ -1515,12 +1530,21 @@ const addSentinel = (
         addSentinelWeapon(inventory, ExportSentinels[sentinelName].defaultWeapon, premiumPurchase, inventoryChanges);
     }
 
-    const configs: IItemConfig[] = applyDefaultUpgrades(
-        inventory,
-        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-        ExportSentinels[sentinelName]?.defaultUpgrades,
-        inventoryChanges
-    );
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+    let defaultUpgrades = ExportSentinels[sentinelName]?.defaultUpgrades;
+    if (buildVersion < gameToBuildVersionInt["24.0.0"] && sentinelName in legacyAttackPrecepts) {
+        defaultUpgrades = defaultUpgrades?.map(x =>
+            x.ItemType == "/Lotus/Types/Sentinels/SentinelPrecepts/SentinelAttack"
+                ? { ...x, ItemType: legacyAttackPrecepts[sentinelName] }
+                : x
+        );
+    }
+    if (buildVersion < gameToBuildVersionInt["19.0.0"]) {
+        defaultUpgrades = defaultUpgrades?.filter(
+            x => x.ItemType != "/Lotus/Types/Sentinels/SentinelPrecepts/UniversalVacuum"
+        );
+    }
+    const configs: IItemConfig[] = applyDefaultUpgrades(inventory, defaultUpgrades, inventoryChanges);
 
     const sentinelIndex =
         inventory.Sentinels.push({
