@@ -1,0 +1,160 @@
+{
+  "/Lotus/Types/Game/MissionDecks/RaidRewards/HekRaid": [
+    [
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Defensive/ArmourOnDamage",
+        "itemCount": 1,
+        "probability": 0.1897
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Defensive/CritChanceOnDamage",
+        "itemCount": 1,
+        "probability": 0.0246
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Defensive/HealthRegenOnDamage",
+        "itemCount": 1,
+        "probability": 0.0029
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Defensive/InstantShieldOnDamage",
+        "itemCount": 1,
+        "probability": 0.0029
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Defensive/SpeedOnDamage",
+        "itemCount": 1,
+        "probability": 0.0246
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Defensive/SpeedOnParry",
+        "itemCount": 1,
+        "probability": 0.0246
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnHeadshot",
+        "itemCount": 1,
+        "probability": 0.0029
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Offensive/InvisibilityOnFinisher",
+        "itemCount": 1,
+        "probability": 0.1897
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Offensive/LongGunDamageOnHeadshot",
+        "itemCount": 1,
+        "probability": 0.0246
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Offensive/LongGunSpeedOnCrit",
+        "itemCount": 1,
+        "probability": 0.0246
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Offensive/MeleeSpeedOnHit",
+        "itemCount": 1,
+        "probability": 0.1897
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Utility/PistolDamageOnReload",
+        "itemCount": 1,
+        "probability": 0.1897
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Utility/RadialHealOnHealthPickup",
+        "itemCount": 1,
+        "probability": 0.0029
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Utility/RadialKnockdownOnEnergyPickup",
+        "itemCount": 1,
+        "probability": 0.0246
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Defensive/ElectricityProcResist",
+        "itemCount": 1,
+        "probability": 0.0029
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Defensive/FireProcResist",
+        "itemCount": 1,
+        "probability": 0.0246
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Defensive/FreezeProcResist",
+        "itemCount": 1,
+        "probability": 0.0246
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Defensive/MagneticProcResist",
+        "itemCount": 1,
+        "probability": 0.0246
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Defensive/RadiationProcResist",
+        "itemCount": 1,
+        "probability": 0.0029
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Defensive/SlashProcResist",
+        "itemCount": 1,
+        "probability": 0.0029
+      }
+    ]
+  ],
+  "/Lotus/Types/Game/MissionDecks/RaidRewards/NightmareHekRaid": [
+    [
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Defensive/HealthRegenOnDamage",
+        "itemCount": 1,
+        "probability": 0.1
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Defensive/InstantShieldOnDamage",
+        "itemCount": 1,
+        "probability": 0.1
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnHeadshot",
+        "itemCount": 1,
+        "probability": 0.1
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Utility/RadialHealOnHealthPickup",
+        "itemCount": 1,
+        "probability": 0.1
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Defensive/ElectricityProcResist",
+        "itemCount": 1,
+        "probability": 0.1
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Defensive/RadiationProcResist",
+        "itemCount": 1,
+        "probability": 0.1
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Defensive/SlashProcResist",
+        "itemCount": 1,
+        "probability": 0.1
+      },
+      {
+        "type": "/Lotus/StoreItems/Types/Recipes/Components/NeuralSensorResourceBlueprint",
+        "itemCount": 1,
+        "probability": 0.1
+      },
+      {
+        "type": "/Lotus/StoreItems/Types/Recipes/Components/NeurodeResourceBlueprint",
+        "itemCount": 1,
+        "probability": 0.1
+      },
+      {
+        "type": "/Lotus/StoreItems/Types/Recipes/Components/OrokinCellResourceBlueprint",
+        "itemCount": 1,
+        "probability": 0.1
+      }
+    ]
+  ]
+}

@@ -4231,6 +4231,7 @@ const legacySolarMapCache = new WeakMap<legacyCacheKey, Record<string, IRegion>>
 const legacySyndicatesCache = new WeakMap<legacyCacheKey, ISyndicate>();
 const legacyVendorsCache = new WeakMap<legacyCacheKey, IVendor>();
 const legacyLoginRewardsCache = new WeakMap<legacyCacheKey, ILegacyLoginReward[]>();
+const legacyRaidRewardsCache = new WeakMap<legacyCacheKey, Record<string, TMissionDeck>>();
 
 const getLegacyCacheKey = (target: string, version: string): legacyCacheKey => {
     const id = `${target}:${version}`;
@@ -5912,6 +5913,13 @@ export const getMissionDeck = (uniqueName: string, buildVersion: number): Readon
     }
     if (buildVersion < gameToBuildVersionInt["26.0.0"] && uniqueName in preU26SpyMissionDecks) {
         return preU26SpyMissionDecks[uniqueName];
+    }
+    if (uniqueName.startsWith("/Lotus/Types/Game/MissionDecks/RaidRewards/")) {
+        const target = "RaidRewards";
+        const version = getLegacyDataVersionSync(target, buildVersion);
+        if (version) {
+            return getLegacyDataSync(legacyRaidRewardsCache, target, version)[uniqueName];
+        }
     }
     return ExportRewards[uniqueName] ?? supplementalMissionDecks[uniqueName];
 };

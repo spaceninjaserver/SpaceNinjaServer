@@ -1,0 +1,76 @@
+{
+  "/Lotus/Types/Game/MissionDecks/RaidRewards/HekRaid": [
+    [
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Defensive/ArmourOnDamage",
+        "itemCount": 1,
+        "probability": 0.0369
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Defensive/CritChanceOnDamage",
+        "itemCount": 1,
+        "probability": 0.0369
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Defensive/HealthRegenOnDamage",
+        "itemCount": 1,
+        "probability": 0.004
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Defensive/InstantShieldOnDamage",
+        "itemCount": 1,
+        "probability": 0.004
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Defensive/SpeedOnDamage",
+        "itemCount": 1,
+        "probability": 0.0369
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Defensive/SpeedOnParry",
+        "itemCount": 1,
+        "probability": 0.004
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnHeadshot",
+        "itemCount": 1,
+        "probability": 0.0369
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Offensive/InvisibilityOnFinisher",
+        "itemCount": 1,
+        "probability": 0.0369
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Offensive/LongGunDamageOnHeadshot",
+        "itemCount": 1,
+        "probability": 0.004
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Offensive/LongGunSpeedOnCrit",
+        "itemCount": 1,
+        "probability": 0.0369
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Offensive/MeleeSpeedOnHit",
+        "itemCount": 1,
+        "probability": 0.004
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Utility/PistolDamageOnReload",
+        "itemCount": 1,
+        "probability": 0.2529
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Utility/RadialHealOnHealthPickup",
+        "itemCount": 1,
+        "probability": 0.2529
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Utility/RadialKnockdownOnEnergyPickup",
+        "itemCount": 1,
+        "probability": 0.2529
+      }
+    ]
+  ]
+}

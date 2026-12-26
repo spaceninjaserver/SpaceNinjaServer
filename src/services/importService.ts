@@ -633,7 +633,10 @@ export const importInventory = (db: TInventoryDatabaseDocument, client: Partial<
         db.SongChallenges = client.SongChallenges;
     }
     if (client.Missions !== undefined) {
-        db.Missions = client.Missions;
+        db.Missions = client.Missions.map(mission => ({
+            ...mission,
+            RewardsCooldownTime: convertOptionalDate(mission.RewardsCooldownTime)
+        }));
     }
     if (client.PeriodicMissionCompletions !== undefined) {
         db.PeriodicMissionCompletions = client.PeriodicMissionCompletions.map(convertPeriodicMissionCompletion);

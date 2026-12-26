@@ -115,6 +115,7 @@ import {
     getNodeFromGalleonRescueAlertOid
 } from "./worldStateService.ts";
 import { config, shouldDoServerQol } from "./configService.ts";
+import { unixTimesInMs } from "../constants/timeConstants.ts";
 import libraryDailyTasks from "../../static/fixed_responses/libraryDailyTasks.json" with { type: "json" };
 import type { IGoal, ISyndicateJob, ISyndicateMissionInfo } from "../types/worldStateTypes.ts";
 import { convertFromLegacyFingerprint, fromOid, idToDay, toObjectId, toOid2 } from "../helpers/inventoryHelpers.ts";
@@ -1520,6 +1521,17 @@ export const addMissionRewards = async (
     if (levelKeyName) {
         const fixedLevelRewards = getLevelKeyRewards(levelKeyName, buildVersion);
         logger.trace("fixedLevelRewards", fixedLevelRewards);
+        if (fixedLevelRewards.levelKeyRewards?.droptable?.startsWith("/Lotus/Types/Game/MissionDecks/RaidRewards/")) {
+            let mission = inventory.Missions.find(x => x.Tag == levelKeyName);
+            if (mission?.RewardsCooldownTime && mission.RewardsCooldownTime.getTime() > Date.now()) {
+                fixedLevelRewards.levelKeyRewards = { ...fixedLevelRewards.levelKeyRewards, droptable: undefined };
+            } else if (getMissionDeck(fixedLevelRewards.levelKeyRewards.droptable, buildVersion)) {
+                mission ??= inventory.Missions[inventory.Missions.push({ Tag: levelKeyName, Completes: 0 }) - 1];
+                mission.RewardsCooldownTime = new Date(
+                    (Math.trunc(Date.now() / unixTimesInMs.day) + 1) * unixTimesInMs.day
+                );
+            }
+        }
         if (fixedLevelRewards.levelKeyRewards) {
             missionCompletionCredits += await addFixedLevelRewards(
                 fixedLevelRewards.levelKeyRewards,

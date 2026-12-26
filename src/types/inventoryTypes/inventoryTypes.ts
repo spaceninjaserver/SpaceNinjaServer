@@ -175,6 +175,7 @@ export interface IInventoryDatabase
             | "FocusLoadouts"
             | "ChallengeInstanceStates"
             | "PeriodicMissionCompletions"
+            | "Missions"
             | "FusionTreasures"
             | "PendingTrades"
             | "StepSequencers"
@@ -203,6 +204,7 @@ export interface IInventoryDatabase
     Created: Date;
     CurrentLoadOutIds: Types.ObjectId[];
     TrainingDate: Date;
+    Missions: IMissionDatabase[];
     LoadOutPresets: Types.ObjectId; // LoadOutPresets changed from ILoadOutPresets to Types.ObjectId for population
     //Mailbox?: IMailboxDatabase;
     GuildId: Types.ObjectId | undefined;
@@ -982,9 +984,10 @@ export interface IMissionDatabase {
     Tag: string;
     Completes: number;
     Tier?: number;
+    RewardsCooldownTime?: Date;
 }
 
-export interface IMission extends IMissionDatabase {
+export interface IMission extends Omit<IMissionDatabase, "RewardsCooldownTime"> {
     RewardsCooldownTime?: IMongoDate;
 }
 

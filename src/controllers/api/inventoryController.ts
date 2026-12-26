@@ -975,6 +975,9 @@ export const getInventoryResponse = async (
         if (pet.Details?.HatchDate) toLegacyDate(pet.Details.HatchDate);
         if (pet.Details?.AvailableDate) toLegacyDate(pet.Details.AvailableDate);
     }
+    for (const mission of inventoryResponse.Missions) {
+        if (mission.RewardsCooldownTime) toLegacyDate(mission.RewardsCooldownTime);
+    }
     toLegacyDate(inventoryResponse.TrainingDate);
     toLegacyDate(inventoryResponse.NextRefill!);
 
