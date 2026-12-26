@@ -23,6 +23,7 @@ import type { IRngResult } from "./rngService.ts";
 import { SRng, generateRewardSeed, getRandomElement, getRandomInt, getRandomReward } from "./rngService.ts";
 import type {
     IDailyAffiliations,
+    ILastSortieRewardDatabase,
     IMission,
     IWeeklyMissionChallengeInfo,
     TEquipmentKey
@@ -81,6 +82,8 @@ import {
     getLevelKeyRewards,
     getMissionDeck,
     getRegion,
+    getSortieRewards,
+    getSortieRewardsManifest,
     getUpgrade,
     supplementalRecipes,
     toStoreItem
@@ -105,7 +108,9 @@ import {
 import { Loadout } from "../models/inventoryModels/loadoutModel.ts";
 import {
     getLiteSortie,
+    getLegacySortie,
     getSortie,
+    LEGACY_SORTIE_ASSASSINATION,
     getWorldState,
     populateConstructionEvents,
     idToBountyCycle,
@@ -1877,7 +1882,10 @@ export const addMissionRewards = async (
             inventory,
             reward.ItemCount,
             undefined,
-            true
+            true,
+            undefined,
+            undefined,
+            buildVersion
         );
         //TODO: combineInventoryChanges improve type safety, merging 2 of the same item?
         //TODO: check for the case when two of the same item are added, combineInventoryChanges should merge them, but the client also merges them
@@ -2358,6 +2366,17 @@ function getLevelCreditRewards(node: Partial<IRegion>): number | undefined {
     //TODO: get dark sektor fixed credit rewards and railjack bonus
 }
 
+// Between U18.4.5 and U19, all other sortie rewards could only be received once per season.
+const repeatableSortieRewards = [
+    "/Lotus/StoreItems/Upgrades/Mods/Fusers/RareLvl5ModFuser",
+    "/Lotus/StoreItems/Upgrades/Mods/FusionBundles/RareLvl5FusionBundle",
+    "/Lotus/StoreItems/Upgrades/Mods/FusionBundles/RareFusionBundle",
+    "/Lotus/StoreItems/Types/Recipes/Components/OrokinReactorBlueprint",
+    "/Lotus/StoreItems/Types/Recipes/Components/OrokinCatalystBlueprint",
+    "/Lotus/StoreItems/Upgrades/Mods/Fusers/LegendaryModFuser",
+    "/Lotus/StoreItems/Types/Items/MiscItems/UtilityUnlocker"
+];
+
 async function getRandomMissionDrops(
     buildVersion: number,
     inventory: TInventoryDatabaseDocument,
@@ -2415,20 +2434,36 @@ async function getRandomMissionDrops(
             inventory.LastLiteSortieReward = [
                 {
                     SortieId: new Types.ObjectId(sortieId),
-                    StoreItem: drop.type,
+                    StoreItem: drop.itemCount > 1 ? drop.type + drop.itemCount : drop.type,
                     Manifest: "/Lotus/Types/Game/MissionDecks/ArchonSortieRewards"
                 }
             ];
         } else {
-            const drop = getRandomRewardByChance(ExportRewards["/Lotus/Types/Game/MissionDecks/SortieRewards"][0])!;
-            drops.push({ StoreItem: drop.type, ItemCount: drop.itemCount });
+            const manifest = getSortieRewardsManifest(buildVersion);
+            const pool = getSortieRewards(buildVersion);
+            let drop = getRandomRewardByChance(pool)!;
+            let receivedThisSeason: ILastSortieRewardDatabase[] = [];
+            if (buildVersion >= gameToBuildVersionInt["18.4.5"] && buildVersion < gameToBuildVersionInt["19.0.0"]) {
+                receivedThisSeason = (inventory.LastSortieReward ?? []).filter(
+                    x => x.Manifest == manifest && !repeatableSortieRewards.some(y => x.StoreItem.startsWith(y))
+                );
+                if (receivedThisSeason.some(x => x.StoreItem == drop.type)) {
+                    drop = getRandomRewardByChance(pool.filter(x => x.itemCount > 1))!;
+                }
+            }
+            // These clients expect the bare type even if there's more than one.
+            const omitCount =
+                buildVersion < gameToBuildVersionInt["18.4.5"] ||
+                (buildVersion >= gameToBuildVersionInt["18.18.0"] && buildVersion < gameToBuildVersionInt["19.0.0"]);
             inventory.LastSortieReward = [
+                ...receivedThisSeason,
                 {
                     SortieId: new Types.ObjectId(sortieId),
-                    StoreItem: drop.type,
-                    Manifest: "/Lotus/Types/Game/MissionDecks/SortieRewards"
+                    StoreItem: drop.itemCount > 1 && !omitCount ? drop.type + drop.itemCount : drop.type,
+                    Manifest: manifest
                 }
             ];
+            drops.push({ StoreItem: drop.type, ItemCount: drop.itemCount });
         }
     }
     if (RewardInfo.periodicMissionTag?.startsWith("HardDaily")) {
@@ -2471,8 +2506,13 @@ async function getRandomMissionDrops(
                 const arr = RewardInfo.sortieId.split("_");
                 let giveNodeReward = false;
                 if (arr[1] != "Lite") {
-                    const sortie = getSortie(idToDay(arr[1]), buildVersion);
-                    giveNodeReward = sortie.Variants.find(x => x.node == arr[0])!.missionType == "MT_ASSASSINATION";
+                    const day = idToDay(arr[1]);
+                    giveNodeReward =
+                        buildVersion < gameToBuildVersionInt["19.13.0"]
+                            ? getLegacySortie(day, buildVersion).Variants.find(x => x.node == arr[0])?.missionIndex ==
+                              LEGACY_SORTIE_ASSASSINATION
+                            : getSortie(day, buildVersion).Variants.find(x => x.node == arr[0])!.missionType ==
+                              "MT_ASSASSINATION";
                 }
                 rewardManifests = giveNodeReward ? region.rewardManifests : [];
             } else {

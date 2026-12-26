@@ -1,0 +1,92 @@
+[
+  {
+    "type": "/Lotus/StoreItems/Upgrades/Mods/Fusers/RareLvl5ModFuser",
+    "itemCount": 25,
+    "probability": 0.0755
+  },
+  {
+    "type": "/Lotus/StoreItems/Types/Recipes/Components/OrokinCatalystBlueprint",
+    "itemCount": 1,
+    "probability": 0.01
+  },
+  {
+    "type": "/Lotus/StoreItems/Upgrades/Mods/Fusers/LegendaryModFuser",
+    "itemCount": 1,
+    "probability": 0.0017
+  },
+  {
+    "type": "/Lotus/StoreItems/Types/Recipes/Weapons/SnipetronVandalBlueprint",
+    "itemCount": 1,
+    "probability": 0.0755
+  },
+  {
+    "type": "/Lotus/StoreItems/Types/Recipes/Weapons/WeaponParts/SnipetronVandalStock",
+    "itemCount": 1,
+    "probability": 0.0755
+  },
+  {
+    "type": "/Lotus/StoreItems/Types/Recipes/Weapons/WeaponParts/SnipetronVandalReceiver",
+    "itemCount": 1,
+    "probability": 0.0733
+  },
+  {
+    "type": "/Lotus/StoreItems/Types/Recipes/Weapons/WeaponParts/SnipetronVandalBarrel",
+    "itemCount": 1,
+    "probability": 0.0733
+  },
+  {
+    "type": "/Lotus/StoreItems/Types/Items/MiscItems/UtilityUnlocker",
+    "itemCount": 1,
+    "probability": 0.0017
+  },
+  {
+    "type": "/Lotus/StoreItems/Upgrades/Focus/AttackLens",
+    "itemCount": 1,
+    "probability": 0.0755
+  },
+  {
+    "type": "/Lotus/StoreItems/Upgrades/Focus/DefenseLens",
+    "itemCount": 1,
+    "probability": 0.0755
+  },
+  {
+    "type": "/Lotus/StoreItems/Upgrades/Focus/PowerLens",
+    "itemCount": 1,
+    "probability": 0.0755
+  },
+  {
+    "type": "/Lotus/StoreItems/Upgrades/Focus/TacticLens",
+    "itemCount": 1,
+    "probability": 0.0755
+  },
+  {
+    "type": "/Lotus/StoreItems/Upgrades/Focus/WardLens",
+    "itemCount": 1,
+    "probability": 0.0755
+  },
+  {
+    "type": "/Lotus/StoreItems/Upgrades/Mods/Fusers/RareLvl5ModFuser",
+    "itemCount": 50,
+    "probability": 0.0017
+  },
+  {
+    "type": "/Lotus/StoreItems/Types/Recipes/WarframeRecipes/NezhaChassisBlueprint",
+    "itemCount": 1,
+    "probability": 0.0733
+  },
+  {
+    "type": "/Lotus/StoreItems/Types/Recipes/WarframeRecipes/NezhaHelmetBlueprint",
+    "itemCount": 1,
+    "probability": 0.0755
+  },
+  {
+    "type": "/Lotus/StoreItems/Types/Recipes/WarframeRecipes/NezhaSystemsBlueprint",
+    "itemCount": 1,
+    "probability": 0.0755
+  },
+  {
+    "type": "/Lotus/StoreItems/Types/Recipes/Components/OrokinReactorBlueprint",
+    "itemCount": 1,
+    "probability": 0.01
+  }
+]

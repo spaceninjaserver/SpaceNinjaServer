@@ -606,7 +606,7 @@ export const importInventory = (db: TInventoryDatabaseDocument, client: Partial<
     }
     for (const key of ["LastSortieReward", "LastLiteSortieReward"] as const) {
         if (client[key] !== undefined) {
-            db[key] = client[key].map(convertLastSortieReward);
+            db[key] = [client[key]].flat().map(convertLastSortieReward);
         }
     }
     if (client.Nemesis !== undefined) {
