@@ -76,8 +76,8 @@ class ModEditor {
 
     renderStatList(name, list, canAdd, createRow) {
         const title = this.el(name + "Title");
-        title.setAttribute("data-loc-replace", list.length);
-        title.textContent = loc(title.getAttribute("data-loc")).replace("|VAL|", list.length);
+        title.setAttribute("data-loc", title.getAttribute("data-loc").replace(/VAL=\d+/, `VAL=${list.length}`));
+        title.innerHTML = replaceTextRefs(title.getAttribute("data-loc"));
         const slots = canAdd ? [...list, undefined] : list;
         this.el(name).replaceChildren(...slots.map((entry, index) => createRow(entry, index)));
     }

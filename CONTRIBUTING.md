@@ -28,3 +28,22 @@ For example:
 `Are you sure you want to add |COUNT| {COUNT:plural:item|items} to your account?`
 
 The `|COUNT|` placeholder is still used to insert the numeric value, while `{COUNT:plural:...}` selects the appropriate form automatically.
+
+Labels (`data-loc`), tooltips (`data-loc-title`) and placeholders (`data-loc-placeholder`) can also reference other texts, so that names which already exist in the game don't have to be translated again:
+
+| Syntax               | Inserts                                                                              |
+| -------------------- | ------------------------------------------------------------------------------------ |
+| `{KEY:loc}`          | another WebUI translation                                                            |
+| `{KEY:itemMap}`      | a name from the game, `KEY` is an item's `uniqueName` or a `/Lotus/Language/...` key |
+| `{KEY:itemMap:norm}` | same, but only the first letter is capitalized                                       |
+| `{KEY:itemMap:tc}`   | same, but in title case                                                              |
+
+Language keys that aren't available in the WebUI yet have to be added to `static/fixed_responses/supplementalDict/index.json`, followed by `npm run generate-supplementalDict`.
+
+Values for the placeholders of the referenced text can be given at the end, separated by `|`. They can be references too:
+
+`{worldState_week:loc:VAL=1}`
+
+`{worldState_lunarNewYearEntry:loc:VAL=2026|ANIMAL={worldState_lunarNewYearAnimal7:loc}}`
+
+If a translation consists only of references, it's the same for every language, so the `[UNTRANSLATED]` prefix added by `npm run update-translations` should be removed from it.

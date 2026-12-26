@@ -1,5 +1,5 @@
 import type { RequestHandler } from "express";
-import { configIdToIndexable, getConfigFallback } from "../../services/configService.ts";
+import { clampNightwaveGaps, config, configIdToIndexable, getConfigFallback } from "../../services/configService.ts";
 import { syncConfigWithDatabase } from "../../services/configWatcherService.ts";
 import { getAccountForRequest, isAdministrator } from "../../services/loginService.ts";
 import { saveConfig } from "../../services/configWriterService.ts";
@@ -28,11 +28,13 @@ export const setConfigController: RequestHandler = async (req, res) => {
             const [obj, idx] = configIdToIndexable(id);
             obj[idx] = value;
         }
+        const clamped = isWorldStateUpdate && config.worldState && clampNightwaveGaps(config.worldState);
         await saveConfig();
-        sendWsBroadcastEx({ config_reloaded: true }, undefined, parseInt(String(req.query.wsid)));
+        res.end();
+        // sender only needs to refresh if something other than what it sent has changed
+        sendWsBroadcastEx({ config_reloaded: true }, undefined, clamped ? undefined : parseInt(String(req.query.wsid)));
         if (isWorldStateUpdate) sendWsBroadcast({ sync_world_state: true });
         syncConfigWithDatabase();
-        res.end();
     } else {
         res.status(401).end();
     }

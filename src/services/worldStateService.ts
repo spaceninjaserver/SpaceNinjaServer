@@ -3768,7 +3768,7 @@ export const getWorldState = (
             AffiliationTag: nightwaveSyndicateTag,
             Season: nightwaveSeason,
             Phase: nightwaveEpisode - 1,
-            Params: "",
+            Params: getNightwaveParams(nightwaveSeason),
             ActiveChallenges: []
         };
         const pools = getSeasonChallengePools(nightwaveSyndicateTag, buildVersion);
@@ -4835,6 +4835,59 @@ export const nightwaveTagToSeason: Record<string, number> = {
     RadioLegion2Syndicate: 2, // The Emissary
     RadioLegionIntermissionSyndicate: 1, // Intermission I
     RadioLegionSyndicate: 0 // The Wolf of Saturn Six
+};
+
+const nightwaveSeasonParams: Record<number, Record<string, keyof typeof worldStateNumberOptions> | undefined> = {
+    // The Wolf of Saturn Six
+    0: {
+        wsr: "nightwaveWolfSpawnChance",
+        wsrb: "nightwaveWolfSpawnChanceBonus",
+        wsrbr: "nightwaveWolfSpawnChanceBonusMinLevel",
+        wcc: "nightwaveWolfFugitiveCount",
+        wgsc: "nightwaveFugitiveGroupSize",
+        wgsi: "nightwaveFugitiveSpawnInterval",
+        wgsb: "nightwaveFugitiveMinGap",
+        wgrm: "nightwaveFugitiveRewardMultiplier"
+    },
+    // The Emissary
+    2: {
+        hsr: "nightwaveDevotedSpawnChance",
+        wgsi: "nightwaveZealotSpawnInterval",
+        wgsb: "nightwaveZealotMinGap",
+        wgrm: "nightwaveZealotRewardMultiplier"
+    },
+    // The Glassmaker
+    4: {
+        ctsi: "nightwaveGlassmakerFissureInterval",
+        ctsb: "nightwaveGlassmakerFissureMinGap",
+        ctc: "nightwaveGlassmakerTargets",
+        ctcm: "nightwaveGlassmakerTargetsAtLevel100"
+    }
+};
+
+const getNightwaveParams = (season: number): string => {
+    const options = nightwaveSeasonParams[season];
+    if (!options) {
+        return "";
+    }
+    const params: Record<string, number> = {};
+    for (const [param, option] of Object.entries(options)) {
+        params[param] = config.worldState?.[option] ?? (worldStateNumberOptions[option] as { default: number }).default;
+    }
+    // chances are configured in percent, but the client expects 0-1
+    for (const param of ["wsr", "wsrb", "hsr"]) {
+        if (param in params) {
+            params[param] /= 100;
+        }
+    }
+    // group size is configured including first fugitive, but client expects number of extra ones
+    if ("wgsc" in params) {
+        params.wgsc -= 1;
+    }
+    if (season == 2) {
+        params.infinv = config.worldState?.nightwaveInfestedInvasions ? 1 : 0;
+    }
+    return JSON.stringify(params);
 };
 
 export const nightwaveTagToSeasonName: Record<string, string> = {
