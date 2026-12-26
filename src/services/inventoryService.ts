@@ -2857,6 +2857,20 @@ export const addFusionTreasures = (
     }
 };
 
+export const getDailyFocusLimit = (buildVersion: number, playerLevel: number): number => {
+    if (buildVersion < gameToBuildVersionInt["18.4.13"]) {
+        return 75_000;
+    }
+    if (buildVersion < gameToBuildVersionInt["22.0.0"]) {
+        return 100_000;
+    }
+    // Changed in 22.18.8
+    if (buildVersion < gameToBuildVersionInt["22.20.0"]) {
+        return 250_000;
+    }
+    return 250_000 + playerLevel * 5_000;
+};
+
 export const addFocusXpIncreases = (inventory: TInventoryDatabaseDocument, focusXpPlus: number[]): void => {
     const FocusType = {
         AP_UNIVERSAL: 0,

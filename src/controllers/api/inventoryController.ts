@@ -34,6 +34,7 @@ import {
     ensureUserHasFounderHonoria,
     ensureUserHasSteelPathRewards,
     getCalendarProgress,
+    getDailyFocusLimit,
     getInventory,
     handleDateEmails,
     handleProgressEmails,
@@ -98,7 +99,7 @@ export const inventoryController: RequestHandler = async (request, response) => 
         for (const key of allDailyAffiliationKeys) {
             inventory[key] = 16000 + inventory.PlayerLevel * 500;
         }
-        inventory.DailyFocus = 250000 + inventory.PlayerLevel * 5000;
+        inventory.DailyFocus = getDailyFocusLimit(buildVersion, inventory.PlayerLevel);
         inventory.GiftsRemaining = Math.max(8, inventory.PlayerLevel);
         inventory.TradesRemaining = inventory.PlayerLevel;
         if (inventory.Founder) {

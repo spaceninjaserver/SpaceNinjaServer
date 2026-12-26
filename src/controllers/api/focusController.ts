@@ -10,7 +10,7 @@ import {
 import type { IMiscItem, TFocusPolarity, TEquipmentKey } from "../../types/inventoryTypes/inventoryTypes.ts";
 import { eInventorySlot } from "../../types/inventoryTypes/inventoryTypes.ts";
 import { logger } from "../../utils/logger.ts";
-import { ExportFocusUpgrades } from "warframe-public-export-plus";
+import { getFocusUpgradeUnlockCost } from "../../services/itemDataService.ts";
 import { Inventory } from "../../models/inventoryModels/inventoryModel.ts";
 import gameToBuildVersionInt from "../../constants/gameToBuildVersionInt.ts";
 
@@ -175,8 +175,8 @@ export const focusController: RequestHandler = async (req, res) => {
             break;
         }
         case "IncreasePool": {
-            if (focusVersion > 1) {
-                const request = JSON.parse(String(req.body)) as IIncreasePool2Request;
+            const request = JSON.parse(String(req.body)) as IIncreasePool2Request | IIncreasePool1Request;
+            if ("NewTotalCapacity" in request) {
                 const focusPolarity = focusTypeToPolarity(request.FocusType);
                 const inventory = await getInventory2(account._id, "FocusXP", "FocusCapacity");
                 let cost = 0;
@@ -191,7 +191,6 @@ export const focusController: RequestHandler = async (req, res) => {
                     FocusPointCosts: { [focusPolarity]: cost }
                 });
             } else {
-                const request = JSON.parse(String(req.body)) as IIncreasePool1Request;
                 const focusPolarity = focusTypeToPolarity(request.FocusType);
                 const inventory = await getInventory2(account._id, "FocusXP", "FocusUpgrades");
                 inventory.FocusXP![focusPolarity]! -= request.XPCost;
@@ -232,7 +231,7 @@ export const focusController: RequestHandler = async (req, res) => {
                 const focusPolarity = focusTypeToPolarity(request.FocusTypes[0]);
                 let cost = 0;
                 for (const focusType of request.FocusTypes) {
-                    cost += getUpgradeUnlockCost(focusType);
+                    cost += await getUpgradeUnlockCost(focusType, buildVersion);
                     inventory.FocusUpgrades.push({ ItemType: focusType, Level: 0 });
                 }
                 inventory.FocusXP![focusPolarity]! -= cost;
@@ -244,7 +243,7 @@ export const focusController: RequestHandler = async (req, res) => {
             } else {
                 const focusPolarity = focusTypeToPolarity(request.FocusType);
                 const inventory = await getInventory2(account._id, "FocusUpgrades", "FocusXP");
-                const cost = getUpgradeUnlockCost(request.FocusType);
+                const cost = await getUpgradeUnlockCost(request.FocusType, buildVersion);
                 inventory.FocusUpgrades.push({
                     ItemType: request.FocusType,
                     Level: 0,
@@ -367,7 +366,8 @@ export const focusController: RequestHandler = async (req, res) => {
             const request = JSON.parse(String(req.body)) as IUnbindUpgradeRequest;
             const focusPolarity = focusTypeToPolarity(request.FocusTypes[0]);
             const inventory = await getInventory2(account._id, "FocusXP", "FocusUpgrades", "MiscItems");
-            inventory.FocusXP![focusPolarity]! -= 750_000 * request.FocusTypes.length;
+            const cost = (focusVersion == 2 ? 1_000_000 : 750_000) * request.FocusTypes.length;
+            inventory.FocusXP![focusPolarity]! -= cost;
             addMiscItems(inventory, [
                 {
                     ItemType: "/Lotus/Types/Gameplay/Eidolon/Resources/SentientShards/SentientShardBrilliantItem",
@@ -382,7 +382,7 @@ export const focusController: RequestHandler = async (req, res) => {
             res.json({
                 FocusTypes: request.FocusTypes,
                 FocusPointCosts: {
-                    [focusPolarity]: 750_000 * request.FocusTypes.length
+                    [focusPolarity]: cost
                 },
                 MiscItemCosts: [
                     {
@@ -499,7 +499,7 @@ interface IIncreasePool2Request {
     NewTotalCapacity: number;
 }
 
-// Focus 1.0
+// Focus 1.0 & early Focus 2.0 (U22.0)
 interface IIncreasePool1Request {
     FocusType: string;
     CurrentTotalCapacity: number; // is actually the new total capacity
@@ -567,23 +567,13 @@ const focusTypeToPolarity = (type: string): TFocusPolarity => {
     return ("AP_" + type.substring(1).split("/")[3].toUpperCase()) as TFocusPolarity;
 };
 
-const focusUnlockCostSupplementals: Record<string, number> = {
-    "/Lotus/Upgrades/Focus/Power/Residual/ChannelEfficiencyFocusUpgrade": 50_000, // Zenurik's Inner Might (Focus 2.0)
-    "/Lotus/Upgrades/Focus/Attack/Residual/SlashDamageFocusUpgrade": 50_000, // Madurai's Blazing Fury (Focus 1.0)
-    "/Lotus/Upgrades/Focus/Attack/Chaos/FastAndShortFocusUpgrade": 80_000, // Madurai's Phoenix Flash (Focus 1.0)
-    "/Lotus/Upgrades/Focus/Attack/Active/SplitStreamFocusUpgrade": 25_000, // Madurai's Chimera Breath (Focus 1.0)
-    "/Lotus/Upgrades/Focus/Attack/Chaos/RadialBurstFocusUpgrade": 50_000 // Madurai's Rising Ashes (Focus 1.0)
-};
-
-const getUpgradeUnlockCost = (focusType: string): number => {
-    if (focusType in ExportFocusUpgrades) {
-        return ExportFocusUpgrades[focusType].baseFocusPointCost;
-    } else if (focusType in focusUnlockCostSupplementals) {
-        return focusUnlockCostSupplementals[focusType];
-    } else {
+const getUpgradeUnlockCost = async (focusType: string, buildVersion: number): Promise<number> => {
+    const cost = await getFocusUpgradeUnlockCost(focusType, buildVersion);
+    if (cost === undefined) {
         logger.warn(`unknown focus upgrade ${focusType}, unlocking it for free`);
         return 0;
     }
+    return cost;
 };
 
 const shardValues = {
