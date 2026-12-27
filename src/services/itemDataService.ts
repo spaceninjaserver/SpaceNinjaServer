@@ -5,6 +5,7 @@ import type {
     IBundle,
     ICreditBundle,
     IDefaultUpgrade,
+    IFocusUpgrade,
     IInboxMessage,
     IKey,
     IMissionReward,
@@ -45,6 +46,7 @@ import {
     ExportDrones,
     ExportFlavour,
     ExportFusionBundles,
+    ExportFocusUpgrades,
     ExportGear,
     ExportKeys,
     ExportRailjackWeapons,
@@ -4235,6 +4237,7 @@ const legacyVendorsCache = new WeakMap<legacyCacheKey, IVendor>();
 const legacyLoginRewardsCache = new WeakMap<legacyCacheKey, ILegacyLoginReward[]>();
 const legacySortieRewardsCache = new WeakMap<legacyCacheKey, IReward[]>();
 const legacyRaidRewardsCache = new WeakMap<legacyCacheKey, Record<string, TMissionDeck>>();
+const legacyFocusCostsCache = new WeakMap<legacyCacheKey, Record<string, number>>();
 
 const getLegacyCacheKey = (target: string, version: string): legacyCacheKey => {
     const id = `${target}:${version}`;
@@ -4311,6 +4314,20 @@ export const getLegacyLoginRewardsManifest = async (buildVersion: number): Promi
         (await getLegacyDataVersion(target, buildVersion)) ??
         (await getLegacyData<string[]>(legacyIndexCache, target, "index"))[0];
     return await getLegacyData<ILegacyLoginReward[]>(legacyLoginRewardsCache, target, version);
+};
+
+export const getFocusUpgradeUnlockCost = async (
+    focusType: string,
+    buildVersion: number
+): Promise<number | undefined> => {
+    if (buildVersion < gameToBuildVersionInt["31.5.0"]) {
+        const target = "ExportFocusUpgrades";
+        const version =
+            (await getLegacyDataVersion(target, buildVersion)) ??
+            (await getLegacyData<string[]>(legacyIndexCache, target, "index"))[0];
+        return (await getLegacyData<Record<string, number>>(legacyFocusCostsCache, target, version))[focusType];
+    }
+    return (ExportFocusUpgrades[focusType] as IFocusUpgrade | undefined)?.baseFocusPointCost;
 };
 
 const getLegacyRandomProjectionData = (buildVersion: number): Partial<IBoosterPack> => {
