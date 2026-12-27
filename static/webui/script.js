@@ -269,11 +269,7 @@ function addConfigNote(label, note) {
         return;
     }
     const abbr = document.createElement("abbr");
-    abbr.setAttribute("data-loc-notes", JSON.stringify(note));
-    applyLocAttrs(
-        abbr,
-        note.find(x => "data-loc-inc" in x)
-    );
+    applyLocAttrs(abbr, note);
     abbr.innerHTML = icons.note;
     label.after(" ", abbr);
 }
@@ -365,6 +361,11 @@ function buildConfigItem(item, inRow = false) {
             btn.type = "submit";
             btn.setAttribute("data-loc", "cheats_save");
             group.append(input, btn);
+            if (item.unit) {
+                const unit = createElm("span", "input-group-text");
+                unit.setAttribute("data-unit", item.unit);
+                input.after(unit);
+            }
             form.append(labelLine(label, inRow), group);
             addConfigNote(label, item.note);
             registerConfigInput(input);
@@ -464,8 +465,8 @@ function buildConfigItem(item, inRow = false) {
     throw new Error(`unknown config item type: ${item.type}`);
 }
 
-function locAttrs(key, replace) {
-    return replace === undefined ? { "data-loc": key } : { "data-loc": key, "data-loc-replace": replace };
+function locAttrs(key) {
+    return { "data-loc": key };
 }
 
 function serverCheatOption(value) {
@@ -504,6 +505,7 @@ function toServerCheatConfigItem(entry, inRow = false) {
                 min: entry.min,
                 max: entry.max,
                 step: entry.step,
+                unit: entry.unit,
                 float: entry.type == "float"
             };
         case "stringArray": {
@@ -890,81 +892,72 @@ function loc(tag) {
         .replaceAll("|EMAIL|", localStorage.getItem("email"));
 }
 
-function locNotes(elm) {
-    return JSON.parse(elm.getAttribute("data-loc-notes"))
-        .filter(note => "data-loc-title" in note)
-        .map(note => loc(note["data-loc-title"]).replace("|VAL|", note["data-loc-title-replace"]))
-        .join(". ");
+// texts that reference itemMap are left as they are until it's given, so they don't flicker while it's loading
+function updateLocTexts(itemMap) {
+    for (const [attr, prop] of [
+        ["data-loc", "innerHTML"],
+        ["data-loc-title", "title"],
+        ["data-loc-placeholder", "placeholder"]
+    ]) {
+        document.querySelectorAll(`[${attr}]`).forEach(elm => {
+            const text = replaceTextRefs(locHtml(elm.getAttribute(attr)));
+            const needsItemMap = /\{[^{}]+:itemMap[:}]/.test(text);
+            if (needsItemMap == Boolean(itemMap)) {
+                const html = needsItemMap ? replaceTextRefs(text, itemMap) : text;
+                elm[prop] = prop == "innerHTML" ? html : html.replace(/<[^>]+>/g, "");
+            }
+        });
+    }
+}
+
+function getIntlLang() {
+    const webui_lang = webUITranslations.indexOf(window.lang) == -1 ? "en" : window.lang;
+    return webui_lang == "tc" ? "zh" : webui_lang; // tc isn't valid code for Intl so use zh instead
 }
 
 function updateLocElements() {
-    document.querySelectorAll("[data-loc]").forEach(elm => {
-        elm.innerHTML = loc(elm.getAttribute("data-loc")).replace("[EN]", '<abbr title="UNTRANSLATED">[EN]</abbr>');
-    });
-    document.querySelectorAll("[data-loc-placeholder]").forEach(elm => {
-        elm.placeholder = loc(elm.getAttribute("data-loc-placeholder"));
-    });
-    document.querySelectorAll("[data-loc-title]").forEach(elm => {
-        elm.title = loc(elm.getAttribute("data-loc-title"));
-    });
-    document.querySelectorAll("[data-loc-notes]").forEach(elm => {
-        elm.title = locNotes(elm);
+    updateLocTexts();
+    document.querySelectorAll("[data-unit]").forEach(elm => {
+        elm.textContent = new Intl.NumberFormat(getIntlLang(), { style: "unit", unit: elm.getAttribute("data-unit") })
+            .formatToParts(5)
+            .find(part => part.type == "unit").value;
     });
     $(".inventory-update-note").text(
         loc(window.have_game_ws ? "general_inventoryUpdateNoteGameWs" : "general_inventoryUpdateNote")
     );
-    window.itemListPromise.then(itemMap => {
-        document.querySelectorAll("[data-loc-itemMap]").forEach(elm => {
-            const key = elm.getAttribute("data-loc-itemMap");
-            const item = itemMap[key];
-            elm.innerHTML = item && item.name ? item.name : key;
-        });
-        document.querySelectorAll("[data-loc-itemMap-norm]").forEach(elm => {
-            const key = elm.getAttribute("data-loc-itemMap-norm");
-            const item = itemMap[key];
-            elm.innerHTML = item && item.name ? normalizeText(item.name) : key;
-        });
-        document.querySelectorAll("[data-loc-itemMap-tc]").forEach(elm => {
-            const key = elm.getAttribute("data-loc-itemMap-tc");
-            const item = itemMap[key];
-            elm.innerHTML = item && item.name ? toTitleCase(item.name) : key;
-        });
-        document.querySelectorAll("[data-loc-inc]").forEach(elm => {
-            const incWith = elm
-                .getAttribute("data-loc-inc")
-                .split("|")
-                .map(key => {
-                    if (key.startsWith("/")) {
-                        return toTitleCase(itemMap[key]?.name ?? key);
-                    }
-                    return loc(key).replace(/<[^>]+>/g, "");
-                })
-                .join(", ");
-            const incText = `${loc("worldState_incompatibleWith")} ${incWith}`;
-            const notes = locNotes(elm);
-            elm.title = notes ? `${notes}\n\n${incText}` : incText;
-        });
-        document.querySelectorAll("[data-loc-replace]").forEach(elm => {
-            elm.innerHTML = elm.innerHTML
-                .replaceAll("|val|", "|VAL|")
-                // de and uk for no reason adds space between value and %
-                .replaceAll("|VAL| %", "|VAL|%") // de
-                .replaceAll("|VAL|&nbsp;%", "|VAL|%"); // uk
-            const val = elm.getAttribute("data-loc-replace");
-            elm.innerHTML = elm.innerHTML.replace("|VAL|", itemMap[val]?.name ?? val);
-            if (elm.getAttribute("data-loc") == "worldState_lunarNewYearEntry") {
-                const animal = loc(
-                    `worldState_lunarNewYearAnimal${((parseInt(elm.getAttribute("data-loc-replace")) - 4) % 12) + 1}`
-                );
-                elm.innerHTML = elm.innerHTML.replace("|ANIMAL|", animal);
+    window.itemListPromise.then(updateLocTexts);
+}
+
+function locHtml(tag) {
+    return loc(tag).replace("[EN]", '<abbr title="UNTRANSLATED">[EN]</abbr>');
+}
+
+// {key:loc}, {key:itemMap}, {key:itemMap:norm}, {key:itemMap:tc}
+// can be followed by values for the placeholders, which can be references too: {key:loc:VAL=1|NAME={key:itemMap}}
+function replaceTextRefs(text, itemMap) {
+    const replaced = text.replace(
+        /\{([^{}:]+):(?:(loc)|itemMap(?::(norm|tc))?)(?::([^{}]*))?\}/g,
+        (match, key, isLoc, textCase, values) => {
+            if (!isLoc && !itemMap) return match;
+            let str = isLoc ? locHtml(key) : itemMap[key]?.name || key;
+            if (textCase && str != key) {
+                str = textCase == "tc" ? toTitleCase(str) : normalizeText(str);
             }
-        });
-    });
+            for (const value of values?.split("|") ?? []) {
+                const [, name, replacement] = value.match(/^(\w+)=(.*)$/);
+                str = str
+                    // de and uk for no reason adds space between value and %
+                    .replace(new RegExp(`\\|${name}\\|\\s%`, "gi"), `|${name}|%`)
+                    .replace(new RegExp(`\\|${name}\\|`, "gi"), () => replacement);
+            }
+            return str;
+        }
+    );
+    return replaced == text ? text : replaceTextRefs(replaced, itemMap);
 }
 
 function replacePluralForms(text, values) {
-    const webui_lang = webUITranslations.indexOf(window.lang) == -1 ? "en" : lang;
-    const pluralRules = new Intl.PluralRules(webui_lang == "tc" ? "zh" : webui_lang); // tc isn't valid code for Intl so use zh instead
+    const pluralRules = new Intl.PluralRules(getIntlLang());
     const pluralCategories = pluralRules.resolvedOptions().pluralCategories;
 
     return text.replace(/\|(\w+)\||\{(\w+):plural:([^{}]+)\}/g, (match, variable, pluralVariable, forms) => {

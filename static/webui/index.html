@@ -138,7 +138,7 @@
                 <div class="row g-3 mb-3">
                     <div class="col-md-4">
                         <div class="card">
-                            <h5 class="card-header" data-loc-itemMap="/Lotus/Language/Menu/Store_BuyWithCredits"></h5>
+                            <h5 class="card-header" data-loc="{/Lotus/Language/Menu/Store_BuyWithCredits:itemMap}"></h5>
                             <div class="card-body">
                                 <p class="card-text" id="RegularCredits-owned"></p>
                                 <form class="input-group" onsubmit="doAddCurrency('RegularCredits');return false;">
@@ -150,7 +150,7 @@
                     </div>
                     <div class="col-md-4">
                         <div class="card">
-                            <h5 class="card-header" data-loc-itemMap="/Lotus/Language/Dojo/TradeTypePlatinum"></h5>
+                            <h5 class="card-header" data-loc="{/Lotus/Language/Dojo/TradeTypePlatinum:itemMap}"></h5>
                             <div class="card-body">
                                 <p class="card-text" id="PremiumCredits-owned"></p>
                                 <form class="input-group" onsubmit="doAddCurrency('PremiumCredits');return false;">
@@ -162,7 +162,7 @@
                     </div>
                     <div class="col-md-4">
                         <div class="card">
-                            <h5 class="card-header" data-loc-itemMap="/Lotus/Language/PrimeStore/Store_PrimeTokens"></h5>
+                            <h5 class="card-header" data-loc="{/Lotus/Language/PrimeStore/Store_PrimeTokens:itemMap}"></h5>
                             <div class="card-body">
                                 <p class="card-text" id="PrimeTokens-owned"></p>
                                 <form class="input-group" onsubmit="doAddCurrency('PrimeTokens');return false;">
@@ -176,7 +176,7 @@
                 <div class="row g-3 mb-3">
                     <div class="col-md-6">
                         <div class="card">
-                            <h5 class="card-header" data-loc-itemMap="/Lotus/Language/Items/FusionBundle"></h5>
+                            <h5 class="card-header" data-loc="{/Lotus/Language/Items/FusionBundle:itemMap}"></h5>
                             <div class="card-body">
                                 <p class="card-text" id="FusionPoints-owned"></p>
                                 <form class="input-group" onsubmit="doAddCurrency('FusionPoints');return false;">
@@ -188,7 +188,7 @@
                     </div>
                     <div class="col-md-6">
                         <div class="card">
-                            <h5 class="card-header" data-loc-itemMap-norm="/Lotus/Language/Menu/CrewShipFusionPointsName"></h5>
+                            <h5 class="card-header" data-loc="{/Lotus/Language/Menu/CrewShipFusionPointsName:itemMap:norm}"></h5>
                             <div class="card-body">
                                 <p class="card-text" id="CrewShipFusionPoints-owned"></p>
                                 <form class="input-group" onsubmit="doAddCurrency('CrewShipFusionPoints');return false;">
@@ -621,7 +621,7 @@
                 <div class="row g-3 mb-3">
                     <div class="col-md-6">
                         <div class="card">
-                            <h5 class="card-header" data-loc-itemMap="/Lotus/Language/Menu/Store_BuyWithCredits"></h5>
+                            <h5 class="card-header" data-loc="{/Lotus/Language/Menu/Store_BuyWithCredits:itemMap}"></h5>
                             <div class="card-body">
                                 <p class="card-text" id="VaultRegularCredits-owned"></p>
                                 <form id="vaultRegularCredits-form" class="input-group d-none" onsubmit="doAddCurrency('VaultRegularCredits');return false;">
@@ -633,7 +633,7 @@
                     </div>
                     <div class="col-md-6">
                         <div class="card">
-                            <h5 class="card-header" data-loc-itemMap="/Lotus/Language/Dojo/TradeTypePlatinum"></h5>
+                            <h5 class="card-header" data-loc="{/Lotus/Language/Dojo/TradeTypePlatinum:itemMap}"></h5>
                             <div class="card-body">
                                 <p class="card-text" id="VaultPremiumCredits-owned"></p>
                                 <form id="vaultPremiumCredits-form" class="input-group d-none" onsubmit="doAddCurrency('VaultPremiumCredits');return false;">
@@ -717,7 +717,7 @@
                 <div class="row g-3 mb-3">
                     <div class="col-lg-6">
                         <div class="card" style="height: 400px;">
-                            <h5 class="card-header" data-loc-itemMap-norm="/Lotus/Language/Menu/Members"></h5>
+                            <h5 class="card-header" data-loc="{/Lotus/Language/Menu/Members:itemMap:norm}"></h5>
                             <div class="card-body overflow-auto">
                                 <table class="table table-hover w-100">
                                     <tbody id="Members-list"></tbody>
@@ -727,7 +727,7 @@
                     </div>
                     <div class="col-lg-6">
                         <div class="card" style="height: 400px;">
-                            <h5 class="card-header" data-loc-itemMap="/Lotus/Language/Clan/Clan_AllianceBtnTitle"></h5>
+                            <h5 class="card-header" data-loc="{/Lotus/Language/Clan/Clan_AllianceBtnTitle:itemMap}"></h5>
                             <div class="card-body overflow-auto">
                                 <table class="table table-hover w-100">
                                     <tbody id="Alliance-list"></tbody>
@@ -823,32 +823,32 @@
                                 <label for="invigoration-offensive" class="form-label" data-loc="detailedView_invigorationOffensiveLabel"></label>
                                 <select class="form-select" id="invigoration-offensive">
                                     <option value="" data-loc="general_none"></option>
-                                    <option value="/Lotus/Upgrades/Invigorations/Offensive/OffensiveInvigorationPowerStrength" data-loc-itemMap="/Lotus/Language/Upgrades/AvatarAbilityStrengthModDesc" data-loc-replace="+200"></option>
-                                    <option value="/Lotus/Upgrades/Invigorations/Offensive/OffensiveInvigorationPowerRange" data-loc-itemMap="/Lotus/Language/Upgrades/AvatarAbilityRangeModDesc" data-loc-replace="+100"></option>
-                                    <option value="/Lotus/Upgrades/Invigorations/Offensive/OffensiveInvigorationPowerDuration" data-loc-itemMap="/Lotus/Language/Upgrades/AvatarAbilityDurationModDesc" data-loc-replace="+100"></option>
-                                    <option value="/Lotus/Upgrades/Invigorations/Offensive/OffensiveInvigorationMeleeDamage" data-loc-itemMap="/Lotus/Language/Upgrades/MeleeDamageBuffDesc" data-loc-replace="+250"></option>
-                                    <option value="/Lotus/Upgrades/Invigorations/Offensive/OffensiveInvigorationPrimaryDamage" data-loc-itemMap="/Lotus/Language/Upgrades/PrimaryDamageBuffDesc" data-loc-replace="+250"></option>
-                                    <option value="/Lotus/Upgrades/Invigorations/Offensive/OffensiveInvigorationSecondaryDamage" data-loc-itemMap="/Lotus/Language/Upgrades/SecondaryDamageBuffDesc" data-loc-replace="+250"></option>
-                                    <option value="/Lotus/Upgrades/Invigorations/Offensive/OffensiveInvigorationMeleeCritChance" data-loc-itemMap="/Lotus/Language/Upgrades/MeleeCritChance" data-loc-replace="+200"></option>
-                                    <option value="/Lotus/Upgrades/Invigorations/Offensive/OffensiveInvigorationPrimaryCritChance" data-loc-itemMap="/Lotus/Language/Upgrades/PrimaryCritChance" data-loc-replace="+200"></option>
-                                    <option value="/Lotus/Upgrades/Invigorations/Offensive/OffensiveInvigorationSecondaryCritChance" data-loc-itemMap="/Lotus/Language/Upgrades/SecondaryCritChance" data-loc-replace="+200"></option>
+                                    <option value="/Lotus/Upgrades/Invigorations/Offensive/OffensiveInvigorationPowerStrength" data-loc="{/Lotus/Language/Upgrades/AvatarAbilityStrengthModDesc:itemMap:VAL=+200}"></option>
+                                    <option value="/Lotus/Upgrades/Invigorations/Offensive/OffensiveInvigorationPowerRange" data-loc="{/Lotus/Language/Upgrades/AvatarAbilityRangeModDesc:itemMap:VAL=+100}"></option>
+                                    <option value="/Lotus/Upgrades/Invigorations/Offensive/OffensiveInvigorationPowerDuration" data-loc="{/Lotus/Language/Upgrades/AvatarAbilityDurationModDesc:itemMap:VAL=+100}"></option>
+                                    <option value="/Lotus/Upgrades/Invigorations/Offensive/OffensiveInvigorationMeleeDamage" data-loc="{/Lotus/Language/Upgrades/MeleeDamageBuffDesc:itemMap:VAL=+250}"></option>
+                                    <option value="/Lotus/Upgrades/Invigorations/Offensive/OffensiveInvigorationPrimaryDamage" data-loc="{/Lotus/Language/Upgrades/PrimaryDamageBuffDesc:itemMap:VAL=+250}"></option>
+                                    <option value="/Lotus/Upgrades/Invigorations/Offensive/OffensiveInvigorationSecondaryDamage" data-loc="{/Lotus/Language/Upgrades/SecondaryDamageBuffDesc:itemMap:VAL=+250}"></option>
+                                    <option value="/Lotus/Upgrades/Invigorations/Offensive/OffensiveInvigorationMeleeCritChance" data-loc="{/Lotus/Language/Upgrades/MeleeCritChance:itemMap:VAL=+200}"></option>
+                                    <option value="/Lotus/Upgrades/Invigorations/Offensive/OffensiveInvigorationPrimaryCritChance" data-loc="{/Lotus/Language/Upgrades/PrimaryCritChance:itemMap:VAL=+200}"></option>
+                                    <option value="/Lotus/Upgrades/Invigorations/Offensive/OffensiveInvigorationSecondaryCritChance" data-loc="{/Lotus/Language/Upgrades/SecondaryCritChance:itemMap:VAL=+200}"></option>
                                 </select>
                             </div>
                             <div class="mb-3">
                                 <label for="invigoration-defensive" class="form-label" data-loc="detailedView_invigorationUtilityLabel"></label>
                                 <select class="form-select" id="invigoration-defensive">
                                     <option value="" data-loc="general_none"></option>
-                                    <option value="/Lotus/Upgrades/Invigorations/Utility/UtilityInvigorationPowerEfficiency" data-loc-itemMap="/Lotus/Language/Upgrades/AvatarAbilityEfficiencyModDesc" data-loc-replace="+75"></option>
-                                    <option value="/Lotus/Upgrades/Invigorations/Utility/UtilityInvigorationMovementSpeed" data-loc-itemMap="/Lotus/Language/Upgrades/SprintSpeedModDesc" data-loc-replace="+75"></option>
-                                    <option value="/Lotus/Upgrades/Invigorations/Utility/UtilityInvigorationReloadSpeed" data-loc-itemMap="/Lotus/Language/Upgrades/WeaponReloadSpeedModDesc" data-loc-replace="+75"></option>
-                                    <option value="/Lotus/Upgrades/Invigorations/Utility/UtilityInvigorationParkourSpeed" data-loc-itemMap="/Lotus/Language/Upgrades/AvatarParkourBoostModDesc" data-loc-replace="+75"></option>
-                                    <option value="/Lotus/Upgrades/Invigorations/Utility/UtilityInvigorationHealth" data-loc-itemMap="/Lotus/Language/Upgrades/AvatarFlatHealthModDesc" data-loc-replace="+1000"></option>
-                                    <option value="/Lotus/Upgrades/Invigorations/Utility/UtilityInvigorationEnergy" data-loc-itemMap="/Lotus/Language/Upgrades/AvatarPowerMaxModDesc" data-loc-replace="+200"></option>
-                                    <option value="/Lotus/Upgrades/Invigorations/Utility/UtilityInvigorationHealthRegen" data-loc-itemMap="/Lotus/Language/Upgrades/AvatarHealRateModDesc" data-loc-replace="+25"></option>
-                                    <option value="/Lotus/Upgrades/Invigorations/Utility/UtilityInvigorationEnergyRegen" data-loc-itemMap="/Lotus/Language/Upgrades/AvatarPowerRateModDesc" data-loc-replace="+2"></option>
-                                    <option value="/Lotus/Upgrades/Invigorations/Utility/UtilityInvigorationStatusResistance" data-loc-itemMap="/Lotus/Language/Upgrades/StatusImmuneDesc"></option>
-                                    <option value="/Lotus/Upgrades/Invigorations/Utility/UtilityInvigorationArmor" data-loc-itemMap="/Lotus/Language/Upgrades/AvatarFlatArmourModDesc" data-loc-replace="+1000"></option>
-                                    <option value="/Lotus/Upgrades/Invigorations/Utility/UtilityInvigorationJumps" data-loc-itemMap="/Lotus/Language/Upgrades/JumpResetsDesc" data-loc-replace="+5"></option>
+                                    <option value="/Lotus/Upgrades/Invigorations/Utility/UtilityInvigorationPowerEfficiency" data-loc="{/Lotus/Language/Upgrades/AvatarAbilityEfficiencyModDesc:itemMap:VAL=+75}"></option>
+                                    <option value="/Lotus/Upgrades/Invigorations/Utility/UtilityInvigorationMovementSpeed" data-loc="{/Lotus/Language/Upgrades/SprintSpeedModDesc:itemMap:VAL=+75}"></option>
+                                    <option value="/Lotus/Upgrades/Invigorations/Utility/UtilityInvigorationReloadSpeed" data-loc="{/Lotus/Language/Upgrades/WeaponReloadSpeedModDesc:itemMap:VAL=+75}"></option>
+                                    <option value="/Lotus/Upgrades/Invigorations/Utility/UtilityInvigorationParkourSpeed" data-loc="{/Lotus/Language/Upgrades/AvatarParkourBoostModDesc:itemMap:VAL=+75}"></option>
+                                    <option value="/Lotus/Upgrades/Invigorations/Utility/UtilityInvigorationHealth" data-loc="{/Lotus/Language/Upgrades/AvatarFlatHealthModDesc:itemMap:VAL=+1000}"></option>
+                                    <option value="/Lotus/Upgrades/Invigorations/Utility/UtilityInvigorationEnergy" data-loc="{/Lotus/Language/Upgrades/AvatarPowerMaxModDesc:itemMap:VAL=+200}"></option>
+                                    <option value="/Lotus/Upgrades/Invigorations/Utility/UtilityInvigorationHealthRegen" data-loc="{/Lotus/Language/Upgrades/AvatarHealRateModDesc:itemMap:VAL=+25}"></option>
+                                    <option value="/Lotus/Upgrades/Invigorations/Utility/UtilityInvigorationEnergyRegen" data-loc="{/Lotus/Language/Upgrades/AvatarPowerRateModDesc:itemMap:VAL=+2}"></option>
+                                    <option value="/Lotus/Upgrades/Invigorations/Utility/UtilityInvigorationStatusResistance" data-loc="{/Lotus/Language/Upgrades/StatusImmuneDesc:itemMap}"></option>
+                                    <option value="/Lotus/Upgrades/Invigorations/Utility/UtilityInvigorationArmor" data-loc="{/Lotus/Language/Upgrades/AvatarFlatArmourModDesc:itemMap:VAL=+1000}"></option>
+                                    <option value="/Lotus/Upgrades/Invigorations/Utility/UtilityInvigorationJumps" data-loc="{/Lotus/Language/Upgrades/JumpResetsDesc:itemMap:VAL=+5}"></option>
                                 </select>
                             </div>
                             <div class="mb-3">
@@ -901,20 +901,20 @@
                     </div>
                 </div>
                 <div id="shipCustomization-card" class="card mb-3 d-none">
-                    <h5 class="card-header" data-loc-itemMap-norm="/Lotus/Language/Menu/CustomizeShipExterior"></h5>
+                    <h5 class="card-header" data-loc="{/Lotus/Language/Menu/CustomizeShipExterior:itemMap:norm}"></h5>
                     <div class="card-body">
                         <form onsubmit="submitShipCustomization(event)">
                             <div class="row g-3 mb-3">
                                 <div class="col-md-4">
-                                    <label for="shipCustomization-skin" class="form-label" data-loc-itemMap-norm="/Lotus/Language/Menu/Cosmetics_Skin"></label>
+                                    <label for="shipCustomization-skin" class="form-label" data-loc="{/Lotus/Language/Menu/Cosmetics_Skin:itemMap:norm}"></label>
                                     <select class="form-select" id="shipCustomization-skin"></select>
                                 </div>
                                 <div class="col-md-4">
-                                    <label for="shipCustomization-sumdali" class="form-label" data-loc-itemMap-norm="/Lotus/Language/UiElements/LandingCraft_HoodOrnament"></label>
+                                    <label for="shipCustomization-sumdali" class="form-label" data-loc="{/Lotus/Language/UiElements/LandingCraft_HoodOrnament:itemMap:norm}"></label>
                                     <select class="form-select" id="shipCustomization-sumdali"></select>
                                 </div>
                                 <div class="col-md-4">
-                                    <label for="shipCustomization-airSupportPower" class="form-label" data-loc-itemMap-norm="/Lotus/Language/Menu/Loadout_LandingCraftAbilityTitle"></label>
+                                    <label for="shipCustomization-airSupportPower" class="form-label" data-loc="{/Lotus/Language/Menu/Loadout_LandingCraftAbilityTitle:itemMap:norm}"></label>
                                     <select class="form-select" id="shipCustomization-airSupportPower"></select>
                                 </div>
                             </div>
@@ -1043,13 +1043,13 @@
                     <div id="rivenEditor-stats" class="row g-3 mb-3">
                         <div class="col-lg-6">
                             <div class="card h-100">
-                                <h5 class="card-header"><span id="rivenEditor-buffsTitle" data-loc="rivenEditor_buffsCount" data-loc-replace="0"></span> <abbr id="rivenEditor-advancedTraitHint" data-loc-title="rivenEditor_advancedTraitHint"></abbr></h5>
+                                <h5 class="card-header"><span id="rivenEditor-buffsTitle" data-loc="{rivenEditor_buffsCount:loc:VAL=0}"></span> <abbr id="rivenEditor-advancedTraitHint" data-loc-title="rivenEditor_advancedTraitHint"></abbr></h5>
                                 <div id="rivenEditor-buffs" class="card-body"></div>
                             </div>
                         </div>
                         <div class="col-lg-6">
                             <div class="card h-100">
-                                <h5 class="card-header"><span id="rivenEditor-cursesTitle" data-loc="rivenEditor_cursesCount" data-loc-replace="0"></span></h5>
+                                <h5 class="card-header"><span id="rivenEditor-cursesTitle" data-loc="{rivenEditor_cursesCount:loc:VAL=0}"></span></h5>
                                 <div id="rivenEditor-curses" class="card-body"></div>
                             </div>
                         </div>
@@ -1093,7 +1093,7 @@
                         </div>
                     </div>
                     <div class="card mb-3">
-                        <h5 class="card-header"><span id="u5ModEdit-upgradesTitle" data-loc="detailedView_u5ModEditUpgrades" data-loc-replace="0"></span> <abbr id="u5ModEdit-upgradesHint" data-loc-title="detailedView_u5ModEditDescription"></abbr></h5>
+                        <h5 class="card-header"><span id="u5ModEdit-upgradesTitle" data-loc="{detailedView_u5ModEditUpgrades:loc:VAL=0}"></span> <abbr id="u5ModEdit-upgradesHint" data-loc-title="detailedView_u5ModEditDescription"></abbr></h5>
                         <div id="u5ModEdit-upgrades" class="card-body"></div>
                     </div>
                     <div class="card mb-3">
@@ -1207,9 +1207,9 @@
                 <button class="btn btn-success mt-3" onclick="doExport();" data-loc="import_export" data-enabling-permission="export"></button>
                 <p class="mt-3 mb-1" data-loc="import_samples"></p>
                 <ul>
-                    <li><a href="#" onclick="event.preventDefault();setImportSample('maxFocus3');" data-loc="import_samples_maxFocus" data-loc-replace="3.0"></a></li>
-                    <li><a href="#" onclick="event.preventDefault();setImportSample('maxFocus2');" data-loc="import_samples_maxFocus" data-loc-replace="2.0"></a></li>
-                    <li><a href="#" onclick="event.preventDefault();setImportSample('maxFocus1');" data-loc="import_samples_maxFocus" data-loc-replace="1.0"></a></li>
+                    <li><a href="#" onclick="event.preventDefault();setImportSample('maxFocus3');" data-loc="{import_samples_maxFocus:loc:VAL=3.0}"></a></li>
+                    <li><a href="#" onclick="event.preventDefault();setImportSample('maxFocus2');" data-loc="{import_samples_maxFocus:loc:VAL=2.0}"></a></li>
+                    <li><a href="#" onclick="event.preventDefault();setImportSample('maxFocus1');" data-loc="{import_samples_maxFocus:loc:VAL=1.0}"></a></li>
                     <li><a href="#" onclick="event.preventDefault();setImportSample('accolades');" data-loc="import_samples_accolades"></a></li>
                     <li><a href="#" onclick="event.preventDefault();setImportSample('maxStratos');" data-loc="import_samples_maxStratos"></a></li>
                     <li><a href="#" onclick="event.preventDefault();setImportSample('resetSortieCompletion');" data-loc="import_samples_resetSortieCompletion"></a></li>

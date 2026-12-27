@@ -2,6 +2,7 @@
 import chokidar from "chokidar";
 import { deinitLogger, initLogger, logger } from "../utils/logger.ts";
 import {
+    clampNightwaveGaps,
     config,
     configPath,
     configRemovedOptionsKeys,
@@ -266,6 +267,9 @@ export const validateConfig = (): void => {
                 config.worldState[key as keyof typeof worldStateNumberOptions] = Math.min(Math.max(value, min), max);
                 modified = true;
             }
+        }
+        if (clampNightwaveGaps(config.worldState)) {
+            modified = true;
         }
     }
     if (modified) {

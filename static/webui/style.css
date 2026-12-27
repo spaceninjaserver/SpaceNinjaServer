@@ -79,3 +79,6 @@ td.text-end > a > svg {
 .syndicate-card .progress-bar {
     background-color: var(--syndicate-light);
 }
+.form-group + .form-check {
+    margin-top: 0.5rem;
+}
