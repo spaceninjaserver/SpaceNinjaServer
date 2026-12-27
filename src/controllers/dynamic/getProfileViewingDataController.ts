@@ -111,7 +111,7 @@ const getProfileViewingDataByPlayerId = async (
         Created: toMongoDate2(inventory.Created, buildVersion),
         TitleType: inventory.TitleType,
         MigratedToConsole: false,
-        Missions: inventory.Missions,
+        Missions: inventory.Missions.map(({ Tag, Completes, Tier }) => ({ Tag, Completes, Tier })),
         Affiliations: inventory.Affiliations,
         DailyFocus: inventory.DailyFocus,
         Wishlist: inventory.Wishlist,

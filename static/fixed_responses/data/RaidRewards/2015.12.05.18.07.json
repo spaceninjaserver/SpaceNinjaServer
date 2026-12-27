@@ -1,0 +1,199 @@
+{
+  "/Lotus/Types/Game/MissionDecks/RaidRewards/HekRaid": [
+    [
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Defensive/ArmourOnDamage",
+        "itemCount": 1,
+        "probability": 0.1897
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Defensive/CritChanceOnDamage",
+        "itemCount": 1,
+        "probability": 0.0246
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Defensive/HealthRegenOnDamage",
+        "itemCount": 1,
+        "probability": 0.0029
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Defensive/InstantShieldOnDamage",
+        "itemCount": 1,
+        "probability": 0.0029
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Defensive/SpeedOnDamage",
+        "itemCount": 1,
+        "probability": 0.0246
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Defensive/SpeedOnParry",
+        "itemCount": 1,
+        "probability": 0.0246
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnHeadshot",
+        "itemCount": 1,
+        "probability": 0.0029
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Offensive/InvisibilityOnFinisher",
+        "itemCount": 1,
+        "probability": 0.1897
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Offensive/LongGunDamageOnHeadshot",
+        "itemCount": 1,
+        "probability": 0.0246
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Offensive/LongGunSpeedOnCrit",
+        "itemCount": 1,
+        "probability": 0.0246
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Offensive/MeleeSpeedOnHit",
+        "itemCount": 1,
+        "probability": 0.1897
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Utility/PistolDamageOnReload",
+        "itemCount": 1,
+        "probability": 0.1897
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Utility/RadialHealOnHealthPickup",
+        "itemCount": 1,
+        "probability": 0.0029
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Utility/RadialKnockdownOnEnergyPickup",
+        "itemCount": 1,
+        "probability": 0.0246
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Defensive/ElectricityProcResist",
+        "itemCount": 1,
+        "probability": 0.0029
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Defensive/FireProcResist",
+        "itemCount": 1,
+        "probability": 0.0246
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Defensive/FreezeProcResist",
+        "itemCount": 1,
+        "probability": 0.0246
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Defensive/MagneticProcResist",
+        "itemCount": 1,
+        "probability": 0.0246
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Defensive/RadiationProcResist",
+        "itemCount": 1,
+        "probability": 0.0029
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Defensive/SlashProcResist",
+        "itemCount": 1,
+        "probability": 0.0029
+      }
+    ]
+  ],
+  "/Lotus/Types/Game/MissionDecks/RaidRewards/NightmareHekRaid": [
+    [
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Defensive/HealthRegenOnDamage",
+        "itemCount": 1,
+        "probability": 0.1429
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Defensive/InstantShieldOnDamage",
+        "itemCount": 1,
+        "probability": 0.1429
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnHeadshot",
+        "itemCount": 1,
+        "probability": 0.1429
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Utility/RadialHealOnHealthPickup",
+        "itemCount": 1,
+        "probability": 0.1429
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Defensive/ElectricityProcResist",
+        "itemCount": 1,
+        "probability": 0.1429
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Defensive/RadiationProcResist",
+        "itemCount": 1,
+        "probability": 0.1429
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Defensive/SlashProcResist",
+        "itemCount": 1,
+        "probability": 0.1429
+      }
+    ]
+  ],
+  "/Lotus/Types/Game/MissionDecks/RaidRewards/GolemRaid": [
+    [
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Defensive/GolemArcaneShieldRegenOnDamage",
+        "itemCount": 1,
+        "probability": 0.1
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Offensive/GolemArcaneArmorOnFinisher",
+        "itemCount": 1,
+        "probability": 0.1
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Offensive/GolemArcaneMeleeDamageOnCrit",
+        "itemCount": 1,
+        "probability": 0.1
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Offensive/GolemArcanePistolDamageOnHeadshot",
+        "itemCount": 1,
+        "probability": 0.1
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Offensive/GolemArcanePistolSpeedOnCrit",
+        "itemCount": 1,
+        "probability": 0.1
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Offensive/GolemArcaneShotgunSpeedOnCrit",
+        "itemCount": 1,
+        "probability": 0.1
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Offensive/GolemArcaneSniperSpeedOnCrit",
+        "itemCount": 1,
+        "probability": 0.1
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Utility/GolemArcaneAimGlideOnHeadshot",
+        "itemCount": 1,
+        "probability": 0.1
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Utility/GolemArcaneBonusDamageOnWallLatch",
+        "itemCount": 1,
+        "probability": 0.1
+      },
+      {
+        "type": "/Lotus/StoreItems/Upgrades/CosmeticEnhancers/Utility/GolemArcaneRadialEnergyOnEnergyPickup",
+        "itemCount": 1,
+        "probability": 0.1
+      }
+    ]
+  ]
+}

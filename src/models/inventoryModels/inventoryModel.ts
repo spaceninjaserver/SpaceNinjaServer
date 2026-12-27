@@ -23,6 +23,7 @@ import type {
     ISettings,
     IInfestedFoundryDatabase,
     IHelminthResource,
+    IMission,
     IMissionDatabase,
     IConsumedSuit,
     IQuestStage,
@@ -702,10 +703,21 @@ const missionSchema = new Schema<IMissionDatabase>(
     {
         Tag: String,
         Completes: { type: Number, default: 0 },
-        Tier: { type: Number, required: false }
+        Tier: { type: Number, required: false },
+        RewardsCooldownTime: Date
     },
     { _id: false }
 );
+missionSchema.set("toJSON", {
+    transform(_doc, ret: Record<string, any>) {
+        const db = ret as IMissionDatabase;
+        const client = ret as IMission;
+
+        if (db.RewardsCooldownTime) {
+            client.RewardsCooldownTime = toMongoDate(db.RewardsCooldownTime);
+        }
+    }
+});
 
 const questProgressSchema = new Schema<IQuestStage>(
     {
