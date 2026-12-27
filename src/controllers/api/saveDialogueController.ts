@@ -9,6 +9,12 @@ import { unixTimesInMs } from "../../constants/timeConstants.ts";
 import { detectiveEmailItems } from "../../constants/emailItems.ts";
 import gameToBuildVersionInt from "../../constants/gameToBuildVersionInt.ts";
 
+const accusationCooldowns = {
+    Lastbloom: "AvailableDate",
+    Manifold: "AvailableGiftDate",
+    Rustgarden: "RankUpExpiry"
+} as const;
+
 export const saveDialogueController: RequestHandler = async (req, res) => {
     const accountId = await getAccountIdForRequest(req);
     const request = JSON.parse(String(req.body)) as SaveDialogueRequest;
@@ -39,6 +45,17 @@ export const saveDialogueController: RequestHandler = async (req, res) => {
         dialogue.Rank = request.Rank;
         dialogue.Chemistry += request.Chemistry;
         dialogue.QueuedDialogues = request.QueuedDialogues;
+        let accusationCooldown: (typeof accusationCooldowns)[keyof typeof accusationCooldowns] | undefined;
+        if (request.Booleans.includes("Accuse")) {
+            const accusedCase = request.Booleans.find(x => x in accusationCooldowns) as
+                | keyof typeof accusationCooldowns
+                | undefined;
+            if (accusedCase) {
+                accusationCooldown = accusationCooldowns[accusedCase];
+                dialogue[accusationCooldown] = new Date(tomorrowAt0Utc);
+            }
+            request.Booleans = request.Booleans.filter(x => x != "Accuse" && x != accusedCase);
+        }
         for (const bool of request.Booleans) {
             dialogue.Booleans.push(bool);
             if (bool == "LizzieShawzin") {
@@ -127,6 +144,8 @@ export const saveDialogueController: RequestHandler = async (req, res) => {
             });
         } else if (request.EventTriggered) {
             res.json({ EventExpiry: toMongoDate(dialogue.EventExpiry!) });
+        } else if (accusationCooldown) {
+            res.json({ [accusationCooldown]: toMongoDate(dialogue[accusationCooldown]) });
         } else {
             res.end();
         }

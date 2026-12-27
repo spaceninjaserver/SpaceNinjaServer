@@ -92,6 +92,7 @@ export const lockCheats: Partial<Record<keyof IAccountCheats, ILockCheat>> = {
                     if (
                         diag.AvailableDate.getTime() > Date.now() ||
                         diag.AvailableGiftDate.getTime() > Date.now() ||
+                        diag.RankUpExpiry.getTime() > Date.now() ||
                         (diag.EventExpiry && diag.EventExpiry.getTime() > Date.now())
                     ) {
                         return false;
@@ -108,6 +109,9 @@ export const lockCheats: Partial<Record<keyof IAccountCheats, ILockCheat>> = {
                     }
                     if (diag.AvailableGiftDate.getTime() > Date.now()) {
                         diag.AvailableGiftDate = new Date();
+                    }
+                    if (diag.RankUpExpiry.getTime() > Date.now()) {
+                        diag.RankUpExpiry = new Date();
                     }
                     if (diag.EventExpiry && diag.EventExpiry.getTime() > Date.now()) {
                         diag.EventExpiry = new Date();
