@@ -941,6 +941,15 @@ export const getInventoryResponse = async (
     if (inventoryResponse.GuildId) {
         toLegacyOid(inventoryResponse.GuildId);
     }
+    if (inventoryResponse.LastSortieReward) {
+        const rewards = [inventoryResponse.LastSortieReward].flat();
+        for (const reward of rewards) {
+            toLegacyOid(reward.SortieId);
+        }
+        if (buildVersion < gameToBuildVersionInt["18.4.5"]) {
+            inventoryResponse.LastSortieReward = rewards.at(-1);
+        }
+    }
     for (const item of inventoryResponse.CurrentLoadOutIds) {
         toLegacyOid(item);
     }

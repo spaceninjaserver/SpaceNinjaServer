@@ -29,6 +29,7 @@ import type {
     ICalendarSeason,
     IAlert,
     IGoal,
+    ILegacySortie,
     ILiteSortie,
     IPrimeVaultTrader,
     IPrimeVaultTraderOffer,
@@ -63,7 +64,14 @@ import {
     IceBladeChampion,
     Invasion
 } from "../models/worldStateModel.ts";
-import { toStoreItem, fromStoreItem, getRegions, getSyndicateSync } from "./itemDataService.ts";
+import {
+    toStoreItem,
+    fromStoreItem,
+    getRegions,
+    getRegionsSync,
+    getSortieRewardsManifest,
+    getSyndicateSync
+} from "./itemDataService.ts";
 import { invasionToClient, updateInvasions } from "./invasionService.ts";
 import { factionToInt, getConquest, getMissionTypeForLegacyOverride } from "./conquestService.ts";
 import { getDescent } from "./descentService.ts";
@@ -527,10 +535,111 @@ export const getSortie = (day: number, buildVersion: number): ISortie => {
         _id: { $oid: ((dayStart / 1000) & 0xffffffff).toString(16).padStart(8, "0") + "d4d932c97c0a3acd" },
         Activation: { $date: { $numberLong: dayStart.toString() } },
         Expiry: { $date: { $numberLong: dayEnd.toString() } },
-        Reward: "/Lotus/Types/Game/MissionDecks/SortieRewards",
+        Reward: getSortieRewardsManifest(buildVersion),
         Seed: clientSeed,
         Boss: boss,
         Variants: selectedNodes
+    };
+};
+
+// Before U19.13, the client looked these up by index.
+const legacySortieBosses: TSortieBoss[] = [
+    "SORTIE_BOSS_VOR",
+    "SORTIE_BOSS_HEK",
+    "SORTIE_BOSS_RUK",
+    "SORTIE_BOSS_KELA",
+    "SORTIE_BOSS_KRIL",
+    "SORTIE_BOSS_TYL",
+    "SORTIE_BOSS_JACKAL",
+    "SORTIE_BOSS_ALAD",
+    "SORTIE_BOSS_AMBULAS",
+    "SORTIE_BOSS_HYENA",
+    "SORTIE_BOSS_NEF",
+    "SORTIE_BOSS_RAPTOR",
+    "SORTIE_BOSS_PHORID",
+    "SORTIE_BOSS_LEPHANTIS",
+    "SORTIE_BOSS_INFALAD"
+];
+
+const legacySortieMissionIndexes: Partial<Record<TMissionType, number>> = {
+    MT_EXTERMINATION: 0,
+    MT_SURVIVAL: 1,
+    MT_EXCAVATE: 1,
+    MT_RESCUE: 2,
+    MT_SABOTAGE: 3,
+    MT_INTEL: 4,
+    MT_DEFENSE: 5,
+    MT_MOBILE_DEFENSE: 6,
+    MT_TERRITORY: 7,
+    MT_HIVE: 8,
+    MT_RETRIEVAL: 8
+};
+
+export const LEGACY_SORTIE_ASSASSINATION = 9;
+
+export const getLegacySortie = (day: number, buildVersion: number): ILegacySortie => {
+    const rng = new SRng(new SRng(day).randomInt(0, 100_000));
+    const bossIndex = rng.randomInt(0, legacySortieBosses.length - 1);
+    const boss = legacySortieBosses[bossIndex] as keyof typeof sortieBossNode;
+    const faction = sortieBossToFaction[boss];
+
+    // Before U18.16, the client picks the node itself and there are no assassinations.
+    const isNodeChosenByClient = buildVersion < gameToBuildVersionInt["18.16.0"];
+    const willHaveAssassination =
+        !isNodeChosenByClient &&
+        (boss != "SORTIE_BOSS_NEF" || buildVersion >= gameToBuildVersionInt["18.18.0"]) && // U18.16 would load Lech Kril's mission instead
+        rng.randomInt(0, 2) == 2;
+
+    const regions = getRegionsSync(buildVersion);
+    let options = Object.entries(regions)
+        .filter(
+            ([key, value]) =>
+                value.nodeType == 0 &&
+                value.systemIndex <= 15 && // no Lua & Kuva Fortress
+                sortieFactionToSystemIndexes[faction].includes(value.systemIndex) &&
+                sortieFactionToFactions[faction].includes(value.faction!) &&
+                (isNodeChosenByClient || key in sortieTilesets)
+        )
+        .map(([node, value]) => ({
+            node,
+            systemIndex: value.systemIndex,
+            missionIndex: legacySortieMissionIndexes[value.missionType as TMissionType]
+        }))
+        // Hijack may not be chosen for infested enemies (https://onlyg.it/OpenWF/SpaceNinjaServer/issues/2907)
+        .filter(x => x.missionIndex !== undefined && (faction != "FC_INFESTATION" || x.missionIndex != 8));
+
+    const modifierCount =
+        buildVersion < gameToBuildVersionInt["18.0.6"] ? 8 : buildVersion < gameToBuildVersionInt["18.5.0"] ? 7 : 6;
+    const variants: ILegacySortie["Variants"] = [];
+    for (let i = 0; i != 3; ++i) {
+        let { node, systemIndex, missionIndex } = rng.randomElement(options)!;
+        if (i == 2 && willHaveAssassination) {
+            missionIndex = LEGACY_SORTIE_ASSASSINATION;
+            // The infested bosses have no node of their own, so they show up at a regular one.
+            if (faction != "FC_INFESTATION") {
+                node = sortieBossNode[boss];
+                systemIndex = regions[node].systemIndex;
+            }
+        }
+        variants.push({
+            bossIndex,
+            regionIndex: systemIndex + 1,
+            missionIndex: missionIndex!,
+            modifierIndex: rng.randomInt(0, modifierCount - 1),
+            ...(isNodeChosenByClient ? {} : { node })
+        });
+        options = options.filter(x => x.systemIndex != systemIndex && x.missionIndex != missionIndex);
+    }
+
+    const dayStart = getSortieTime(day);
+    return {
+        _id: toOid2(((dayStart / 1000) & 0xffffffff).toString(16).padStart(8, "0") + "d4d932c97c0a3acd", buildVersion),
+        Activation: toMongoDate2(dayStart, buildVersion),
+        Expiry: toMongoDate2(getSortieTime(day + 1), buildVersion),
+        Reward: getSortieRewardsManifest(buildVersion),
+        ExtraDrops: [],
+        Seed: rng.randomInt(0, 100_000),
+        Variants: variants
     };
 };
 
@@ -4183,8 +4292,9 @@ export const getWorldState = (
     if (buildVersion >= gameToBuildVersionInt["15.0.0"]) {
         const rollover = getSortieTime(day);
 
-        // Omit sorties for pre-Star Chart 3.0 clients to avoid breaking them.
-        if (buildVersion >= gameToBuildVersionInt["18.18.0"]) {
+        if (buildVersion >= gameToBuildVersionInt["18.0.2"] && buildVersion < gameToBuildVersionInt["19.13.0"]) {
+            worldState.Sorties.push(getLegacySortie(timeMs < rollover ? day - 1 : day, buildVersion));
+        } else if (buildVersion >= gameToBuildVersionInt["19.13.0"]) {
             if (timeMs < rollover) {
                 worldState.Sorties.push(getSortie(day - 1, buildVersion));
                 if (

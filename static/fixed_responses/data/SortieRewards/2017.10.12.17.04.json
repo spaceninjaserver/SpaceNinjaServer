@@ -1,0 +1,82 @@
+[
+  {
+    "type": "/Lotus/StoreItems/Upgrades/Mods/Randomized/LotusRifleRandomModRare",
+    "itemCount": 1,
+    "probability": 0.0679
+  },
+  {
+    "type": "/Lotus/StoreItems/Types/Items/FusionTreasures/OroFusexF",
+    "itemCount": 1,
+    "probability": 0.28
+  },
+  {
+    "type": "/Lotus/StoreItems/Upgrades/Mods/FusionBundles/RareFusionBundle",
+    "itemCount": 50,
+    "probability": 0.121
+  },
+  {
+    "type": "/Lotus/StoreItems/Types/Items/MiscItems/Forma",
+    "itemCount": 1,
+    "probability": 0.025
+  },
+  {
+    "type": "/Lotus/StoreItems/Types/Items/MiscItems/UtilityUnlocker",
+    "itemCount": 1,
+    "probability": 0.025
+  },
+  {
+    "type": "/Lotus/StoreItems/Types/Recipes/Components/OrokinReactorBlueprint",
+    "itemCount": 1,
+    "probability": 0.025
+  },
+  {
+    "type": "/Lotus/StoreItems/Types/Recipes/Components/OrokinCatalystBlueprint",
+    "itemCount": 1,
+    "probability": 0.025
+  },
+  {
+    "type": "/Lotus/StoreItems/Upgrades/Mods/Fusers/LegendaryModFuser",
+    "itemCount": 1,
+    "probability": 0.0018
+  },
+  {
+    "type": "/Lotus/StoreItems/Types/Items/MiscItems/Kuva",
+    "itemCount": 6000,
+    "probability": 0.14
+  },
+  {
+    "type": "/Lotus/Types/StoreItems/Boosters/CreditBoosterStoreItem",
+    "itemCount": 1,
+    "probability": 0.0327
+  },
+  {
+    "type": "/Lotus/Types/StoreItems/Boosters/AffinityBoosterStoreItem",
+    "itemCount": 1,
+    "probability": 0.0327
+  },
+  {
+    "type": "/Lotus/Types/StoreItems/Boosters/ResourceDropChanceBoosterStoreItem",
+    "itemCount": 1,
+    "probability": 0.0327
+  },
+  {
+    "type": "/Lotus/StoreItems/Upgrades/Mods/Randomized/LotusPistolRandomModRare",
+    "itemCount": 1,
+    "probability": 0.0761
+  },
+  {
+    "type": "/Lotus/StoreItems/Upgrades/Mods/Randomized/LotusShotgunRandomModRare",
+    "itemCount": 1,
+    "probability": 0.0136
+  },
+  {
+    "type": "/Lotus/StoreItems/Upgrades/Mods/Randomized/PlayerMeleeWeaponRandomModRare",
+    "itemCount": 1,
+    "probability": 0.0814
+  },
+  {
+    "type": "/Lotus/StoreItems/Upgrades/Mods/Randomized/LotusModularMeleeRandomModRare",
+    "itemCount": 1,
+    "probability": 0.02
+  }
+]

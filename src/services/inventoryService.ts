@@ -47,6 +47,7 @@ import {
     getPowerSuit,
     getSyndicate,
     getCreditBundle,
+    getFusionPoints,
     supplementalKeys,
     supplementalRecipes,
     supplementalUpgrades,
@@ -69,7 +70,6 @@ import {
     ExportEmailItems,
     ExportEnemies,
     ExportFlavour,
-    ExportFusionBundles,
     ExportGear,
     ExportKeys,
     ExportRailjackWeapons,
@@ -138,7 +138,7 @@ import type { ITypeCount } from "../types/commonTypes.ts";
 import type { TLoadoutDatabaseDocument } from "../models/inventoryModels/loadoutModel.ts";
 import gameToBuildVersion from "../constants/gameToBuildVersion.ts";
 import gameToBuildVersionInt from "../constants/gameToBuildVersionInt.ts";
-import { createVeiledRivenFingerprint, rivenRawToRealWeighted } from "../helpers/rivenHelper.ts";
+import { createVeiledRivenFingerprint, rivenRawToRealWeighted, rivenRealToRaw } from "../helpers/rivenHelper.ts";
 import suitDefaultUpgrades from "../constants/suitDefaultUpgrades.ts";
 import kuriaMessage50 from "../../static/fixed_responses/kuriaMessages/fiftyPercent.json" with { type: "json" };
 import kuriaMessage75 from "../../static/fixed_responses/kuriaMessages/seventyFivePercent.json" with { type: "json" };
@@ -766,6 +766,10 @@ export const addItem = async (
                 RawUpgrades: changes
             };
         }
+        if (!targetFingerprint) {
+            // Drop tables before U32 directly refer to the real riven types.
+            typeName = rivenRealToRaw[typeName] ?? typeName;
+        }
         if (typeName in rivenRawToRealWeighted && quantity > 0 && buildVersion < gameToBuildVersionInt["33.5.0"]) {
             const knownIds = new Set(unfoldRivensForResponse(inventory).map(x => x.ItemId.$oid));
             addMods(inventory, [{ ItemType: typeName, ItemCount: quantity }]);
@@ -976,8 +980,9 @@ export const addItem = async (
             RegularCredits: creditsTotal
         };
     }
-    if (typeName in ExportFusionBundles) {
-        const fusionPointsTotal = ExportFusionBundles[typeName].fusionPoints * quantity;
+    const fusionPoints = getFusionPoints(typeName);
+    if (fusionPoints) {
+        const fusionPointsTotal = fusionPoints * quantity;
         addFusionPoints(inventory, fusionPointsTotal);
         return {
             FusionPoints: fusionPointsTotal

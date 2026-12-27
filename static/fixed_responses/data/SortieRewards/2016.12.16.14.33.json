@@ -1,0 +1,97 @@
+[
+  {
+    "type": "/Lotus/StoreItems/Upgrades/Mods/Randomized/LotusRifleRandomModRare",
+    "itemCount": 1,
+    "probability": 0.2
+  },
+  {
+    "type": "/Lotus/StoreItems/Upgrades/Mods/FusionBundles/RareFusionBundle",
+    "itemCount": 25,
+    "probability": 0.25
+  },
+  {
+    "type": "/Lotus/StoreItems/Upgrades/Mods/FusionBundles/RareFusionBundle",
+    "itemCount": 50,
+    "probability": 0.1
+  },
+  {
+    "type": "/Lotus/StoreItems/Upgrades/Focus/AttackLens",
+    "itemCount": 1,
+    "probability": 0.03
+  },
+  {
+    "type": "/Lotus/StoreItems/Upgrades/Focus/AttackLensGreater",
+    "itemCount": 1,
+    "probability": 0.03
+  },
+  {
+    "type": "/Lotus/StoreItems/Types/Items/MiscItems/Alertium",
+    "itemCount": 3,
+    "probability": 0.05
+  },
+  {
+    "type": "/Lotus/StoreItems/Types/Items/MiscItems/Forma",
+    "itemCount": 1,
+    "probability": 0.025
+  },
+  {
+    "type": "/Lotus/StoreItems/Types/Recipes/Components/UtilityUnlockerBlueprint",
+    "itemCount": 1,
+    "probability": 0.025
+  },
+  {
+    "type": "/Lotus/StoreItems/Types/Recipes/Components/OrokinReactorBlueprint",
+    "itemCount": 1,
+    "probability": 0.025
+  },
+  {
+    "type": "/Lotus/StoreItems/Types/Recipes/Components/OrokinCatalystBlueprint",
+    "itemCount": 1,
+    "probability": 0.025
+  },
+  {
+    "type": "/Lotus/StoreItems/Upgrades/Mods/Fusers/LegendaryModFuser",
+    "itemCount": 1,
+    "probability": 0.0018
+  },
+  {
+    "type": "/Lotus/StoreItems/Upgrades/Focus/DefenseLens",
+    "itemCount": 1,
+    "probability": 0.03
+  },
+  {
+    "type": "/Lotus/StoreItems/Upgrades/Focus/PowerLens",
+    "itemCount": 1,
+    "probability": 0.03
+  },
+  {
+    "type": "/Lotus/StoreItems/Upgrades/Focus/TacticLens",
+    "itemCount": 1,
+    "probability": 0.03
+  },
+  {
+    "type": "/Lotus/StoreItems/Upgrades/Focus/WardLens",
+    "itemCount": 1,
+    "probability": 0.03
+  },
+  {
+    "type": "/Lotus/StoreItems/Upgrades/Focus/DefenseLensGreater",
+    "itemCount": 1,
+    "probability": 0.03
+  },
+  {
+    "type": "/Lotus/StoreItems/Upgrades/Focus/PowerLensGreater",
+    "itemCount": 1,
+    "probability": 0.03
+  },
+  {
+    "type": "/Lotus/StoreItems/Upgrades/Focus/TacticLensGreater",
+    "itemCount": 1,
+    "probability": 0.03
+  },
+  {
+    "type": "/Lotus/StoreItems/Upgrades/Focus/WardLensGreater",
+    "itemCount": 1,
+    "probability": 0.0282
+  }
+]

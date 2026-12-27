@@ -158,3 +158,9 @@ export const rivenRawToRealWeighted: Record<string, string[]> = {
         "/Lotus/Upgrades/Mods/Randomized/PlayerMeleeWeaponRandomModRare"
     ]
 };
+
+export const rivenRealToRaw: Partial<Record<string, string>> = Object.fromEntries(
+    Object.entries(rivenRawToRealWeighted)
+        .filter(([, realTypes]) => realTypes.length == 1) // skip companion weapon rivens, which reuse the other types
+        .map(([rawType, realTypes]) => [realTypes[0], rawType])
+);

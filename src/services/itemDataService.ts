@@ -11,6 +11,7 @@ import type {
     IPowersuit,
     IRecipe,
     IRegion,
+    IReward,
     ISyndicate,
     IUpgrade,
     IVendor,
@@ -43,6 +44,7 @@ import {
     ExportDojoRecipes,
     ExportDrones,
     ExportFlavour,
+    ExportFusionBundles,
     ExportGear,
     ExportKeys,
     ExportRailjackWeapons,
@@ -4231,6 +4233,7 @@ const legacySolarMapCache = new WeakMap<legacyCacheKey, Record<string, IRegion>>
 const legacySyndicatesCache = new WeakMap<legacyCacheKey, ISyndicate>();
 const legacyVendorsCache = new WeakMap<legacyCacheKey, IVendor>();
 const legacyLoginRewardsCache = new WeakMap<legacyCacheKey, ILegacyLoginReward[]>();
+const legacySortieRewardsCache = new WeakMap<legacyCacheKey, IReward[]>();
 
 const getLegacyCacheKey = (target: string, version: string): legacyCacheKey => {
     const id = `${target}:${version}`;
@@ -4297,9 +4300,6 @@ const getLegacyDataSync = <T>(cache: WeakMap<legacyCacheKey, T>, target: string,
 
 const getLegacyBoosterPackData = async (target: string, version: string): Promise<Partial<IBoosterPack>> =>
     await getLegacyData<Partial<IBoosterPack>>(legacyBoosterPacksCache, target, version);
-
-const getLegacySolarMapData = async (target: string, version: string): Promise<Record<string, IRegion>> =>
-    await getLegacyData<Record<string, IRegion>>(legacySolarMapCache, target, version);
 
 const getLegacySyndicateData = async (target: string, version: string): Promise<ISyndicate> =>
     await getLegacyData<ISyndicate>(legacySyndicatesCache, target, version);
@@ -5916,6 +5916,55 @@ export const getMissionDeck = (uniqueName: string, buildVersion: number): Readon
     return ExportRewards[uniqueName] ?? supplementalMissionDecks[uniqueName];
 };
 
+export const getSortieRewardsManifest = (buildVersion: number): string => {
+    if (buildVersion < gameToBuildVersionInt["18.1.0"]) {
+        return "/Lotus/Types/Game/MissionDecks/SortieRewards"; // Season 1
+    }
+    if (buildVersion < gameToBuildVersionInt["18.2.0"]) {
+        return "/Lotus/Types/Game/MissionDecks/SortieRewardsB"; // Season 2
+    }
+    if (buildVersion < gameToBuildVersionInt["18.4.5"]) {
+        return "/Lotus/Types/Game/MissionDecks/SortieRewardsC"; // Season 3
+    }
+    if (buildVersion < gameToBuildVersionInt["18.5.0"]) {
+        return "/Lotus/Types/Game/MissionDecks/SortieRewardsD"; // Season 4
+    }
+    if (buildVersion < gameToBuildVersionInt["18.7.1"]) {
+        return "/Lotus/Types/Game/MissionDecks/SortieRewardsE"; // Season 5
+    }
+    if (buildVersion < gameToBuildVersionInt["18.16.0"]) {
+        return "/Lotus/Types/Game/MissionDecks/SortieRewardsF"; // Season 6
+    }
+    if (buildVersion < gameToBuildVersionInt["18.18.0"]) {
+        return "/Lotus/Types/Game/MissionDecks/SortieRewardsG"; // Season 7
+    }
+    if (buildVersion < gameToBuildVersionInt["18.18.5"]) {
+        return "/Lotus/Types/Game/MissionDecks/SortieRewardsH"; // Season 8
+    }
+    if (buildVersion < gameToBuildVersionInt["19.0.0"]) {
+        return "/Lotus/Types/Game/MissionDecks/SortieRewardsI"; // Season 9
+    }
+    return "/Lotus/Types/Game/MissionDecks/SortieRewards";
+};
+
+export const getSortieRewards = (buildVersion: number): readonly IReward[] => {
+    if (buildVersion < gameToBuildVersionInt["35.1.0"]) {
+        const target = "SortieRewards";
+        const version = getLegacyDataVersionSync(target, buildVersion);
+        if (version) {
+            return getLegacyDataSync<IReward[]>(legacySortieRewardsCache, target, version);
+        }
+    }
+    return ExportRewards["/Lotus/Types/Game/MissionDecks/SortieRewards"][0];
+};
+
+export const getFusionPoints = (uniqueName: string): number | undefined => {
+    if (uniqueName == "/Lotus/Upgrades/Mods/FusionBundles/RareLvl5FusionBundle") {
+        return 78; // Only existed in U18.18.0
+    }
+    return uniqueName in ExportFusionBundles ? ExportFusionBundles[uniqueName].fusionPoints : undefined;
+};
+
 export const getCreditBundle = (uniqueName: string): ICreditBundle | undefined => {
     return ExportCreditBundles[uniqueName] ?? supplementalCreditBundles[uniqueName];
 };
@@ -6097,7 +6146,10 @@ export const getRegion = async (uniqueName: string, buildVersion: number): Promi
     return regions[uniqueName];
 };
 
-export const getRegions = async (buildVersion: number): Promise<Record<string, IRegion>> => {
+export const getRegions = (buildVersion: number): Promise<Record<string, IRegion>> =>
+    Promise.resolve(getRegionsSync(buildVersion));
+
+export const getRegionsSync = (buildVersion: number): Record<string, IRegion> => {
     // after U27.2.0 OriginSolarMapRedux moved to binary format, so we don't have data for it
     if (buildVersion <= gameToBuildVersionInt["27.2.0"]) {
         const target =
@@ -6106,9 +6158,9 @@ export const getRegions = async (buildVersion: number): Promise<Record<string, I
                 : buildVersion < gameToBuildVersionInt["18.16.0"]
                   ? "OriginSolarMap"
                   : "OriginSolarMapRedux";
-        const version = await getLegacyDataVersion(target, buildVersion);
+        const version = getLegacyDataVersionSync(target, buildVersion);
         if (version) {
-            return await getLegacySolarMapData(target, version);
+            return getLegacyDataSync<Record<string, IRegion>>(legacySolarMapCache, target, version);
         }
     }
     return ExportRegions;

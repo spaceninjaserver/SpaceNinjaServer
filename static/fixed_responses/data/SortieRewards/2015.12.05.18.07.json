@@ -1,0 +1,62 @@
+[
+  {
+    "type": "/Lotus/StoreItems/Upgrades/Mods/Fusers/RareLvl5ModFuser",
+    "itemCount": 25,
+    "probability": 0.151
+  },
+  {
+    "type": "/Lotus/StoreItems/Types/Recipes/Components/OrokinReactorBlueprint",
+    "itemCount": 1,
+    "probability": 0.01
+  },
+  {
+    "type": "/Lotus/StoreItems/Types/Recipes/Components/OrokinCatalystBlueprint",
+    "itemCount": 1,
+    "probability": 0.01
+  },
+  {
+    "type": "/Lotus/StoreItems/Upgrades/Mods/Fusers/LegendaryModFuser",
+    "itemCount": 1,
+    "probability": 0.005
+  },
+  {
+    "type": "/Lotus/StoreItems/Types/Recipes/Weapons/DeraVandalBlueprint",
+    "itemCount": 1,
+    "probability": 0.151
+  },
+  {
+    "type": "/Lotus/StoreItems/Types/Recipes/Weapons/WeaponParts/DeraVandalBarrel",
+    "itemCount": 1,
+    "probability": 0.151
+  },
+  {
+    "type": "/Lotus/StoreItems/Types/Recipes/Weapons/WeaponParts/DeraVandalReceiver",
+    "itemCount": 1,
+    "probability": 0.055
+  },
+  {
+    "type": "/Lotus/StoreItems/Types/Recipes/Weapons/WeaponParts/DeraVandalStock",
+    "itemCount": 1,
+    "probability": 0.055
+  },
+  {
+    "type": "/Lotus/StoreItems/Types/Recipes/Weapons/WeaponParts/KarakWraithBarrel",
+    "itemCount": 1,
+    "probability": 0.151
+  },
+  {
+    "type": "/Lotus/StoreItems/Types/Recipes/Weapons/WeaponParts/KarakWraithReceiver",
+    "itemCount": 1,
+    "probability": 0.055
+  },
+  {
+    "type": "/Lotus/StoreItems/Types/Recipes/Weapons/WeaponParts/KarakWraithStock",
+    "itemCount": 1,
+    "probability": 0.055
+  },
+  {
+    "type": "/Lotus/StoreItems/Types/Recipes/Weapons/KarakWraithBlueprint",
+    "itemCount": 1,
+    "probability": 0.151
+  }
+]

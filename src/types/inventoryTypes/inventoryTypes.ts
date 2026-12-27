@@ -487,7 +487,7 @@ export interface IInventoryClient
     Wishlist: string[];
     Alignment?: IAlignment;
     CompletedSorties: string[];
-    LastSortieReward?: ILastSortieRewardClient[];
+    LastSortieReward?: ILastSortieRewardClient[] | ILastSortieRewardClient; // single object before U18.4.5
     LastLiteSortieReward?: ILastSortieRewardClient[];
     SortieRewardAttenuation?: IRewardAttenuation[];
     Drones: IDroneClient[];
