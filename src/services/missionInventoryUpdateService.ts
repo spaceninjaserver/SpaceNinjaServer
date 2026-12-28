@@ -1907,7 +1907,7 @@ export const addMissionRewards = async (
 
     inventory.RegularCredits += missionCompletionCredits;
 
-    const credits = await addCredits(account, inventory, {
+    const credits = await addCredits(account, buildVersion, inventory, {
         missionCompletionCredits,
         missionDropCredits: creditDrops ?? 0,
         rngRewardCredits: inventoryChanges.RegularCredits ?? 0
@@ -2245,6 +2245,7 @@ export const addMissionRewards = async (
 
 const addCredits = async (
     account: TAccountDocument,
+    buildVersion: number,
     inventory: TInventoryDatabaseDocument,
     {
         missionDropCredits,
@@ -2270,7 +2271,7 @@ const addCredits = async (
         finalCredits.CreditsBonus[1] *= 2;
     }
 
-    const totalCredits = finalCredits.MissionCredits[1] + finalCredits.CreditsBonus[1] + rngRewardCredits;
+    const totalCredits = missionDropCredits + finalCredits.CreditsBonus[1] + rngRewardCredits;
     finalCredits.TotalCredits = [totalCredits, totalCredits];
 
     if (config.worldState?.creditBoostMultiplier) {
@@ -2285,6 +2286,13 @@ const addCredits = async (
     if ((inventory.Boosters.find(x => x.ItemType == "/Lotus/Types/Boosters/CreditBlessing")?.ExpiryDate ?? 0) > now) {
         inventory.RegularCredits += finalCredits.TotalCredits[1] * 0.25;
         finalCredits.TotalCredits[1] += finalCredits.TotalCredits[1] * 0.25;
+    }
+
+    if (buildVersion < gameToBuildVersionInt["31.0.0"]) {
+        // These clients show CreditsBonus[1] + MissionCredits instead of TotalCredits, so both need to include boosters.
+        const multiplier = totalCredits ? finalCredits.TotalCredits[1] / totalCredits : 1;
+        finalCredits.MissionCredits = Math.trunc(missionDropCredits * multiplier);
+        finalCredits.CreditsBonus[1] = Math.trunc(finalCredits.TotalCredits[1]) - finalCredits.MissionCredits;
     }
 
     return finalCredits;

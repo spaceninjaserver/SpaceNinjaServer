@@ -16,7 +16,7 @@ export interface IMissionReward {
 }
 
 export interface IMissionCredits {
-    MissionCredits: [number, number];
+    MissionCredits: number | [number, number]; // just a number before U31
     CreditsBonus: [number, number]; // "Credit Reward"; `CreditsBonus[1]` is `CreditsBonus[0] * 2` if DailyMissionBonus
     TotalCredits: [number, number]; // TotalCredits[0] - TaxedCredits = TotalCredits[1]
     DailyMissionBonus?: boolean;
