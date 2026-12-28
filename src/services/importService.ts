@@ -807,7 +807,12 @@ const convertTailorShop = (client: ITailorShop): ITailorShopDatabase => {
 };
 
 export const importPersonalRooms = (db: IPersonalRoomsDatabase, client: Partial<IGetShipResponse>): void => {
-    if (client.Ship?.Rooms) db.Ship = convertShip(client.Ship);
+    if (client.Ship?.Rooms) {
+        db.Ship = convertShip(client.Ship);
+    } else if (client.Ship?.Features) {
+        // Ship in inventory.php only has Features, the full one is in getShip.php
+        db.Ship.Features = client.Ship.Features;
+    }
     if (client.Apartment !== undefined) db.Apartment = convertApartment(client.Apartment);
     if (client.TailorShop !== undefined) db.TailorShop = convertTailorShop(client.TailorShop);
 };

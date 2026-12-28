@@ -38,11 +38,7 @@ export const importController: RequestHandler = async (req, res) => {
             }
         }
 
-        if (
-            request.inventory.Ship?.Rooms || // very old accounts may have Ship with { Features: [ ... ] }
-            "Apartment" in request.inventory ||
-            "TailorShop" in request.inventory
-        ) {
+        if (request.inventory.Ship || "Apartment" in request.inventory || "TailorShop" in request.inventory) {
             const personalRooms = await getPersonalRooms(account._id);
             importPersonalRooms(personalRooms, request.inventory);
             if (personalRooms.isModified()) {
