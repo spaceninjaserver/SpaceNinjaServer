@@ -4022,8 +4022,15 @@ const steelPathSystems: [number, string][] = [
     [24, "Perita"]
 ];
 
-const isRequiredForSteelPathTrophy = (region: IRegion): boolean => {
-    return region.missionType != "MT_PVP";
+const steelPathTrophyOptionalNodes = [
+    "NokkoColony", // Deepmines
+    "SolNode701", // Jordas Golem
+    "SolNode705", // Mutalist Alad V
+    "SolNode855" // Faceoff: Squad VS Squad
+];
+
+const isRequiredForSteelPathTrophy = (tag: string, region: IRegion): boolean => {
+    return region.missionType != "MT_PVP" && !region.hidden && !steelPathTrophyOptionalNodes.includes(tag);
 };
 
 const isRequiredForRailjackSteelPathTrophy = (region: IRegion): boolean => {
@@ -4049,7 +4056,7 @@ export const ensureUserHasSteelPathRewards = async (
     for (const [tag, region] of Object.entries(ExportRegions)) {
         if (!completedNodes.has(tag) && !tag.startsWith("EventNode")) {
             const isRailjack = region.missionType == "MT_RAILJACK";
-            if (isRailjack ? isRequiredForRailjackSteelPathTrophy(region) : isRequiredForSteelPathTrophy(region)) {
+            if (isRailjack ? isRequiredForRailjackSteelPathTrophy(region) : isRequiredForSteelPathTrophy(tag, region)) {
                 eligibleSystems.delete(isRailjack ? 20 : region.systemIndex);
             }
         }
