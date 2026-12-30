@@ -22,7 +22,8 @@ import type {
 import { ePurchaseSource } from "../types/purchaseTypes.ts";
 import { logger } from "../utils/logger.ts";
 import { getWorldState } from "./worldStateService.ts";
-import { ExportBoosters, ExportBundles, ExportGear, ExportResources, ExportVendors } from "warframe-public-export-plus";
+import type { IVendorOffer } from "warframe-public-export-plus";
+import { ExportBoosters, ExportBundles, ExportGear, ExportResources } from "warframe-public-export-plus";
 import type { TInventoryDatabaseDocument } from "../models/inventoryModels/inventoryModel.ts";
 import {
     fromStoreItem,
@@ -33,7 +34,6 @@ import {
     getSyndicate,
     getVendor,
     slotPurchaseData,
-    supplementalVendors,
     toStoreItem
 } from "./itemDataService.ts";
 import { DailyDeal } from "../models/worldStateModel.ts";
@@ -127,6 +127,8 @@ export const handlePurchase = async (
 
     const prePurchaseInventoryChanges: IInventoryChanges = {};
     let seed: bigint | undefined;
+    let vendorPrice: IVendorPrice | undefined;
+    let quantityMultiplier = 1;
     if (purchaseRequest.PurchaseParams.Source == ePurchaseSource.Vendor) {
         let manifest = getVendorManifestByOid(purchaseRequest.PurchaseParams.SourceId!, buildVersion);
         if (manifest) {
@@ -142,26 +144,14 @@ export const handlePurchase = async (
             if (!offer) {
                 throw new Error(`unknown vendor offer: ${ItemId ? ItemId : purchaseRequest.PurchaseParams.StoreItem}`);
             }
-            if (!inventory.dontSubtractPurchaseCreditCost) {
-                if (offer.RegularPrice) {
-                    updateCurrency(
-                        inventory,
-                        offer.RegularPrice[0] * purchaseRequest.PurchaseParams.Quantity,
-                        false,
-                        prePurchaseInventoryChanges
-                    );
-                }
-            }
-            if (!inventory.dontSubtractPurchasePlatinumCost) {
-                if (offer.PremiumPrice) {
-                    updateCurrency(
-                        inventory,
-                        offer.PremiumPrice[0] * purchaseRequest.PurchaseParams.Quantity,
-                        true,
-                        prePurchaseInventoryChanges
-                    );
-                }
-            }
+            vendorPrice = {
+                credits: offer.RegularPrice?.[0],
+                platinum: offer.PremiumPrice?.[0],
+                itemPrices: offer.ItemPrices,
+                syndicateTag: offer.Affiliation,
+                standing: offer.StandingCost
+            };
+            quantityMultiplier = offer.QuantityMultiplier;
             if (
                 inventory.GuildId &&
                 offer.ItemPrices &&
@@ -176,16 +166,6 @@ export const handlePurchase = async (
                         Tag: goal.Tag,
                         goalId: new Types.ObjectId(goal._id.$oid)
                     });
-                }
-            }
-            if (!inventory.dontSubtractPurchaseItemCost) {
-                if (offer.ItemPrices) {
-                    await handleItemPrices(
-                        inventory,
-                        offer.ItemPrices,
-                        purchaseRequest.PurchaseParams.Quantity,
-                        prePurchaseInventoryChanges
-                    );
                 }
             }
             if (offer.LocTagRandSeed !== undefined) {
@@ -208,10 +188,22 @@ export const handlePurchase = async (
                     new Date(expiry)
                 );
             }
-            purchaseRequest.PurchaseParams.Quantity *= offer.QuantityMultiplier;
         } else {
-            if (!getVendor(purchaseRequest.PurchaseParams.SourceId!)) {
+            const vendor = getVendor(purchaseRequest.PurchaseParams.SourceId!);
+            if (!vendor) {
                 throw new Error(`unknown vendor: ${purchaseRequest.PurchaseParams.SourceId!}`);
+            }
+            const offer = vendor.items.find(x => x.storeItem == purchaseRequest.PurchaseParams.StoreItem);
+            if (offer) {
+                vendorPrice = {
+                    credits: typeof offer.credits == "number" ? offer.credits : undefined,
+                    platinum: typeof offer.platinum == "number" ? offer.platinum : undefined,
+                    itemPrices: offer.itemPrices,
+                    syndicateTag: offer.syndicate?.tag,
+                    standing: offer.syndicate?.standingCost,
+                    focusXp: offer.focusXpCost
+                };
+                quantityMultiplier = offer.quantity;
             }
         }
     }
@@ -219,7 +211,7 @@ export const handlePurchase = async (
     const purchaseResponse = await handleStoreItemAcquisition(
         purchaseRequest.PurchaseParams.StoreItem,
         inventory,
-        purchaseRequest.PurchaseParams.Quantity,
+        purchaseRequest.PurchaseParams.Quantity * quantityMultiplier,
         undefined,
         false,
         purchaseRequest.PurchaseParams.UsePremium,
@@ -296,14 +288,14 @@ export const handlePurchase = async (
                             Title: lastTitle
                         }
                     ];
-                } else if (!inventory.dontSubtractPurchaseStandingCost) {
+                } else {
                     const syndicate = await getSyndicate(syndicateTag, buildVersion);
                     if (syndicate) {
                         const favour = syndicate.favours.find(
                             x => x.storeItem == purchaseRequest.PurchaseParams.StoreItem
                         );
                         if (favour) {
-                            if (favour.creditsCost) {
+                            if (favour.creditsCost && !inventory.dontSubtractPurchaseCreditCost) {
                                 updateCredits(
                                     inventory,
                                     favour.creditsCost * purchaseRequest.PurchaseParams.Quantity,
@@ -311,17 +303,12 @@ export const handlePurchase = async (
                                 );
                             }
                             if (favour.standingCost) {
-                                const affiliation = inventory.Affiliations.find(x => x.Tag == syndicateTag);
-                                if (affiliation) {
-                                    purchaseResponse.Standing = [
-                                        {
-                                            Tag: syndicateTag,
-                                            Standing: favour.standingCost * purchaseRequest.PurchaseParams.Quantity
-                                        }
-                                    ];
-                                    affiliation.Standing -=
-                                        favour.standingCost * purchaseRequest.PurchaseParams.Quantity;
-                                }
+                                subtractStanding(
+                                    inventory,
+                                    syndicateTag,
+                                    favour.standingCost * purchaseRequest.PurchaseParams.Quantity,
+                                    purchaseResponse
+                                );
                             }
                         }
                     }
@@ -338,71 +325,37 @@ export const handlePurchase = async (
             if (purchaseRequest.PurchaseParams.ExpectedPrice) {
                 throw new Error(`vendor purchase should not have an expected price`);
             }
-            if (
-                purchaseRequest.PurchaseParams.SourceId! in ExportVendors ||
-                purchaseRequest.PurchaseParams.SourceId! in supplementalVendors
-            ) {
-                const vendor = getVendor(purchaseRequest.PurchaseParams.SourceId!)!;
-                const offer = vendor.items.find(x => x.storeItem == purchaseRequest.PurchaseParams.StoreItem);
-                if (offer) {
-                    if (typeof offer.credits == "number" && !inventory.dontSubtractPurchaseCreditCost) {
-                        updateCurrency(inventory, offer.credits, false, purchaseResponse.InventoryChanges);
-                    }
-                    if (typeof offer.platinum == "number" && !inventory.dontSubtractPurchasePlatinumCost) {
-                        updateCurrency(inventory, offer.platinum, true, purchaseResponse.InventoryChanges);
-                    }
-                    if (offer.itemPrices && !inventory.dontSubtractPurchaseItemCost) {
-                        await handleItemPrices(
-                            inventory,
-                            offer.itemPrices,
-                            purchaseRequest.PurchaseParams.Quantity,
-                            purchaseResponse.InventoryChanges
-                        );
-                    }
-                    if (offer.focusXpCost) {
-                        const polarity = offer.focusXpCost.polarity;
-                        const cost = offer.focusXpCost.cost * purchaseRequest.PurchaseParams.Quantity;
-                        inventory.FocusXP ??= {};
-                        inventory.FocusXP[polarity] ??= 0;
-                        inventory.FocusXP[polarity] -= cost;
-                        purchaseResponse.FocusCost = {
-                            Polarity: polarity,
-                            Cost: cost
-                        };
-                    }
+            if (vendorPrice) {
+                const quantity = purchaseRequest.PurchaseParams.Quantity;
+                if (vendorPrice.credits && !inventory.dontSubtractPurchaseCreditCost) {
+                    updateCurrency(inventory, vendorPrice.credits * quantity, false, purchaseResponse.InventoryChanges);
                 }
-            } else {
-                let manifest = getVendorManifestByOid(purchaseRequest.PurchaseParams.SourceId!, buildVersion);
-                if (manifest) {
-                    manifest = applyStandingToVendorManifest(manifest, inventory.Affiliations);
-                    let ItemId: string | undefined;
-                    if (purchaseRequest.PurchaseParams.ExtraPurchaseInfoJson) {
-                        ItemId = (
-                            JSON.parse(purchaseRequest.PurchaseParams.ExtraPurchaseInfoJson) as { ItemId: string }
-                        ).ItemId;
-                    }
-                    const offer = ItemId
-                        ? manifest.VendorInfo.ItemManifest.find(x => x.Id.$oid == ItemId)
-                        : manifest.VendorInfo.ItemManifest.find(
-                              x => x.StoreItem == purchaseRequest.PurchaseParams.StoreItem
-                          );
-                    if (!offer) {
-                        throw new Error(
-                            `unknown vendor offer: ${ItemId ? ItemId : purchaseRequest.PurchaseParams.StoreItem}`
-                        );
-                    }
-                    if (offer.StandingCost && !inventory.dontSubtractPurchaseStandingCost) {
-                        const affiliation = inventory.Affiliations.find(x => x.Tag == offer.Affiliation!);
-                        if (affiliation) {
-                            purchaseResponse.Standing = [
-                                {
-                                    Tag: offer.Affiliation!,
-                                    Standing: offer.StandingCost * purchaseRequest.PurchaseParams.Quantity
-                                }
-                            ];
-                            affiliation.Standing -= offer.StandingCost * purchaseRequest.PurchaseParams.Quantity;
-                        }
-                    }
+                if (vendorPrice.platinum && !inventory.dontSubtractPurchasePlatinumCost) {
+                    updateCurrency(inventory, vendorPrice.platinum * quantity, true, purchaseResponse.InventoryChanges);
+                }
+                if (vendorPrice.itemPrices && !inventory.dontSubtractPurchaseItemCost) {
+                    await handleItemPrices(
+                        inventory,
+                        vendorPrice.itemPrices,
+                        quantity,
+                        purchaseResponse.InventoryChanges
+                    );
+                }
+                if (vendorPrice.syndicateTag && vendorPrice.standing) {
+                    subtractStanding(
+                        inventory,
+                        vendorPrice.syndicateTag,
+                        vendorPrice.standing * quantity,
+                        purchaseResponse
+                    );
+                }
+                if (vendorPrice.focusXp) {
+                    const polarity = vendorPrice.focusXp.polarity;
+                    const cost = vendorPrice.focusXp.cost * quantity;
+                    inventory.FocusXP ??= {};
+                    inventory.FocusXP[polarity] ??= 0;
+                    inventory.FocusXP[polarity] -= cost;
+                    purchaseResponse.FocusCost = { Polarity: polarity, Cost: cost };
                 }
             }
             break;
@@ -454,6 +407,30 @@ export const handlePurchase = async (
 
     return purchaseResponse;
 };
+
+const subtractStanding = (
+    inventory: Pick<TInventoryDatabaseDocument, "Affiliations" | "dontSubtractPurchaseStandingCost">,
+    tag: string,
+    cost: number,
+    purchaseResponse: IPurchaseResponse
+): void => {
+    if (!inventory.dontSubtractPurchaseStandingCost) {
+        const affiliation = inventory.Affiliations.find(x => x.Tag == tag);
+        if (affiliation) {
+            purchaseResponse.Standing = [{ Tag: tag, Standing: cost }];
+            affiliation.Standing -= cost;
+        }
+    }
+};
+
+interface IVendorPrice {
+    credits?: number;
+    platinum?: number;
+    itemPrices?: readonly IMiscItem[];
+    syndicateTag?: string;
+    standing?: number;
+    focusXp?: IVendorOffer["focusXpCost"];
+}
 
 const handleItemPrices = async (
     inventory: TInventoryDatabaseDocument,
@@ -732,16 +709,12 @@ const handleBoosterPackPurchase = async (
     return purchaseResponse;
 };
 
-const handleCreditBundlePurchase = async (
-    typeName: string,
-    inventory: TInventoryDatabaseDocument
-): Promise<IPurchaseResponse> => {
+const handleCreditBundlePurchase = (typeName: string, inventory: TInventoryDatabaseDocument): IPurchaseResponse => {
     const creditBundle = getCreditBundle(typeName);
     if (creditBundle) {
         const creditsAmount = creditBundle.credits;
 
         inventory.RegularCredits += creditsAmount;
-        await inventory.save();
 
         return { InventoryChanges: { RegularCredits: creditsAmount } };
     } else {
