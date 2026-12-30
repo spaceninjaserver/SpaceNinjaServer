@@ -3,6 +3,7 @@ import express from "express";
 import { unknownEndpointHandler } from "./middleware/middleware.ts";
 import { requestLogger } from "./middleware/morgenMiddleware.ts";
 import { errorHandler } from "./middleware/errorHandler.ts";
+import { accountQueue } from "./middleware/accountQueue.ts";
 
 import { apiRouter } from "./routes/api.ts";
 import { arbiterRouter } from "./routes/arbiter.ts";
@@ -38,6 +39,7 @@ app.use(express.json({ limit: "16mb" }));
 app.use(express.text({ limit: "16mb" }));
 
 app.use(requestLogger);
+app.use(accountQueue);
 
 app.use("/api", apiRouter);
 app.use("/api", arbiterRouter);

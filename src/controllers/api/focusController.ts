@@ -408,6 +408,17 @@ export const focusController: RequestHandler = async (req, res) => {
             for (const shard of request.Shards) {
                 xp += shardValues[shard.ItemType as keyof typeof shardValues] * shard.ItemCount;
             }
+            // Commit added XP and removed shards to DB
+            const inventory = await getInventory2(account._id, "FocusXP", "MiscItems");
+            const polarity = request.Polarity;
+            inventory.FocusXP ??= {};
+            inventory.FocusXP[polarity] ??= 0;
+            inventory.FocusXP[polarity] += xp;
+            addMiscItems(
+                inventory,
+                request.Shards.map(x => ({ ItemType: x.ItemType, ItemCount: x.ItemCount * -1 }))
+            );
+            await inventory.save();
             // Send response
             res.json({
                 FocusPointGains: {
@@ -415,17 +426,6 @@ export const focusController: RequestHandler = async (req, res) => {
                 },
                 MiscItemCosts: request.Shards
             });
-            // Commit added XP and removed shards to DB
-            for (const shard of request.Shards) {
-                shard.ItemCount *= -1;
-            }
-            const inventory = await getInventory2(account._id, "FocusXP", "MiscItems");
-            const polarity = request.Polarity;
-            inventory.FocusXP ??= {};
-            inventory.FocusXP[polarity] ??= 0;
-            inventory.FocusXP[polarity] += xp;
-            addMiscItems(inventory, request.Shards);
-            await inventory.save();
             break;
         }
     }

@@ -277,10 +277,13 @@ export const guildTechController: RequestHandler = async (req, res) => {
             const inventoryChanges: IInventoryChanges = updateCredits(inventory, data.RegularCredits);
             inventoryChanges.MiscItems = miscItemChanges;
 
+            // Needs to be saved first because funding a pigment research removes the pigments from all members' inventories.
+            await inventory.save();
+
             // Check if research is fully funded now.
             await processGuildTechProjectContributionsUpdate(guild, techProject);
 
-            await Promise.all([guild.save(), inventory.save(), guildMember.save()]);
+            await Promise.all([guild.save(), guildMember.save()]);
             const buildVersion = getBuildVersion(req, account);
             res.json({
                 InventoryChanges: inventoryChanges,

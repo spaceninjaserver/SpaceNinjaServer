@@ -455,7 +455,10 @@ export const getInventory = async (
     accountOwnerId: string | Types.ObjectId,
     projection: string | undefined
 ): Promise<TInventoryDatabaseDocument> => {
-    const inventory = await Inventory.findOne({ accountOwnerId: accountOwnerId }, projection);
+    const inventory = await Inventory.findOne(
+        { accountOwnerId: accountOwnerId },
+        projection ? `${projection} __v` : projection
+    );
 
     if (!inventory) {
         throw new Error(`Didn't find an inventory for ${String(accountOwnerId)}`);
@@ -475,7 +478,7 @@ export const getInventory2 = async <K extends keyof TInventoryDatabaseDocument>(
 > => {
     const inventory = await Inventory.findOne<TInventoryDatabaseDocument>(
         { accountOwnerId: accountOwnerId },
-        projection
+        [...projection, "__v"] // See getInventory
     );
 
     if (!inventory) {
@@ -3266,6 +3269,29 @@ export const setupKahlSyndicate = (inventory: TInventoryDatabaseDocument): void 
     }
 };
 
+// Conflicting saves used to be able to leave behind entries that only have an ItemCount. (https://onlyg.it/OpenWF/SpaceNinjaServer/issues/4777)
+export const removeItemsWithoutType = (inventory: TInventoryDatabaseDocument): void => {
+    for (const key of [
+        "MiscItems",
+        "RawUpgrades",
+        "Consumables",
+        "Recipes",
+        "LevelKeys",
+        "ShipDecorations",
+        "EmailItems",
+        "CrewShipRawSalvage",
+        "CrewShipAmmo"
+    ] as const) {
+        const arr: ITypeCount[] = inventory[key];
+        for (let i = arr.length - 1; i >= 0; --i) {
+            if (!arr[i].ItemType) {
+                logger.warn(`removing entry without ItemType from ${key}`, { ItemCount: arr[i].ItemCount });
+                arr.splice(i, 1);
+            }
+        }
+    }
+};
+
 export const cleanupInventory = (inventory: TInventoryDatabaseDocument, buildVersion: number): void => {
     if (ensureOperatorSuitsRemasterData(inventory)) {
         logger.debug(`added missing Operator suits for Operator remaster`);
@@ -3291,12 +3317,7 @@ export const cleanupInventory = (inventory: TInventoryDatabaseDocument, buildVer
 
     foldFusionCores(inventory);
 
-    let index = inventory.MiscItems.findIndex(x => x.ItemType == "");
-    if (index != -1) {
-        inventory.MiscItems.splice(index, 1);
-    }
-
-    index = inventory.Affiliations.findIndex(x => x.Tag == "KahlSyndicate");
+    let index = inventory.Affiliations.findIndex(x => x.Tag == "KahlSyndicate");
     if (index != -1 && !inventory.Affiliations[index].WeeklyMissions) {
         logger.debug(`KahlSyndicate seems broken, removing it and setting up again`);
         inventory.Affiliations.splice(index, 1);

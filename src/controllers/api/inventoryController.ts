@@ -29,6 +29,7 @@ import {
     addMods,
     checkCalendarAutoAdvance,
     cleanupInventory,
+    removeItemsWithoutType,
     createLibraryDailyTask,
     dispatchPendingPremiumCredits,
     ensureUserHasFounderHonoria,
@@ -91,6 +92,8 @@ export const inventoryController: RequestHandler = async (request, response) => 
     const buildVersion = getBuildVersion(request, account);
     const inventory = await getInventory(account._id, undefined);
     let sendUpdateForWebui = false;
+
+    removeItemsWithoutType(inventory);
 
     // Handle daily reset
     if (!inventory.NextRefill || Date.now() >= inventory.NextRefill.getTime()) {

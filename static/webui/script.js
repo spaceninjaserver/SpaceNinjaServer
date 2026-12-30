@@ -3609,9 +3609,11 @@ function disposeOfGear(category, oid) {
                     Recipe: "webui",
                     petId: oid
                 })
-            }).done(function () {
-                inventory_data = undefined; // UI is up-to-date now, but subsequent updates will need to grab new data
-            });
+            })
+                .done(function () {
+                    inventory_data = undefined; // UI is up-to-date now, but subsequent updates will need to grab new data
+                })
+                .fail(updateInventory); // The item is still there, so show it again.
         });
     } else {
         const data = {
@@ -3630,9 +3632,11 @@ function disposeOfGear(category, oid) {
                 url: "/api/sell.php?" + window.authz,
                 contentType: "text/plain",
                 data: JSON.stringify(data)
-            }).done(function () {
-                inventory_data = undefined; // UI is up-to-date now, but subsequent updates will need to grab new data
-            });
+            })
+                .done(function () {
+                    inventory_data = undefined; // UI is up-to-date now, but subsequent updates will need to grab new data
+                })
+                .fail(updateInventory); // The item is still there, so show it again.
         });
     }
 }
@@ -3654,9 +3658,11 @@ function disposeOfItems(category, type, count) {
             url: "/api/sell.php?" + window.authz,
             contentType: "text/plain",
             data: JSON.stringify(data)
-        }).done(function () {
-            inventory_data = undefined; // UI is up-to-date now, but subsequent updates will need to grab new data
-        });
+        })
+            .done(function () {
+                inventory_data = undefined; // UI is up-to-date now, but subsequent updates will need to grab new data
+            })
+            .fail(updateInventory); // The item is still there, so show it again.
     });
 }
 
@@ -3835,13 +3841,12 @@ function removeShipDecoration(uniqueName, count) {
                     ItemCount: count * -1
                 }
             ])
-        }).done(function () {
-            inventory_data.ShipDecorations.splice(
-                inventory_data.ShipDecorations.findIndex(x => x.ItemType == uniqueName),
-                1
-            );
-            toast(loc("code_succRemoved"));
-        });
+        })
+            .done(function () {
+                inventory_data = undefined; // UI is up-to-date now, but subsequent updates will need to grab new data
+                toast(loc("code_succRemoved"));
+            })
+            .fail(updateInventory); // The item is still there, so show it again.
     });
 }
 
