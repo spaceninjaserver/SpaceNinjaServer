@@ -95,14 +95,14 @@ export const accountCheatBooleansHiddenFromWebui: readonly (typeof accountCheatB
     "tradesDontTouchInventory"
 ];
 export const accountCheatNumbers = {
-    nemesisHenchmenKillsMultiplierGrineer: { min: 0, max: 65535, default: 1 },
-    nemesisHenchmenKillsMultiplierCorpus: { min: 0, max: 65535, default: 1 },
-    nemesisAntivirusGainMultiplier: { min: 0, max: 65535, default: 1 },
-    nemesisHintProgressMultiplierGrineer: { min: 0, max: 65535, default: 1 },
-    nemesisHintProgressMultiplierCorpus: { min: 0, max: 65535, default: 1 },
+    nemesisHenchmenKillsMultiplierGrineer: { min: 0, max: 65535, default: 1, step: "any" },
+    nemesisHenchmenKillsMultiplierCorpus: { min: 0, max: 65535, default: 1, step: "any" },
+    nemesisAntivirusGainMultiplier: { min: 0, max: 65535, default: 1, step: "any" },
+    nemesisHintProgressMultiplierGrineer: { min: 0, max: 65535, default: 1, step: "any" },
+    nemesisHintProgressMultiplierCorpus: { min: 0, max: 65535, default: 1, step: "any" },
     nemesisExtraWeapon: { min: 0, max: 65535, default: 0 },
     spoofMasteryRank: { min: -1, max: 65535, default: -1 },
-    dailyTributeRewardMultiplier: { min: 1, max: 1000000, default: 1 },
+    dailyTributeRewardMultiplier: { min: 1, max: 1000000, default: 1, step: "any" },
     relicRewardItemCountMultiplier: { min: 1, max: 1000000, default: 1 },
     relicPlatinumBonusCommon: { min: 0, max: 1000000, default: 0 },
     relicPlatinumBonusUncommon: { min: 0, max: 1000000, default: 0 },
@@ -110,9 +110,9 @@ export const accountCheatNumbers = {
     teralystCapturePlatinumBonus: { min: 0, max: 1000000, default: 0 },
     gantulystCapturePlatinumBonus: { min: 0, max: 1000000, default: 0 },
     hydrolystCapturePlatinumBonus: { min: 0, max: 1000000, default: 0 },
-    nightwaveStandingMultiplier: { min: 1, max: 1000000, default: 1 },
+    nightwaveStandingMultiplier: { min: 1, max: 1000000, default: 1, step: "any" },
     guildVaultBonusSoloSquadSize: { min: 0, max: 4, default: 0 },
-    guildVaultBonusProgressMultiplierOverride: { min: 0, max: 1000000, default: 3 }
+    guildVaultBonusProgressMultiplierOverride: { min: 0, max: 1000000, default: 3, step: "any" }
 } as const;
 
 export type TAccountCheatBooleanKey = (typeof accountCheatBooleans)[number];

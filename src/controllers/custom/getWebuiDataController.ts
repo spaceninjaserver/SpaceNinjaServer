@@ -7,8 +7,10 @@ import {
     accountCheatBooleans,
     accountCheatBooleansHiddenFromWebui,
     accountCheatNumbers,
-    type TAccountCheatBooleanKey
+    type IAccountCheats,
+    type IInventoryClient
 } from "../../types/inventoryTypes/inventoryTypes.ts";
+import { guildCheatBooleans } from "../../types/guildTypes.ts";
 import { qolConfigIntroducedIn, serverCheatBooleans, worldStateNumberOptions } from "../../services/configService.ts";
 import { circuitGameModes } from "../../types/worldStateTypes.ts";
 import { configAlerts } from "../../constants/configAlerts.ts";
@@ -48,13 +50,35 @@ function fromVersionAttrs(version: string): TWebuiLoc {
     return { "data-loc-title": `{general_worksFromVersion:loc:VAL=${version}}` };
 }
 
+type TWebuiUnit = "percent" | "minute" | "hour" | "day";
+
+interface IWebuiNumberOption {
+    type: "int" | "float";
+    default?: number;
+    min?: number;
+    max?: number;
+    step?: number | "any";
+    unit?: TWebuiUnit;
+}
+
+// A plain "true", "false" or "null" is labelled enabled, disabled or normal.
+type TWebuiEnumValue = string | { value: string; label: TWebuiLoc };
+
+type TDbListColumn = { key: string; label?: TWebuiLoc; note?: TWebuiLoc[] } & (
+    | { type: "boolean" } // if it has no label, it's shown as a checkbox before the name
+    | IWebuiNumberOption
+    | { type: "enum"; values?: TWebuiEnumValue[] } // if omitted, the options are in IDbListData
+);
+
 type TServerCheat = {
     key: string;
     label?: TWebuiLoc; // defaults to "worldState_<option name>"
     note?: TWebuiLoc[]; // shown as a (!) icon after the label, combined text is shown as a tooltip on hover
     sameRow?: true; // shown in the same row as the previous option
     sameGroup?: true; // toggle shown in the same wrapping row as the previous one
-    groupLabel?: TWebuiLoc; // heading of the group that this option starts
+    groupLabel?: TWebuiLoc; // heading of the group or row that this option starts
+    confirm?: string; // loc key of a question asked before saving a change or doing the action
+    permission?: string; // needed to change this option
     incompatibleWith?: string[]; // keys of the options that this one can't be used together with
 } & (
     | {
@@ -64,18 +88,9 @@ type TServerCheat = {
     | {
           type: "enum";
           default: string;
-          // A plain "true", "false" or "null" is labelled enabled, disabled or normal.
-          // If omitted, the WebUI fills the values from getItemLists.
-          values?: (string | { value: string; label: TWebuiLoc })[];
+          values?: TWebuiEnumValue[]; // if omitted, the WebUI fills the values from getItemLists
       }
-    | {
-          type: "int" | "float";
-          default?: number;
-          min?: number;
-          max?: number;
-          step?: number;
-          unit?: "percent" | "minute" | "hour" | "day";
-      }
+    | IWebuiNumberOption
     | {
           type: "stringArray";
           values?: readonly string[];
@@ -83,9 +98,8 @@ type TServerCheat = {
     | {
           type: "action";
           endpoint: string;
-          query?: string;
+          query?: Record<string, string | number>;
           method?: "GET" | "POST"; // defaults to GET
-          confirm?: string; // loc key of a question asked first
           success?: string; // loc key of the toast shown when it's done, |COUNT| is replaced if the endpoint responds with { count }
           nothing?: string; // loc key of the toast shown when the endpoint responds with { count: 0 }
           debounce?: boolean;
@@ -99,8 +113,9 @@ type TServerCheat = {
           // shown as a card of its own, entries are stored in the database instead of the config
           type: "dbList";
           endpoint: string; // GET returns IDbListData, POST takes TDbListUpdate
+          columns: TDbListColumn[]; // editable values of each entry
+          fixedEntries?: true; // entries can't be added or removed
           placeholder?: TWebuiLoc; // of the name input
-          values?: { value: string; label: TWebuiLoc }[]; // if given, each entry has one of these as its value
       }
 );
 
@@ -154,13 +169,58 @@ const qolCheats: TServerCheat[] = Object.entries(qolConfigIntroducedIn).map(([ke
     label: locAttrs("cheats_qol_" + key)
 }));
 
+const accountCheatDetails: Partial<Record<keyof IAccountCheats, Partial<TServerCheat>>> = {
+    infiniteDirac: { note: [descAttrs("cheats_infiniteDiracDesc")] },
+    infiniteRevives: { note: [descAttrs("cheats_infiniteRevivesDesc")] },
+    polarizationDoesntResetRank: { note: [descAttrs("cheats_polarizationDoesntResetRankDesc")] },
+    spoofMasteryRank: { note: [descAttrs("cheats_spoofMasteryRankDesc")] },
+    guildVaultBonusSoloSquadSize: { note: [descAttrs("cheats_guildVaultBonusSoloSquadSizeDesc")] },
+    guildVaultBonusProgressMultiplierOverride: {
+        note: [descAttrs("cheats_guildVaultBonusProgressMultiplierOverrideDesc")]
+    },
+    nemesisExtraWeapon: { note: [descAttrs("cheats_nemesisExtraWeaponDesc")] }
+};
+
+const accountCheatToggles = accountCheatBooleans
+    .filter(key => !accountCheatBooleansHiddenFromWebui.includes(key))
+    .map(
+        key =>
+            ({
+                key,
+                type: "boolean",
+                label: locAttrs("cheats_" + key),
+                permission: "toggleCheat." + key,
+                ...accountCheatDetails[key]
+            }) as TServerCheat
+    );
+
+const guildCheats = guildCheatBooleans.map(
+    (key): TServerCheat => ({
+        key,
+        type: "boolean",
+        label: locAttrs("cheats_" + key),
+        permission: "toggleCheat." + key
+    })
+);
+
+const accountCheatValues = Object.entries(accountCheatNumbers).map(
+    ([key, item]) =>
+        ({
+            key,
+            type: "step" in item ? "float" : "int",
+            ...item,
+            label: locAttrs("cheats_" + key),
+            ...accountCheatDetails[key as keyof typeof accountCheatNumbers]
+        }) as TServerCheat
+);
+
 const accountCheatActions: TServerCheat[] = (
     [
         { key: "unlockAllShipFeatures", endpoint: "/custom/unlockAllShipFeatures", debounce: true },
         {
             key: "unlockAllNormalMissions",
             endpoint: "/custom/completeAllMissions",
-            query: "&normalOnly=1",
+            query: { normalOnly: 1 },
             success: "cheats_unlockAllMissions_ok",
             debounce: true
         },
@@ -187,7 +247,7 @@ const accountCheatActions: TServerCheat[] = (
         {
             key: "helminthUnlockAll",
             endpoint: "/api/infestedFoundry.php",
-            query: "&mode=custom_unlockall",
+            query: { mode: "custom_unlockall" },
             method: "POST"
         },
         { key: "addMissingSubsumedAbilities", endpoint: "/custom/addMissingHelminthBlueprints", debounce: true },
@@ -221,6 +281,20 @@ interface IServerCheatCard {
     label?: TWebuiLoc;
     options: TServerCheat[];
 }
+
+const inventoryActions: IServerCheatCard = {
+    label: locAttrs("general_bulkActions"),
+    options: [
+        {
+            key: "removeIsNew",
+            type: "action",
+            label: locAttrs("inventory_removeIsNew"),
+            endpoint: "/custom/removeIsNew",
+            success: "code_succRemoved",
+            debounce: true
+        }
+    ]
+};
 
 const serverCheats = {
     server: {
@@ -890,28 +964,40 @@ const serverCheats = {
                 type: "dbList",
                 endpoint: "/custom/featuredGuilds",
                 placeholder: placeholderAttrs("worldState_featuredDojoClanName"),
-                values: [
-                    { value: "0", label: locAttrs("worldState_featuredDojoIcon_default") },
-                    { value: "1", label: locAttrs("worldState_featuredDojoIcon_bestNew") },
-                    { value: "2", label: locAttrs("worldState_featuredDojoIcon_allStar") },
+                columns: [
                     {
-                        value: "3",
-                        label: itemMapAttrs("/Lotus/Language/Menu/Options_Controls_ControllerIconSet_TennoCon")
-                    },
-                    {
-                        value: "4",
-                        label: itemMapAttrs("/Lotus/Language/EntratiLab/EntratiGeneral/EntratiEventTrophyTierTwo")
-                    },
-                    {
-                        value: "5",
-                        label: itemMapAttrs("/Lotus/Language/EntratiLab/EntratiGeneral/EntratiEventTrophyTierThree")
-                    },
-                    {
-                        value: "6",
-                        label: itemMapAttrs("/Lotus/Language/EntratiLab/EntratiGeneral/EntratiEventTrophyTierFour")
-                    },
-                    { value: "7", label: locAttrs("worldState_featuredDojoIcon_qtcc") },
-                    { value: "8", label: locAttrs("worldState_featuredDojoIcon_qtccArthur") }
+                        key: "icon",
+                        type: "enum",
+                        values: [
+                            { value: "0", label: locAttrs("worldState_featuredDojoIcon_default") },
+                            { value: "1", label: locAttrs("worldState_featuredDojoIcon_bestNew") },
+                            { value: "2", label: locAttrs("worldState_featuredDojoIcon_allStar") },
+                            {
+                                value: "3",
+                                label: itemMapAttrs("/Lotus/Language/Menu/Options_Controls_ControllerIconSet_TennoCon")
+                            },
+                            {
+                                value: "4",
+                                label: itemMapAttrs(
+                                    "/Lotus/Language/EntratiLab/EntratiGeneral/EntratiEventTrophyTierTwo"
+                                )
+                            },
+                            {
+                                value: "5",
+                                label: itemMapAttrs(
+                                    "/Lotus/Language/EntratiLab/EntratiGeneral/EntratiEventTrophyTierThree"
+                                )
+                            },
+                            {
+                                value: "6",
+                                label: itemMapAttrs(
+                                    "/Lotus/Language/EntratiLab/EntratiGeneral/EntratiEventTrophyTierFour"
+                                )
+                            },
+                            { value: "7", label: locAttrs("worldState_featuredDojoIcon_qtcc") },
+                            { value: "8", label: locAttrs("worldState_featuredDojoIcon_qtccArthur") }
+                        ]
+                    }
                 ]
             }
         ]
@@ -977,71 +1063,277 @@ const syndicateBins: IWebuiSyndicateBin[] = syndicateBinOrder.flatMap(bin => {
 const getCheatLabel = (cheat: TServerCheat): TWebuiLoc =>
     cheat.label ?? locAttrs("worldState_" + cheat.key.split(".")[1]);
 
-interface IWebuiServerCheatCard extends Omit<IServerCheatCard, "options"> {
-    options: (Omit<TServerCheat, "note" | "incompatibleWith"> & { note?: TWebuiLoc })[];
+const joinNotes = (notes: string[]): TWebuiLoc | undefined =>
+    notes.length ? { "data-loc-title": notes.join("{general_noteSeparator:loc}") } : undefined;
+
+const getNoteTexts = (note?: TWebuiLoc[]): string[] => note?.map(x => x["data-loc-title"]) ?? [];
+
+type TWebuiCheat = Omit<TServerCheat, "note" | "incompatibleWith"> & { note?: TWebuiLoc };
+
+const cheatsByKey = new Map(
+    [
+        ...accountCheatToggles,
+        ...accountCheatValues,
+        ...accountCheatActions,
+        ...guildCheats,
+        ...Object.values(serverCheats).flatMap((card: IServerCheatCard) => card.options)
+    ].map(cheat => [cheat.key, cheat])
+);
+
+const toWebuiCheat = ({ incompatibleWith, note, ...rest }: TServerCheat): TWebuiCheat => {
+    const notes = getNoteTexts(note);
+    if (incompatibleWith) {
+        const labels = incompatibleWith.map(key => {
+            const label = getCheatLabel(cheatsByKey.get(key)!)["data-loc"];
+            return label.startsWith("{") ? label.replace(":itemMap}", ":itemMap:tc}") : `{${label}:loc}`;
+        });
+        notes.push(`{worldState_incompatibleWith:loc:VAL=${labels.join("{general_listSeparator:loc}")}}`);
+    }
+    return {
+        ...rest,
+        ...("columns" in rest && {
+            columns: rest.columns.map(x => ({ ...x, note: joinNotes(getNoteTexts(x.note)) }))
+        }),
+        label: getCheatLabel(rest),
+        note: joinNotes(notes)
+    };
+};
+
+interface IWebuiCard extends Omit<IServerCheatCard, "options"> {
+    options: TWebuiCheat[];
+}
+
+interface IWebuiServerCheatCard extends IWebuiCard {
     column: number;
 }
 
-const toWebuiCheats = (): Record<string, IWebuiServerCheatCard> => {
-    const cards: Record<string, IServerCheatCard & { column: number }> = Object.fromEntries(
+const toWebuiCard = (card: IServerCheatCard): IWebuiCard => ({ ...card, options: card.options.map(toWebuiCheat) });
+
+const toWebuiServerCheats = (): Record<string, IWebuiServerCheatCard> =>
+    Object.fromEntries(
         serverCheatsLayout.flatMap((names, column) =>
-            names.map(name => [name, { ...serverCheats[name], column }] as const)
+            names.map(name => [name, { ...toWebuiCard(serverCheats[name]), column }])
         )
     );
-    const cheatsByKey = new Map(
-        Object.values(cards).flatMap(card => card.options.map(cheat => [cheat.key, cheat] as const))
-    );
-    return Object.fromEntries(
-        Object.entries(cards).map(([name, card]) => [
-            name,
-            {
-                ...card,
-                options: card.options.map(({ incompatibleWith, note, ...rest }) => {
-                    const notes = note?.map(x => x["data-loc-title"]) ?? [];
-                    if (incompatibleWith) {
-                        const labels = incompatibleWith.map(key => {
-                            const label = getCheatLabel(cheatsByKey.get(key)!)["data-loc"];
-                            return label.startsWith("{")
-                                ? label.replace(":itemMap}", ":itemMap:tc}")
-                                : `{${label}:loc}`;
-                        });
-                        notes.push(
-                            `{worldState_incompatibleWith:loc:VAL=${labels.join("{general_listSeparator:loc}")}}`
-                        );
-                    }
-                    return {
-                        ...rest,
-                        label: getCheatLabel(rest),
-                        note: notes.length ? { "data-loc-title": notes.join("{general_noteSeparator:loc}") } : undefined
-                    };
-                })
-            }
-        ])
-    );
-};
+
+interface IWebuiCurrency {
+    currency: string;
+    label: TWebuiLoc;
+    permission: string;
+    amount: number; // prefilled in the input
+}
+
+interface IWebuiModularItem {
+    items: string[]; // its parts are chosen when adding one of these
+    variants?: Record<string, string[]>; // other items made of such parts, and which parts turn the added item into them
+    parts: string[];
+}
+
+interface IWebuiInventoryCategory {
+    category: keyof IInventoryClient;
+    isWeapon?: boolean; // these need half as much XP and use Orokin Catalysts instead of Reactors
+    hasCount?: boolean;
+    modularItems?: IWebuiModularItem[];
+    singleItem?: boolean; // there's nothing to choose but the parts of the only item
+}
 
 interface IWebuiData {
     accountCheats: {
-        booleans: TAccountCheatBooleanKey[];
-        numbers: typeof accountCheatNumbers;
+        booleans: TWebuiCheat[];
+        numbers: TWebuiCheat[];
         supportedSyndicates: string[];
-        actions: TServerCheat[];
+        actions: TWebuiCheat[];
     };
+    guildCheats: TWebuiCheat[];
     serverCheats: Record<string, IWebuiServerCheatCard>;
     syndicateBins: IWebuiSyndicateBin[];
+    currencies: IWebuiCurrency[];
+    inventoryCategories: IWebuiInventoryCategory[];
+    inventoryActions: IWebuiCard;
     uniqueCategories: string[]; // items in these can only be added once
 }
 
 export const getWebuiDataController: RequestHandler = (_req, res) => {
     const data: IWebuiData = {
         accountCheats: {
-            booleans: accountCheatBooleans.filter(key => !accountCheatBooleansHiddenFromWebui.includes(key)),
-            numbers: accountCheatNumbers,
+            booleans: accountCheatToggles.map(toWebuiCheat),
+            numbers: accountCheatValues.map(toWebuiCheat),
             supportedSyndicates,
-            actions: accountCheatActions
+            actions: accountCheatActions.map(toWebuiCheat)
         },
-        serverCheats: toWebuiCheats(),
+        guildCheats: guildCheats.map(toWebuiCheat),
+        serverCheats: toWebuiServerCheats(),
         syndicateBins,
+        currencies: [
+            {
+                currency: "RegularCredits",
+                label: itemMapAttrs("/Lotus/Language/Menu/Store_BuyWithCredits"),
+                permission: "addCredits",
+                amount: 1000000
+            },
+            {
+                currency: "PremiumCredits",
+                label: itemMapAttrs("/Lotus/Language/Dojo/TradeTypePlatinum"),
+                permission: "addPlatinum",
+                amount: 100
+            },
+            {
+                currency: "PrimeTokens",
+                label: itemMapAttrs("/Lotus/Language/PrimeStore/Store_PrimeTokens"),
+                permission: "addRegalAya",
+                amount: 1
+            },
+            {
+                currency: "FusionPoints",
+                label: itemMapAttrs("/Lotus/Language/Items/FusionBundle"),
+                permission: "addEndo",
+                amount: 1000
+            },
+            {
+                currency: "CrewShipFusionPoints",
+                label: locAttrs("{/Lotus/Language/Menu/CrewShipFusionPointsName:itemMap:norm}"),
+                permission: "addDirac",
+                amount: 1000
+            }
+        ],
+        inventoryCategories: [
+            { category: "Suits" },
+            {
+                category: "LongGuns",
+                isWeapon: true,
+                modularItems: [
+                    {
+                        items: ["/Lotus/Weapons/SolarisUnited/Primary/LotusModularPrimary"],
+                        variants: {
+                            "/Lotus/Weapons/SolarisUnited/Primary/LotusModularPrimaryBeam": [
+                                "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Barrel/SUModularSecondaryBarrelDPart",
+                                "/Lotus/Weapons/Infested/Pistols/InfKitGun/Barrels/InfBarrelBeam/InfModularBarrelBeamPart"
+                            ],
+                            "/Lotus/Weapons/SolarisUnited/Primary/LotusModularPrimaryLauncher": [],
+                            "/Lotus/Weapons/SolarisUnited/Primary/LotusModularPrimaryShotgun": [
+                                "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Barrel/SUModularSecondaryBarrelAPart",
+                                "/Lotus/Weapons/Infested/Pistols/InfKitGun/Barrels/InfBarrelEgg/InfModularBarrelEggPart"
+                            ],
+                            "/Lotus/Weapons/SolarisUnited/Primary/LotusModularPrimarySniper": []
+                        },
+                        parts: ["GUN_BARREL", "GUN_PRIMARY_HANDLE", "GUN_CLIP"]
+                    }
+                ]
+            },
+            {
+                category: "Pistols",
+                isWeapon: true,
+                modularItems: [
+                    {
+                        items: ["/Lotus/Weapons/SolarisUnited/Secondary/LotusModularSecondary"],
+                        variants: {
+                            "/Lotus/Weapons/SolarisUnited/Secondary/LotusModularSecondaryBeam": [
+                                "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Barrel/SUModularSecondaryBarrelDPart",
+                                "/Lotus/Weapons/Infested/Pistols/InfKitGun/Barrels/InfBarrelBeam/InfModularBarrelBeamPart"
+                            ],
+                            "/Lotus/Weapons/SolarisUnited/Secondary/LotusModularSecondaryShotgun": [
+                                "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Barrel/SUModularSecondaryBarrelAPart",
+                                "/Lotus/Weapons/Infested/Pistols/InfKitGun/Barrels/InfBarrelEgg/InfModularBarrelEggPart"
+                            ]
+                        },
+                        parts: ["GUN_BARREL", "GUN_SECONDARY_HANDLE", "GUN_CLIP"]
+                    }
+                ]
+            },
+            {
+                category: "Melee",
+                isWeapon: true,
+                modularItems: [
+                    {
+                        items: ["/Lotus/Weapons/Ostron/Melee/LotusModularWeapon"],
+                        parts: ["BLADE", "HILT", "HILT_WEIGHT"]
+                    }
+                ]
+            },
+            { category: "SpaceSuits" },
+            { category: "SpaceGuns", isWeapon: true },
+            { category: "SpaceMelee", isWeapon: true },
+            { category: "MechSuits" },
+            { category: "Sentinels" },
+            {
+                category: "MoaPets",
+                modularItems: [
+                    {
+                        items: ["/Lotus/Types/Friendly/Pets/MoaPets/MoaPetPowerSuit"],
+                        parts: ["MOA_ENGINE", "MOA_PAYLOAD", "MOA_HEAD", "MOA_LEG"]
+                    },
+                    {
+                        items: ["/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetPowerSuit"],
+                        variants: {
+                            "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetAPowerSuit": [
+                                "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetParts/ZanukaPetPartHeadA"
+                            ],
+                            "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetBPowerSuit": [
+                                "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetParts/ZanukaPetPartHeadB"
+                            ],
+                            "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetCPowerSuit": [
+                                "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetParts/ZanukaPetPartHeadC"
+                            ]
+                        },
+                        parts: ["ZANUKA_BODY", "ZANUKA_HEAD", "ZANUKA_LEG", "ZANUKA_TAIL"]
+                    }
+                ]
+            },
+            {
+                category: "KubrowPets",
+                modularItems: [
+                    {
+                        items: [
+                            "/Lotus/Types/Friendly/Pets/CreaturePets/VulpineInfestedCatbrowPetPowerSuit",
+                            "/Lotus/Types/Friendly/Pets/CreaturePets/HornedInfestedCatbrowPetPowerSuit",
+                            "/Lotus/Types/Friendly/Pets/CreaturePets/ArmoredInfestedCatbrowPetPowerSuit"
+                        ],
+                        parts: ["CATBROW_ANTIGEN", "CATBROW_MUTAGEN"]
+                    },
+                    {
+                        items: [
+                            "/Lotus/Types/Friendly/Pets/CreaturePets/VizierPredatorKubrowPetPowerSuit",
+                            "/Lotus/Types/Friendly/Pets/CreaturePets/PharaohPredatorKubrowPetPowerSuit",
+                            "/Lotus/Types/Friendly/Pets/CreaturePets/MedjayPredatorKubrowPetPowerSuit"
+                        ],
+                        parts: ["KUBROW_ANTIGEN", "KUBROW_MUTAGEN"]
+                    }
+                ]
+            },
+            { category: "SentinelWeapons", isWeapon: true },
+            {
+                category: "OperatorAmps",
+                isWeapon: true,
+                modularItems: [
+                    {
+                        items: ["/Lotus/Weapons/Sentients/OperatorAmplifiers/OperatorAmpWeapon"],
+                        variants: {
+                            "/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/OperatorTrainingAmpWeapon":
+                                []
+                        },
+                        parts: ["AMP_OCULUS", "AMP_CORE", "AMP_BRACE"]
+                    }
+                ]
+            },
+            {
+                category: "Hoverboards",
+                singleItem: true,
+                modularItems: [
+                    {
+                        items: ["/Lotus/Types/Vehicles/Hoverboard/HoverboardSuit"],
+                        parts: ["HB_DECK", "HB_ENGINE", "HB_FRONT", "HB_JET"]
+                    }
+                ]
+            },
+            { category: "QuestKeys" },
+            { category: "EvolutionProgress" },
+            { category: "Boosters" },
+            { category: "FlavourItems" },
+            { category: "ShipDecorations", hasCount: true },
+            { category: "WeaponSkins" },
+            { category: "Ships" }
+        ],
+        inventoryActions: toWebuiCard(inventoryActions),
         uniqueCategories: [
             "QuestKeys",
             "EvolutionProgress",

@@ -33,7 +33,7 @@ dict = {
     code_rename: `重命名`,
     code_renamePrompt: `输入新的自定义名称:`,
     code_remove: `移除`,
-    code_dbListRejected: `[UNTRANSLATED] The server rejected this change.`,
+    code_requestFailed: `[UNTRANSLATED] The server couldn't process this request.`,
     code_featuredDojoIconTaken: `[UNTRANSLATED] Another clan already has this icon, only one clan can use it at a time.`,
     code_featuredDojoLimit: `[UNTRANSLATED] There's no more room for featured clans on the star chart.`,
     code_addItemsConfirm: `确定要向您的账户添加 |COUNT| 件物品吗?`,

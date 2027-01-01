@@ -32,7 +32,7 @@ dict = {
     code_rename: `Rename`,
     code_renamePrompt: `Enter new custom name:`,
     code_remove: `Remove`,
-    code_dbListRejected: `The server rejected this change.`,
+    code_requestFailed: `The server couldn't process this request.`,
     code_featuredDojoIconTaken: `Another clan already has this icon, only one clan can use it at a time.`,
     code_featuredDojoLimit: `There's no more room for featured clans on the star chart.`,
     code_addItemsConfirm: `Are you sure you want to add |COUNT| {COUNT:plural:item|items} to your account?`,

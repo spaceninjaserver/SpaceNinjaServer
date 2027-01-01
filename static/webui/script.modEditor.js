@@ -106,24 +106,16 @@ class ModEditor {
             return;
         }
         const fingerprint = this.getFingerprint();
-        revalidateAuthz().then(() => {
-            this.send(fingerprint)
-                .done(() => this.onSaved(fingerprint))
-                .fail(res => toast(res.responseText, "danger"));
-        });
+        this.send(fingerprint).done(() => this.onSaved(fingerprint));
     }
 
     send(fingerprint) {
-        return $.post({
-            url: "/custom/updateFingerprint?" + window.authz,
-            contentType: "application/json",
-            data: JSON.stringify({
-                category: "Upgrades",
-                oid: this.item.ItemId.$oid,
-                action: "set",
-                upgradeType: this.getUpgradeType(),
-                upgradeFingerprint: fingerprint
-            })
+        return apiPost("/custom/updateFingerprint", {
+            category: "Upgrades",
+            oid: this.item.ItemId.$oid,
+            action: "set",
+            upgradeType: this.getUpgradeType(),
+            upgradeFingerprint: fingerprint
         });
     }
 
@@ -765,11 +757,9 @@ class RivenEditor extends ModEditor {
 
     send(fingerprint) {
         if (this.item) return super.send(fingerprint);
-        return $.post({
-            url: "/custom/addItems?" + window.authz,
-            contentType: "application/json",
-            data: JSON.stringify([{ ItemType: this.rivenType, ItemCount: 1, Fingerprint: JSON.stringify(fingerprint) }])
-        });
+        return apiPost("/custom/addItems", [
+            { ItemType: this.rivenType, ItemCount: 1, Fingerprint: JSON.stringify(fingerprint) }
+        ]);
     }
 
     onSaved(fingerprint) {

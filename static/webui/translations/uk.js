@@ -33,7 +33,7 @@ dict = {
     code_rename: `Перейменувати`,
     code_renamePrompt: `Введіть нове ім'я:`,
     code_remove: `Видалити`,
-    code_dbListRejected: `[UNTRANSLATED] The server rejected this change.`,
+    code_requestFailed: `[UNTRANSLATED] The server couldn't process this request.`,
     code_featuredDojoIconTaken: `[UNTRANSLATED] Another clan already has this icon, only one clan can use it at a time.`,
     code_featuredDojoLimit: `[UNTRANSLATED] There's no more room for featured clans on the star chart.`,
     code_addItemsConfirm: `Ви впевнені, що хочете додати |COUNT| {COUNT:plural:предмет|предмети|предметів|предмета} на ваш обліковий запис?`,

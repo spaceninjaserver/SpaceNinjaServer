@@ -131,7 +131,7 @@ export const modularWeaponCraftingController: RequestHandler = async (req, res) 
         };
 
         // Only save mutagen & antigen in the ModularParts.
-        defaultOverwrites.ModularParts = [data.Parts[1], data.Parts[2]];
+        defaultOverwrites.ModularParts = data.Parts.slice(-2);
 
         const meta = ExportSentinels[data.WeaponType];
 

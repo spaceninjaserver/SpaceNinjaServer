@@ -19,7 +19,7 @@ export const getFeaturedGuildsController: RequestHandler = async (req, res) => {
             .filter(guild => guild.Featured)
             .map(guild => ({
                 name: guild.Name,
-                value: String(guild.FeaturedIcon ?? 0)
+                values: { icon: String(guild.FeaturedIcon ?? 0) }
             }))
     };
     res.json(data);
@@ -42,7 +42,7 @@ export const setFeaturedGuildController: RequestHandler = async (req, res) => {
     if ("remove" in payload) {
         await Guild.updateOne({ _id: target._id }, { $unset: { Featured: 1, FeaturedIcon: 1 } });
     } else {
-        const icon = parseInt(payload.value ?? "0") || undefined;
+        const icon = Number(payload.values.icon) || undefined;
         const featured = await Guild.find({ Featured: true, _id: { $ne: target._id } }, "_id FeaturedIcon");
         const entries = [
             ...featured.map(guild => ({ id: guild._id, icon: guild.FeaturedIcon })),

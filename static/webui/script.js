@@ -11,7 +11,6 @@
 const webUITranslations = ["en", "ru", "fr", "de", "zh", "es", "uk", "pl"];
 const allPermissions = [];
 let grantedPermissions = [];
-let accountCheats;
 
 let auth_pending = false,
     ws_is_open = false,
@@ -167,79 +166,16 @@ function openWebSocket() {
     };
 }
 
-function addCheatDescription(label, key) {
-    const descKey = "cheats_" + key + "Desc";
-    window.dictPromise.then(() => {
-        if (descKey in window.dict) {
-            const abbr = document.createElement("abbr");
-            abbr.setAttribute("data-loc-title", descKey);
-            abbr.title = loc(descKey);
-            abbr.innerHTML = icons.note;
-            label.after(" ", abbr);
-        }
-    });
+function buildAccountCheatsCard(webuiData) {
+    for (const name of ["booleans", "numbers", "actions"]) {
+        const container = document.getElementById("account-cheats-" + name);
+        appendStoredCheats(container, webuiData.accountCheats[name], "account");
+    }
 }
 
-function buildAccountCheatsCard(webuiData) {
-    const actionsContainer = document.getElementById("account-cheats-actions");
-    for (const entry of webuiData.accountCheats.actions) {
-        actionsContainer.appendChild(buildConfigItem(toServerCheatConfigItem(entry)));
-    }
-
-    const booleansContainer = document.getElementById("account-cheats-booleans");
-    for (const key of webuiData.accountCheats.booleans) {
-        const div = document.createElement("div");
-        div.className = "form-check";
-
-        const input = document.createElement("input");
-        input.className = "form-check-input";
-        input.type = "checkbox";
-        input.id = key;
-        input.setAttribute("data-enabling-permission", "toggleCheat." + key);
-        div.appendChild(input);
-
-        const label = document.createElement("label");
-        label.className = "form-check-label";
-        label.htmlFor = key;
-        label.setAttribute("data-loc", "cheats_" + key);
-        div.appendChild(label);
-        addCheatDescription(label, key);
-
-        booleansContainer.appendChild(div);
-    }
-
-    const numbersContainer = document.getElementById("account-cheats-numbers");
-    for (const [key, { min, max, default: defaultValue }] of Object.entries(webuiData.accountCheats.numbers)) {
-        const form = document.createElement("form");
-        form.className = "form-group mt-2";
-
-        const label = document.createElement("label");
-        label.className = "form-label";
-        label.htmlFor = key;
-        label.setAttribute("data-loc", "cheats_" + key);
-        form.appendChild(label);
-        addCheatDescription(label, key);
-
-        const group = document.createElement("div");
-        group.className = "input-group";
-
-        const input = document.createElement("input");
-        input.className = "form-control";
-        input.id = key;
-        input.type = "number";
-        input.min = min;
-        input.max = max;
-        input.setAttribute("data-default", defaultValue);
-        group.appendChild(input);
-
-        const btn = document.createElement("button");
-        btn.className = "btn btn-secondary";
-        btn.type = "button";
-        btn.setAttribute("data-loc", "cheats_save");
-        group.appendChild(btn);
-
-        form.appendChild(group);
-        numbersContainer.appendChild(form);
+function appendStoredCheats(container, cheats, store) {
+    for (const item of toServerCheatConfigItems(cheats.map(cheat => ({ ...cheat, store })))) {
+        container.appendChild(buildConfigItem(item));
     }
 }
 
@@ -257,6 +193,32 @@ function createElm(tagName, className) {
     return elm;
 }
 
+function createIconButton(icon, titleLoc, onClick) {
+    const a = createElm("a");
+    a.href = "#";
+    a.title = loc(titleLoc);
+    a.setAttribute("data-loc-title", titleLoc);
+    a.innerHTML = icon;
+    a.onclick = event => {
+        event.preventDefault();
+        onClick();
+    };
+    return a;
+}
+
+// A row with the name on the left and the buttons on the right
+function createListRow(name, itemType) {
+    const tr = createElm("tr");
+    if (itemType) {
+        tr.setAttribute("data-item-type", itemType);
+    }
+    const nameTd = createElm("td");
+    nameTd.textContent = name;
+    const buttonsTd = createElm("td", "text-end text-nowrap");
+    tr.append(nameTd, buttonsTd);
+    return { tr, nameTd, buttonsTd };
+}
+
 function createConfigLabel(item, className) {
     const label = createElm("label", className);
     label.htmlFor = item.key;
@@ -264,19 +226,79 @@ function createConfigLabel(item, className) {
     return label;
 }
 
-function addConfigNote(label, note) {
-    if (!note) {
-        return;
-    }
+function createConfigNote(note) {
     const abbr = document.createElement("abbr");
     applyLocAttrs(abbr, note);
     abbr.innerHTML = icons.note;
-    label.after(" ", abbr);
+    return abbr;
 }
 
-function registerConfigInput(input) {
-    uiConfigs.push(input.id);
+function addConfigNote(label, note) {
+    if (note) {
+        label.after(" ", createConfigNote(note));
+    }
+}
+
+// for lists, which have no label of their own
+function addConfigNoteToGroup(group, note) {
+    if (note) {
+        const span = createElm("span", "input-group-text");
+        span.appendChild(createConfigNote(note));
+        group.appendChild(span);
+    }
+}
+
+function createConfigUnit(unit) {
+    const span = createElm("span", "input-group-text");
+    span.setAttribute("data-unit", unit);
+    return span;
+}
+
+function createConfigNumberInput(item) {
+    const input = createElm("input", "form-control");
+    input.type = "number";
+    for (const attr of ["min", "max", "step"]) {
+        if (item[attr] !== undefined) {
+            input.setAttribute(attr, item[attr]);
+        }
+    }
+    return input;
+}
+
+// options have either a label or a plain name, and can be grouped
+function appendConfigOptions(parent, options) {
+    for (const option of options ?? []) {
+        if (option.options) {
+            const optgroup = document.createElement("optgroup");
+            optgroup.label = option.name;
+            appendConfigOptions(optgroup, option.options);
+            parent.appendChild(optgroup);
+        } else {
+            const elm = new Option(option.name, option.value);
+            applyLocAttrs(elm, option.label);
+            parent.appendChild(elm);
+        }
+    }
+}
+
+function createConfigSelect(item) {
+    const select = createElm("select", "form-control");
+    appendConfigOptions(select, item.options);
+    return select;
+}
+
+function registerConfigInput(input, item) {
+    (cheatStores[item.store]?.keys ?? uiConfigs).push(input.id);
+    if (item.permission) {
+        input.setAttribute("data-enabling-permission", item.permission);
+    }
     attachConfigHandler(input);
+}
+
+function createGroupLabel(attrs) {
+    const label = createElm("label", "form-label");
+    applyLocAttrs(label, attrs);
+    return label;
 }
 
 function labelLine(label, inRow) {
@@ -289,14 +311,42 @@ function labelLine(label, inRow) {
 }
 
 const dbLists = [];
+const configConfirms = {}; // by option key
+
+// options that are stored somewhere else than in the config
+const cheatStores = {
+    account: {
+        keys: [],
+        endpoint: "/custom/setAccountCheat",
+        retroactiveEndpoint: "/custom/retroactivelyApplyCheat",
+        getQuery: () => ({}),
+        getData: () => inventory_data
+    },
+    guild: {
+        keys: [],
+        endpoint: "/custom/setGuildCheat",
+        retroactiveEndpoint: "/custom/retroactivelyApplyGuildCheat",
+        getQuery: () => ({ guildId: window.guildId }),
+        getData: () => guild_data
+    }
+};
 
 function buildConfigItem(item, inRow = false) {
+    if (item.confirm) {
+        configConfirms[item.key] = item.confirm;
+    }
     switch (item.type) {
         case "action": {
             const button = createElm("button", "btn btn-primary me-2 mb-2");
             button.type = "button";
             applyLocAttrs(button, item.label);
             button.onclick = () => (item.debounce ? debounce(doCheatAction, item.action) : doCheatAction(item.action));
+            if (item.note) {
+                const span = createElm("span", "text-nowrap me-2");
+                span.appendChild(button);
+                addConfigNote(button, item.note);
+                return span;
+            }
             return button;
         }
         case "toggle": {
@@ -307,24 +357,18 @@ function buildConfigItem(item, inRow = false) {
             const label = createConfigLabel(item, "form-check-label");
             div.append(input, label);
             addConfigNote(label, item.note);
-            registerConfigInput(input);
+            registerConfigInput(input, item);
             return div;
         }
         case "select": {
             const div = createElm("div", inRow ? "h-100 d-flex flex-column justify-content-end" : "form-group mt-2");
             const label = createConfigLabel(item, "form-label");
-            const select = createElm("select", "form-control");
+            const select = createConfigSelect(item);
             select.id = item.key;
             select.setAttribute("data-default", item.default);
-            for (const option of item.options ?? []) {
-                const elm = document.createElement("option");
-                elm.value = option.value;
-                applyLocAttrs(elm, option.label);
-                select.appendChild(elm);
-            }
             div.append(labelLine(label, inRow), select);
             addConfigNote(label, item.note);
-            registerConfigInput(select);
+            registerConfigInput(select, item);
             return div;
         }
         case "number":
@@ -341,7 +385,7 @@ function buildConfigItem(item, inRow = false) {
             };
             const label = createConfigLabel(item, "form-label");
             const group = createElm("div", "input-group");
-            const input = createElm("input", "form-control");
+            const input = item.type == "tags" ? createElm("input", "form-control") : createConfigNumberInput(item);
             input.id = item.key;
             if (item.type == "tags") {
                 input.type = "text";
@@ -349,12 +393,6 @@ function buildConfigItem(item, inRow = false) {
                 input.setAttribute("list", item.list);
                 input.autocomplete = "off";
             } else {
-                input.type = "number";
-                for (const attr of ["min", "max", "step"]) {
-                    if (item[attr] !== undefined) {
-                        input.setAttribute(attr, item[attr]);
-                    }
-                }
                 input.setAttribute("data-default", item.default);
             }
             const btn = createElm("button", "btn btn-secondary");
@@ -362,13 +400,11 @@ function buildConfigItem(item, inRow = false) {
             btn.setAttribute("data-loc", "cheats_save");
             group.append(input, btn);
             if (item.unit) {
-                const unit = createElm("span", "input-group-text");
-                unit.setAttribute("data-unit", item.unit);
-                input.after(unit);
+                input.after(createConfigUnit(item.unit));
             }
             form.append(labelLine(label, inRow), group);
             addConfigNote(label, item.note);
-            registerConfigInput(input);
+            registerConfigInput(input, item);
             attachConfigInputGroup(group);
             if (item.type == "tags") {
                 initTagsInput(input);
@@ -377,6 +413,11 @@ function buildConfigItem(item, inRow = false) {
         }
         case "row": {
             const div = createElm("div", "form-group mt-2 row gx-2");
+            if (item.label) {
+                const cell = createElm("div", "col-12");
+                cell.appendChild(createGroupLabel(item.label));
+                div.appendChild(cell);
+            }
             for (const child of item.items) {
                 const cell = createElm("div", "col");
                 cell.appendChild(buildConfigItem(child, true));
@@ -393,6 +434,7 @@ function buildConfigItem(item, inRow = false) {
             btn.type = "submit";
             btn.setAttribute("data-loc", "general_addButton");
             form.append(input, btn);
+            addConfigNoteToGroup(form, item.note);
             form.onsubmit = function () {
                 doAddConfigListItem(item.key, input);
                 return false;
@@ -409,7 +451,39 @@ function buildConfigItem(item, inRow = false) {
             return fragment;
         }
         case "dbList": {
-            const list = { endpoint: item.endpoint };
+            const list = {
+                endpoint: item.endpoint,
+                columns: item.columns,
+                fixedEntries: item.fixedEntries,
+                confirm: item.confirm
+            };
+            dbLists.push(list);
+            const table = createElm("table", "table table-hover w-100 align-middle");
+            list.thead = createElm("thead", "d-none");
+            list.tbody = createElm("tbody");
+            if (item.fixedEntries || item.columns.some(column => column.label)) {
+                const tr = list.thead.insertRow();
+                const nameCell = tr.insertCell();
+                if (item.fixedEntries && item.note) {
+                    nameCell.appendChild(createConfigNote(item.note));
+                }
+                for (const column of item.columns.filter(column => !isDbListNameToggle(column))) {
+                    const label = document.createElement("span");
+                    applyLocAttrs(label, column.label);
+                    tr.insertCell().appendChild(label);
+                    addConfigNote(label, column.note);
+                }
+                if (!item.fixedEntries) {
+                    tr.insertCell();
+                }
+                table.appendChild(list.thead);
+            }
+            table.appendChild(list.tbody);
+            const scroll = createElm("div", "overflow-auto");
+            scroll.appendChild(table);
+            if (item.fixedEntries) {
+                return scroll;
+            }
             list.datalist = createElm("datalist");
             list.datalist.id = "datalist-" + item.key;
             document.body.appendChild(list.datalist);
@@ -419,30 +493,31 @@ function buildConfigItem(item, inRow = false) {
             list.input.autocomplete = "off";
             applyLocAttrs(list.input, item.placeholder);
             form.appendChild(list.input);
-            if (item.options) {
-                list.select = createElm("select", "form-control");
-                for (const option of item.options) {
-                    const elm = document.createElement("option");
-                    elm.value = option.value;
-                    applyLocAttrs(elm, option.label);
-                    list.select.appendChild(elm);
+            list.columnInputs = item.columns.map(column => {
+                const input = createDbListInput(column);
+                if (column.type == "toggle") {
+                    const span = createElm("span", "input-group-text");
+                    input.classList.add("mt-0");
+                    span.appendChild(input);
+                    form.appendChild(span);
+                    return input;
                 }
-                form.appendChild(list.select);
-            }
+                input.required = true;
+                form.appendChild(input);
+                if (column.unit) {
+                    form.appendChild(createConfigUnit(column.unit));
+                }
+                return input;
+            });
             const btn = createElm("button", "btn btn-primary");
             btn.type = "submit";
             btn.setAttribute("data-loc", "general_addButton");
             form.appendChild(btn);
+            addConfigNoteToGroup(form, item.note);
             form.onsubmit = function () {
                 doAddDbListEntry(list);
                 return false;
             };
-            list.tbody = createElm("tbody");
-            const table = createElm("table", "table table-hover w-100 align-middle");
-            table.appendChild(list.tbody);
-            const scroll = createElm("div", "overflow-auto");
-            scroll.appendChild(table);
-            dbLists.push(list);
             const fragment = document.createDocumentFragment();
             fragment.append(form, scroll);
             return fragment;
@@ -450,9 +525,7 @@ function buildConfigItem(item, inRow = false) {
         case "group": {
             const div = createElm("div", "mt-2");
             if (item.label) {
-                const label = createElm("label", "form-label");
-                applyLocAttrs(label, item.label);
-                div.appendChild(label);
+                div.appendChild(createGroupLabel(item.label));
             }
             const items = createElm("div", "d-flex flex-wrap gap-3");
             for (const child of item.items) {
@@ -477,7 +550,14 @@ function serverCheatOption(value) {
 }
 
 function toServerCheatConfigItem(entry, inRow = false) {
-    const item = { key: entry.key, label: entry.label, note: entry.note };
+    const item = {
+        key: entry.key,
+        label: entry.label,
+        note: entry.note,
+        confirm: entry.confirm,
+        permission: entry.permission,
+        store: entry.store
+    };
     switch (entry.type) {
         case "boolean":
             if (entry.nullable || inRow) {
@@ -539,7 +619,8 @@ function toServerCheatConfigItem(entry, inRow = false) {
                 type: "dbList",
                 endpoint: entry.endpoint,
                 placeholder: entry.placeholder,
-                options: entry.values
+                fixedEntries: entry.fixedEntries,
+                columns: entry.columns.map(column => toServerCheatConfigItem(column))
             };
     }
     throw new Error(`unknown world state option type: ${entry.type}`);
@@ -560,10 +641,11 @@ function toServerCheatConfigItems(entries) {
         if (rowEnd > i + 1) {
             items.push({
                 type: "row",
+                label: entries[i].groupLabel,
                 items: entries.slice(i, rowEnd).map(entry => toServerCheatConfigItem(entry, true))
             });
             i = rowEnd;
-        } else if (groupEnd > i + 1) {
+        } else if (groupEnd > i + 1 || entries[i].groupLabel) {
             items.push({
                 type: "group",
                 label: entries[i].groupLabel,
@@ -578,28 +660,234 @@ function toServerCheatConfigItems(entries) {
     return items;
 }
 
-function buildServerCheatsCards(webuiData) {
-    for (const [name, card] of Object.entries(webuiData.serverCheats)) {
-        const div = createElm("div", "card mb-3 d-none admin-show config-form");
-        const header = createElm("h5", "card-header");
-        applyLocAttrs(header, card.label ?? locAttrs("worldState_" + name));
-        const body = createElm("div", "card-body");
-        if (card.options.some(entry => entry.type == "itemList" || entry.type == "dbList")) {
-            div.style.height = "400px";
-            body.classList.add("d-flex", "flex-column");
-        }
-        for (const item of toServerCheatConfigItems(card.options)) {
-            body.appendChild(buildConfigItem(item));
-        }
-        div.append(header, body);
-        document.getElementById("serverCheats-" + card.column).appendChild(div);
+function buildOptionsCard({ label, options }) {
+    const div = createElm("div", "card");
+    const header = createElm("h5", "card-header");
+    applyLocAttrs(header, label);
+    const body = createElm("div", "card-body");
+    if (options.some(entry => entry.type == "itemList" || (entry.type == "dbList" && !entry.fixedEntries))) {
+        div.style.height = "400px";
+        body.classList.add("d-flex", "flex-column");
     }
+    for (const item of toServerCheatConfigItems(options)) {
+        body.appendChild(buildConfigItem(item));
+    }
+    div.append(header, body);
+    return div;
+}
+
+function buildServerCheatsCards(webuiData) {
+    for (const [name, { label, options, column }] of Object.entries(webuiData.serverCheats)) {
+        const card = buildOptionsCard({ label: label ?? locAttrs("worldState_" + name), options });
+        card.classList.add("mb-3", "d-none", "admin-show");
+        document.getElementById("serverCheats-" + column).appendChild(card);
+    }
+}
+
+function createInventoryCardHeader(category) {
+    const header = createElm("div", "card-header d-flex justify-content-between align-items-center");
+    {
+        const h5 = document.createElement("h5");
+        h5.classList.add("mb-0");
+        const locStr = `inventory_${category.charAt(0).toLowerCase() + category.slice(1)}`;
+        h5.textContent = loc(locStr);
+        h5.setAttribute("data-loc", locStr);
+
+        header.appendChild(h5);
+    }
+    {
+        const butDiv = document.createElement("div");
+        butDiv.classList.add("d-flex", "gap-2");
+
+        if (!["MoaPets", "Hoverboards", "Boosters"].includes(category)) {
+            const a = createIconButton(icons.plus, "inventory_bulkAdd", () => {
+                if (category == "EvolutionProgress") {
+                    debounce(addMissingEvolutionProgress);
+                } else {
+                    debounce(addMissingEquipment, [category]);
+                }
+            });
+            butDiv.appendChild(a);
+        }
+        if (!["QuestKeys", "Boosters", "FlavourItems", "ShipDecorations", "WeaponSkins", "Ships"].includes(category)) {
+            const a = createIconButton(icons.arrowUp, "inventory_bulkRankUp", () => {
+                if (category == "EvolutionProgress") {
+                    debounce(maxRankAllEvolutions);
+                } else {
+                    debounce(maxRankAllEquipment, [category]);
+                }
+            });
+            butDiv.appendChild(a);
+        }
+        if (category == "QuestKeys") {
+            {
+                const a = createIconButton(icons.check, "inventory_bulkComplete", () =>
+                    doBulkQuestUpdate("completeAll")
+                );
+                butDiv.appendChild(a);
+            }
+            {
+                const a = createIconButton(icons.arrowRotateRight, "inventory_bulkReset", () => {
+                    doBulkQuestUpdate("resetAll");
+                });
+                butDiv.appendChild(a);
+            }
+        }
+        if (category != "Boosters") {
+            const a = createIconButton(icons.trash, "inventory_bulkRemove", () => removeItems(category));
+            butDiv.appendChild(a);
+        }
+
+        header.appendChild(butDiv);
+    }
+    return header;
+}
+
+function createAddButton(permission) {
+    const button = createElm("button", "btn btn-primary");
+    button.type = "submit";
+    button.setAttribute("data-loc", "general_addButton");
+    button.setAttribute("data-enabling-permission", permission);
+    return button;
+}
+
+function createAcquireInput(name, list) {
+    const input = createElm("input", "form-control");
+    input.id = "acquire-type-" + name;
+    input.setAttribute("list", "datalist-" + list);
+    input.autocomplete = "off";
+    return input;
+}
+
+function createPartInputs(category, parts) {
+    return parts.map(part => createAcquireInput(category + "-" + part, "ModularParts-" + part));
+}
+
+function buildCurrencyCard({ currency, label, permission, amount }, width) {
+    const card = createElm("div", "card");
+    {
+        const header = createElm("h5", "card-header");
+        applyLocAttrs(header, label);
+        card.appendChild(header);
+    }
+    {
+        const body = createElm("div", "card-body");
+        const owned = createElm("p", "card-text");
+        owned.id = currency + "-owned";
+        const form = createElm("form", "input-group");
+        form.onsubmit = function () {
+            doAddCurrency(currency);
+            return false;
+        };
+        const input = createElm("input", "form-control");
+        input.id = currency + "-delta";
+        input.type = "number";
+        input.value = amount;
+        form.append(input, createAddButton(permission));
+        body.append(owned, form);
+        card.appendChild(body);
+    }
+    const column = createElm("div", "col-md-" + width);
+    column.appendChild(card);
+    return column;
+}
+
+const modularItemsByType = {};
+// items whose parts have to be chosen to add them
+const itemsNeedingParts = new Set();
+
+function getAcquireFunction({ category, hasCount, modularItems, singleItem }) {
+    if (category == "EvolutionProgress") return doAcquireEvolution;
+    if (category == "Boosters") return doAcquireBooster;
+    if (hasCount) return doAcquireCountItems;
+    if (singleItem) return () => doAcquireModularEquipment(category, modularItems[0].items[0]);
+    return modularItems ? handleModularSelection : doAcquireEquipment;
+}
+
+function buildInventoryCard(entry) {
+    const { category, hasCount, modularItems = [], singleItem } = entry;
+    const card = createElm("div", "card");
+    card.style.height = "400px";
+    card.appendChild(createInventoryCardHeader(category));
+    const body = createElm("div", "card-body d-flex flex-column");
+    const input = createAcquireInput(category, category);
+    {
+        const form = createElm("form", "input-group mb-3");
+        const acquire = getAcquireFunction(entry);
+        form.onsubmit = function () {
+            acquire(category);
+            return false;
+        };
+        if (singleItem) {
+            form.append(...createPartInputs(category, modularItems[0].parts));
+        } else {
+            if (hasCount) {
+                const count = createElm("input", "form-control");
+                count.id = category + "-count";
+                count.type = "number";
+                count.value = 1;
+                form.appendChild(count);
+                input.classList.add("w-50");
+            }
+            form.appendChild(input);
+        }
+        form.appendChild(createAddButton("addItems"));
+        body.appendChild(form);
+    }
+    if (!singleItem) {
+        for (const { items, parts } of modularItems) {
+            const form = createElm("form", "input-group mb-3 d-none");
+            form.append(...createPartInputs(category, parts));
+            input.addEventListener("input", () => {
+                form.classList.toggle("d-none", !items.includes(getKey(input)));
+            });
+            body.appendChild(form);
+        }
+    }
+    {
+        const tbody = createElm("tbody");
+        tbody.id = category + "-list";
+        const table = createElm("table", "table table-hover w-100");
+        table.appendChild(tbody);
+        const scroll = createElm("div", "overflow-auto");
+        scroll.appendChild(table);
+        body.appendChild(scroll);
+    }
+    card.appendChild(body);
+    const column = createElm("div", "col-lg-6");
+    column.appendChild(card);
+    return column;
+}
+
+function buildInventoryCards(webuiData) {
+    // up to 3 currencies per row, spread evenly with the fuller rows first: 4 = 2+2, 5 = 3+2, 7 = 3+2+2
+    const numCurrencies = webuiData.currencies.length;
+    const numRows = Math.ceil(numCurrencies / 3);
+    const perRow = Math.floor(numCurrencies / numRows);
+    const numInFullerRows = (numCurrencies % numRows) * (perRow + 1);
+    webuiData.currencies.forEach((entry, i) => {
+        const width = 12 / (i < numInFullerRows ? perRow + 1 : perRow);
+        document.getElementById("inventory-currencies").appendChild(buildCurrencyCard(entry, width));
+    });
+    for (const entry of webuiData.inventoryCategories) {
+        document.getElementById("inventory-categories").appendChild(buildInventoryCard(entry));
+        for (const modularItem of entry.modularItems ?? []) {
+            const { items, variants = {} } = modularItem;
+            for (const itemType of [...items, ...Object.keys(variants)]) {
+                modularItemsByType[itemType] = modularItem;
+            }
+            items.forEach(itemType => itemsNeedingParts.add(itemType));
+        }
+    }
+    document.getElementById("inventory-actions").appendChild(buildOptionsCard(webuiData.inventoryActions));
 }
 
 window.webuiDataPromise = new Promise(resolve => {
     $.get("/custom/getWebuiData").done(webuiData => {
         buildAccountCheatsCard(webuiData);
+        appendStoredCheats(document.getElementById("guild-cheats"), webuiData.guildCheats, "guild");
         buildServerCheatsCards(webuiData);
+        buildInventoryCards(webuiData);
 
         document.querySelectorAll("[data-enabling-permission]").forEach(elm => {
             const perm = elm.getAttribute("data-enabling-permission");
@@ -609,8 +897,6 @@ window.webuiDataPromise = new Promise(resolve => {
         });
         allPermissions.push("setSyndicateStanding", "setSupportedSyndicate");
 
-        accountCheats = document.querySelectorAll(".account-cheats input[id]");
-        attachAccountCheatsHandlers();
         attachUniqueCategoryHandlers(webuiData);
 
         resolve(webuiData);
@@ -688,6 +974,25 @@ function revalidateAuthz() {
     });
 }
 
+function sendRequest(path, query, options) {
+    return $.when(revalidateAuthz()).then(() => {
+        const params = query ? "&" + $.param(query) : "";
+        return $.ajax({ url: path + "?" + window.authz + params, ...options });
+    });
+}
+
+function apiGet(path, query) {
+    return sendRequest(path, query, { method: "GET" });
+}
+
+function apiPost(path, data, query) {
+    return sendRequest(path, query, {
+        method: "POST",
+        contentType: path.startsWith("/api/") ? "text/plain" : "application/json",
+        data: JSON.stringify(data)
+    });
+}
+
 function logout() {
     localStorage.removeItem("email");
     localStorage.removeItem("password");
@@ -736,9 +1041,7 @@ function deleteAccount() {
             loc(localStorage.getItem("possessing") ? "code_deletePossessedAccountConfirm" : "code_deleteAccountConfirm")
         )
     ) {
-        revalidateAuthz().then(() => {
-            fetch("/custom/deleteAccount?" + window.authz);
-        });
+        apiGet("/custom/deleteAccount");
     }
 }
 
@@ -1018,21 +1321,6 @@ function setTheme(theme) {
     setActiveTheme(theme);
     localStorage.setItem("theme", theme);
 }
-
-const webUiModularWeapons = [
-    "/Lotus/Weapons/Sentients/OperatorAmplifiers/OperatorAmpWeapon",
-    "/Lotus/Weapons/Ostron/Melee/LotusModularWeapon",
-    "/Lotus/Weapons/SolarisUnited/Primary/LotusModularPrimary",
-    "/Lotus/Weapons/SolarisUnited/Secondary/LotusModularSecondary",
-    "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetPowerSuit",
-    "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetPowerSuit",
-    "/Lotus/Types/Friendly/Pets/CreaturePets/VulpineInfestedCatbrowPetPowerSuit",
-    "/Lotus/Types/Friendly/Pets/CreaturePets/HornedInfestedCatbrowPetPowerSuit",
-    "/Lotus/Types/Friendly/Pets/CreaturePets/ArmoredInfestedCatbrowPetPowerSuit",
-    "/Lotus/Types/Friendly/Pets/CreaturePets/VizierPredatorKubrowPetPowerSuit",
-    "/Lotus/Types/Friendly/Pets/CreaturePets/PharaohPredatorKubrowPetPowerSuit",
-    "/Lotus/Types/Friendly/Pets/CreaturePets/MedjayPredatorKubrowPetPowerSuit"
-];
 
 const icons = {
     angleDown: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--!Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/></svg>`,
@@ -1583,348 +1871,181 @@ function updateInventory() {
     }
 }
 
-const modularWeapons = [
-    "/Lotus/Weapons/SolarisUnited/Primary/LotusModularPrimary",
-    "/Lotus/Weapons/SolarisUnited/Primary/LotusModularPrimaryBeam",
-    "/Lotus/Weapons/SolarisUnited/Primary/LotusModularPrimaryLauncher",
-    "/Lotus/Weapons/SolarisUnited/Primary/LotusModularPrimaryShotgun",
-    "/Lotus/Weapons/SolarisUnited/Primary/LotusModularPrimarySniper",
-    "/Lotus/Weapons/SolarisUnited/Secondary/LotusModularSecondary",
-    "/Lotus/Weapons/SolarisUnited/Secondary/LotusModularSecondaryBeam",
-    "/Lotus/Weapons/SolarisUnited/Secondary/LotusModularSecondaryShotgun",
-    "/Lotus/Weapons/Ostron/Melee/LotusModularWeapon",
-    "/Lotus/Weapons/Sentients/OperatorAmplifiers/OperatorAmpWeapon",
-    "/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/OperatorTrainingAmpWeapon",
-    "/Lotus/Types/Vehicles/Hoverboard/HoverboardSuit",
-    "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetPowerSuit",
-    "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetAPowerSuit",
-    "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetBPowerSuit",
-    "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetCPowerSuit",
-    "/Lotus/Types/Friendly/Pets/CreaturePets/VulpineInfestedCatbrowPetPowerSuit",
-    "/Lotus/Types/Friendly/Pets/CreaturePets/HornedInfestedCatbrowPetPowerSuit",
-    "/Lotus/Types/Friendly/Pets/CreaturePets/ArmoredInfestedCatbrowPetPowerSuit",
-    "/Lotus/Types/Friendly/Pets/CreaturePets/VizierPredatorKubrowPetPowerSuit",
-    "/Lotus/Types/Friendly/Pets/CreaturePets/PharaohPredatorKubrowPetPowerSuit",
-    "/Lotus/Types/Friendly/Pets/CreaturePets/MedjayPredatorKubrowPetPowerSuit"
-];
-
-async function populateInventoryRoute() {
-    const [data, itemMap] = await Promise.all([awaitAuthz().then(getInventoryData), window.itemListPromise]);
-
-    document.getElementById("typeName-type").value = "";
-
-    ["RegularCredits", "PremiumCredits", "FusionPoints", "PrimeTokens", "CrewShipFusionPoints"].forEach(currency => {
-        document.getElementById(currency + "-owned").textContent = loc("currency_owned").replaceAll(
-            "|COUNT|",
-            data[currency].toLocaleString()
-        );
-    });
-
-    [
-        "Suits",
-        "SpaceSuits",
-        "Sentinels",
-        "LongGuns",
-        "Pistols",
-        "Melee",
-        "SpaceGuns",
-        "SpaceMelee",
-        "SentinelWeapons",
-        "Hoverboards",
-        "OperatorAmps",
-        "MechSuits",
-        "MoaPets",
-        "KubrowPets"
-    ].forEach(category => {
-        document.getElementById(category + "-list").innerHTML = "";
-        data[category]
-            .sort((a, b) => (b.Favorite ? 1 : 0) - (a.Favorite ? 1 : 0))
-            .forEach(item => {
-                const tr = document.createElement("tr");
-                tr.setAttribute("data-item-oid", item.ItemId.$oid);
-                tr.setAttribute("data-item-type", item.ItemType);
-                {
-                    const td = document.createElement("td");
-                    td.textContent = itemMap[item.ItemType]?.name ?? item.ItemType;
-                    if (item.ItemName) {
-                        const pipeIndex = item.ItemName.indexOf("|");
-                        if (pipeIndex != -1) {
-                            td.textContent = item.ItemName.substr(1 + pipeIndex) + " " + td.textContent;
-                        } else {
-                            td.textContent = item.ItemName + " (" + td.textContent + ")";
-                        }
-                    }
-                    if (item.Details?.Name) {
-                        td.textContent = item.Details.Name + " (" + td.textContent + ")";
-                    }
-                    if (item.ModularParts && item.ModularParts.length) {
-                        td.textContent += " [";
-                        item.ModularParts.forEach(part => {
-                            td.textContent += " " + (itemMap[part]?.name ?? part) + ",";
-                        });
-                        td.textContent = td.textContent.slice(0, -1) + " ]";
-                    }
-                    if (itemMap[item.ItemType]?.badReason == "metadataPatch") {
-                        td.textContent += " ";
-                        const abbr = document.createElement("abbr");
-                        abbr.innerHTML = icons.note;
-                        abbr.title = loc("code_metadataPatchRequired");
-                        td.appendChild(abbr);
-                    }
-                    tr.appendChild(td);
-                }
-                {
-                    const td = document.createElement("td");
-                    td.classList = "text-end text-nowrap";
-
-                    let maxXP = Math.pow(itemMap[item.ItemType]?.maxLevelCap ?? 30, 2) * 1000;
-                    if (
-                        ![
-                            "Suits",
-                            "SpaceSuits",
-                            "Hoverboards",
-                            "MechSuits",
-                            "Sentinels",
-                            "MoaPets",
-                            "KubrowPets"
-                        ].includes(category)
-                    ) {
-                        maxXP /= 2;
-                    }
-                    let anyExaltedMissingXP = false;
-                    if (item.XP >= maxXP && item.ItemType in itemMap && "exalted" in itemMap[item.ItemType]) {
-                        for (const exaltedType of itemMap[item.ItemType].exalted) {
-                            const exaltedItem = data.SpecialItems.find(x => x.ItemType == exaltedType);
-                            if (exaltedItem) {
-                                const exaltedCap = itemMap[exaltedType]?.type == "weapons" ? 800_000 : 1_600_000;
-                                if (exaltedItem.XP < exaltedCap) {
-                                    anyExaltedMissingXP = true;
-                                    break;
-                                }
-                            }
-                        }
-                    }
-                    if (
-                        itemMap[item.ItemType]?.maxLevelCap > 30 &&
-                        (item.Polarized ?? 0) < (itemMap[item.ItemType].maxLevelCap - 30) / 2
-                    ) {
-                        const a = document.createElement("a");
-                        a.href = "#";
-                        a.onclick = function (event) {
-                            event.preventDefault();
-                            a.parentNode.removeChild(a);
-                            unlockLevelCap(category, item.ItemId.$oid, (itemMap[item.ItemType].maxLevelCap - 30) / 2);
-                        };
-                        a.title = loc("code_unlockLevelCap");
-                        a.innerHTML = icons.graduationCap;
-                        td.appendChild(a);
-                    }
-                    if (item.XP < maxXP || anyExaltedMissingXP) {
-                        const a = document.createElement("a");
-                        a.href = "#";
-                        a.onclick = function (event) {
-                            event.preventDefault();
-                            revalidateAuthz().then(async () => {
-                                if (item.XP < maxXP) {
-                                    await addGearExp(category, item.ItemId.$oid, maxXP - item.XP);
-                                    if (item.AltWeaponModeId) {
-                                        const otherCategory = category == "Melee" ? "LongGuns" : "Melee";
-                                        await addGearExp(otherCategory, item.AltWeaponModeId.$oid, maxXP - item.XP);
-                                    }
-                                }
-                                if ("exalted" in itemMap[item.ItemType]) {
-                                    for (const exaltedType of itemMap[item.ItemType].exalted) {
-                                        const exaltedItem = data.SpecialItems.find(x => x.ItemType == exaltedType);
-                                        if (exaltedItem) {
-                                            const exaltedCap =
-                                                itemMap[exaltedType]?.type == "weapons" ? 800_000 : 1_600_000;
-                                            if (exaltedItem.XP < exaltedCap) {
-                                                await addGearExp(
-                                                    "SpecialItems",
-                                                    exaltedItem.ItemId.$oid,
-                                                    exaltedCap - exaltedItem.XP
-                                                );
-                                            }
-                                        }
-                                    }
-                                }
-                                updateInventory();
-                            });
-                        };
-                        a.title = loc("code_maxRank");
-                        a.innerHTML = icons.arrowUp;
-                        td.appendChild(a);
-                    }
-
-                    if (hasDetails(category, item, itemMap)) {
-                        const a = document.createElement("a");
-                        a.href = "/webui/details?productCategory=" + category + "&itemId=" + item.ItemId.$oid;
-                        a.innerHTML = icons.feather;
-                        td.appendChild(a);
-                    }
-
-                    if (!(item.Features & 8) && modularWeapons.includes(item.ItemType)) {
-                        const a = document.createElement("a");
-                        a.href = "#";
-                        a.onclick = function (event) {
-                            event.preventDefault();
-                            equipmentFeatures(category, item.ItemId.$oid, 8).then(() => a.remove());
-                        };
-                        a.title = loc("code_gild");
-                        a.innerHTML = icons.star;
-                        td.appendChild(a);
-                    }
-                    if (category == "KubrowPets") {
-                        const a = document.createElement("a");
-                        a.href = "#";
-                        a.onclick = function (event) {
-                            event.preventDefault();
-                            maturePet(item.ItemId.$oid, !item.Details.IsPuppy);
-                        };
-                        if (item.Details.IsPuppy) {
-                            a.title = loc("code_mature");
-                            a.innerHTML = icons.person;
-                        } else {
-                            a.title = loc("code_unmature");
-                            a.innerHTML = icons.childReaching;
-                        }
-                        td.appendChild(a);
-                    }
-                    {
-                        const a = document.createElement("a");
-                        a.href = "#";
-                        a.onclick = function (event) {
-                            event.preventDefault();
-                            const name = prompt(loc("code_renamePrompt"));
-                            if (name !== null) {
-                                renameGear(category, item.ItemId.$oid, name);
-                            }
-                        };
-                        a.title = loc("code_rename");
-                        a.innerHTML = icons.tag;
-                        td.appendChild(a);
-                    }
-                    {
-                        const a = document.createElement("a");
-                        a.href = "#";
-                        a.onclick = function (event) {
-                            event.preventDefault();
-                            tr.parentNode.removeChild(tr);
-                            disposeOfGear(category, item.ItemId.$oid);
-                            if (item.AltWeaponModeId) {
-                                const otherCategory = category == "Melee" ? "LongGuns" : "Melee";
-                                const otherTr = document.querySelector(
-                                    `[data-item-oid="${item.AltWeaponModeId.$oid}"]`
-                                );
-                                if (otherTr) {
-                                    otherTr.parentNode.removeChild(otherTr);
-                                    disposeOfGear(otherCategory, item.AltWeaponModeId.$oid);
-                                }
-                            }
-                        };
-                        a.title = loc("code_remove");
-                        a.innerHTML = icons.trash;
-                        td.appendChild(a);
-                    }
-                    tr.appendChild(td);
-                }
-                document.getElementById(category + "-list").appendChild(tr);
-            });
-    });
-
-    document.getElementById("EvolutionProgress-list").innerHTML = "";
-    data.EvolutionProgress?.forEach(item => {
-        const maxRank = itemMap[item.ItemType]?.permanentEvolutionWeapon ? 5 : 4;
-        const tr = document.createElement("tr");
-        tr.setAttribute("data-item-type", item.ItemType);
-        {
-            const td = document.createElement("td");
-            td.textContent = itemMap[item.ItemType]?.name ?? item.ItemType;
-            if (item.Rank != null) {
-                td.textContent += " | " + loc("code_rank") + ": [" + item.Rank + "/" + maxRank + "]";
+function fillEquipmentRow({ category, isWeapon, item, tr, nameTd, buttonsTd, itemMap, data }) {
+    tr.setAttribute("data-item-oid", item.ItemId.$oid);
+    {
+        if (item.ItemName) {
+            const pipeIndex = item.ItemName.indexOf("|");
+            if (pipeIndex != -1) {
+                nameTd.textContent = item.ItemName.substr(1 + pipeIndex) + " " + nameTd.textContent;
+            } else {
+                nameTd.textContent = item.ItemName + " (" + nameTd.textContent + ")";
             }
-            tr.appendChild(td);
+        }
+        if (item.Details?.Name) {
+            nameTd.textContent = item.Details.Name + " (" + nameTd.textContent + ")";
+        }
+        if (item.ModularParts && item.ModularParts.length) {
+            nameTd.textContent += " [";
+            item.ModularParts.forEach(part => {
+                nameTd.textContent += " " + (itemMap[part]?.name ?? part) + ",";
+            });
+            nameTd.textContent = nameTd.textContent.slice(0, -1) + " ]";
+        }
+        if (itemMap[item.ItemType]?.badReason == "metadataPatch") {
+            nameTd.textContent += " ";
+            const abbr = document.createElement("abbr");
+            abbr.innerHTML = icons.note;
+            abbr.title = loc("code_metadataPatchRequired");
+            nameTd.appendChild(abbr);
+        }
+    }
+    {
+        const maxXP = Math.pow(itemMap[item.ItemType]?.maxLevelCap ?? 30, 2) * (isWeapon ? 500 : 1000);
+        let anyExaltedMissingXP = false;
+        if (item.XP >= maxXP && item.ItemType in itemMap && "exalted" in itemMap[item.ItemType]) {
+            for (const exaltedType of itemMap[item.ItemType].exalted) {
+                const exaltedItem = data.SpecialItems.find(x => x.ItemType == exaltedType);
+                if (exaltedItem) {
+                    const exaltedCap = itemMap[exaltedType]?.type == "weapons" ? 800_000 : 1_600_000;
+                    if (exaltedItem.XP < exaltedCap) {
+                        anyExaltedMissingXP = true;
+                        break;
+                    }
+                }
+            }
+        }
+        if (
+            itemMap[item.ItemType]?.maxLevelCap > 30 &&
+            (item.Polarized ?? 0) < (itemMap[item.ItemType].maxLevelCap - 30) / 2
+        ) {
+            const a = createIconButton(icons.graduationCap, "code_unlockLevelCap", () => {
+                a.remove();
+                unlockLevelCap(category, item.ItemId.$oid, (itemMap[item.ItemType].maxLevelCap - 30) / 2);
+            });
+            buttonsTd.appendChild(a);
+        }
+        if (item.XP < maxXP || anyExaltedMissingXP) {
+            const a = createIconButton(icons.arrowUp, "code_maxRank", async () => {
+                if (item.XP < maxXP) {
+                    await addGearExp(category, item.ItemId.$oid, maxXP - item.XP);
+                    if (item.AltWeaponModeId) {
+                        const otherCategory = category == "Melee" ? "LongGuns" : "Melee";
+                        await addGearExp(otherCategory, item.AltWeaponModeId.$oid, maxXP - item.XP);
+                    }
+                }
+                if ("exalted" in itemMap[item.ItemType]) {
+                    for (const exaltedType of itemMap[item.ItemType].exalted) {
+                        const exaltedItem = data.SpecialItems.find(x => x.ItemType == exaltedType);
+                        if (exaltedItem) {
+                            const exaltedCap = itemMap[exaltedType]?.type == "weapons" ? 800_000 : 1_600_000;
+                            if (exaltedItem.XP < exaltedCap) {
+                                await addGearExp("SpecialItems", exaltedItem.ItemId.$oid, exaltedCap - exaltedItem.XP);
+                            }
+                        }
+                    }
+                }
+                updateInventory();
+            });
+            buttonsTd.appendChild(a);
+        }
+
+        if (hasDetails(category, item, itemMap)) {
+            const a = document.createElement("a");
+            a.href = "/webui/details?productCategory=" + category + "&itemId=" + item.ItemId.$oid;
+            a.innerHTML = icons.feather;
+            buttonsTd.appendChild(a);
+        }
+
+        if (!(item.Features & 8) && item.ItemType in modularItemsByType) {
+            const a = createIconButton(icons.star, "code_gild", () => {
+                equipmentFeatures(category, item.ItemId.$oid, 8).then(() => a.remove());
+            });
+            buttonsTd.appendChild(a);
+        }
+        if (category == "KubrowPets") {
+            const a = createIconButton(
+                item.Details.IsPuppy ? icons.person : icons.childReaching,
+                item.Details.IsPuppy ? "code_mature" : "code_unmature",
+                () => maturePet(item.ItemId.$oid, !item.Details.IsPuppy)
+            );
+            buttonsTd.appendChild(a);
         }
         {
-            const td = document.createElement("td");
-            td.classList = "text-end text-nowrap";
-            if (item.Rank < maxRank) {
-                const a = document.createElement("a");
-                a.href = "#";
-                a.onclick = function (event) {
-                    event.preventDefault();
-                    setEvolutionProgress([{ ItemType: item.ItemType, Rank: maxRank }]);
-                };
-                a.title = loc("code_maxRank");
-                a.innerHTML = icons.arrowUp;
+            const a = createIconButton(icons.tag, "code_rename", () => {
+                const name = prompt(loc("code_renamePrompt"));
+                if (name !== null) {
+                    renameGear(category, item.ItemId.$oid, name);
+                }
+            });
+            buttonsTd.appendChild(a);
+        }
+        {
+            const a = createIconButton(icons.trash, "code_remove", () => {
+                tr.parentNode.removeChild(tr);
+                disposeOfGear(category, item.ItemId.$oid);
+                if (item.AltWeaponModeId) {
+                    const otherCategory = category == "Melee" ? "LongGuns" : "Melee";
+                    const otherTr = document.querySelector(`[data-item-oid="${item.AltWeaponModeId.$oid}"]`);
+                    if (otherTr) {
+                        otherTr.parentNode.removeChild(otherTr);
+                        disposeOfGear(otherCategory, item.AltWeaponModeId.$oid);
+                    }
+                }
+            });
+            buttonsTd.appendChild(a);
+        }
+    }
+}
 
-                td.appendChild(a);
+// categories that aren't listed here are equipment; returning false leaves the item out of the list
+const inventoryRowFillers = {
+    EvolutionProgress({ item, nameTd, buttonsTd, itemMap }) {
+        const maxRank = itemMap[item.ItemType]?.permanentEvolutionWeapon ? 5 : 4;
+        {
+            if (item.Rank != null) {
+                nameTd.textContent += " | " + loc("code_rank") + ": [" + item.Rank + "/" + maxRank + "]";
+            }
+        }
+        {
+            if (item.Rank < maxRank) {
+                const a = createIconButton(icons.arrowUp, "code_maxRank", () => {
+                    setEvolutionProgress([{ ItemType: item.ItemType, Rank: maxRank }]);
+                });
+                buttonsTd.appendChild(a);
             }
             if (item.Rank < maxRank) {
-                const a = document.createElement("a");
-                a.href = "#";
-                a.onclick = function (event) {
-                    event.preventDefault();
+                const a = createIconButton(icons.angleUp, "code_rankUp", () => {
                     setEvolutionProgress([{ ItemType: item.ItemType, Rank: item.Rank + 1 }]);
-                };
-                a.title = loc("code_rankUp");
-                a.innerHTML = icons.angleUp;
-
-                td.appendChild(a);
+                });
+                buttonsTd.appendChild(a);
             }
             if ((itemMap[item.ItemType]?.permanentEvolutionWeapon && item.Rank > 0) || item.Rank > 1) {
-                const a = document.createElement("a");
-                a.href = "#";
-                a.onclick = function (event) {
-                    event.preventDefault();
+                const a = createIconButton(icons.angleDown, "code_rankDown", () => {
                     setEvolutionProgress([{ ItemType: item.ItemType, Rank: item.Rank - 1 }]);
-                };
-                a.title = loc("code_rankDown");
-                a.innerHTML = icons.angleDown;
-
-                td.appendChild(a);
+                });
+                buttonsTd.appendChild(a);
             }
             {
-                const a = document.createElement("a");
-                a.href = "#";
-                a.onclick = function (event) {
-                    event.preventDefault();
+                const a = createIconButton(icons.trash, "code_remove", () => {
                     setEvolutionProgress([{ ItemType: item.ItemType, Delete: true }]);
-                };
-                a.title = loc("code_remove");
-                a.innerHTML = icons.trash;
-
-                td.appendChild(a);
+                });
+                buttonsTd.appendChild(a);
             }
-
-            tr.appendChild(td);
         }
-
-        document.getElementById("EvolutionProgress-list").appendChild(tr);
-    });
-
-    document.getElementById("Boosters-list").innerHTML = "";
-    data.Boosters.forEach(item => {
-        if (item.ExpiryDate < Math.floor(Date.now() / 1000)) {
-            // Booster has expired, skip it
-            return;
-        }
-        const tr = document.createElement("tr");
+    },
+    Boosters({ item, nameTd, buttonsTd }) {
+        if (item.ExpiryDate < Math.floor(Date.now() / 1000)) return false;
         {
-            const td = document.createElement("td");
-            td.textContent = itemMap[item.ItemType]?.name ?? item.ItemType;
-            tr.appendChild(td);
             if (item.ItemType == "/Lotus/Types/Boosters/ReviveBooster") {
-                td.textContent += " ";
+                nameTd.textContent += " ";
                 const abbr = document.createElement("abbr");
                 abbr.innerHTML = icons.note;
                 abbr.title = loc("code_reviveBoosterDesc");
-                td.appendChild(abbr);
+                nameTd.appendChild(abbr);
             }
         }
         {
-            const td = document.createElement("td");
-            td.classList = "text-end text-nowrap";
             {
                 const form = document.createElement("form");
                 form.style.display = "inline-block";
@@ -1953,179 +2074,82 @@ async function populateInventoryRoute() {
                 };
 
                 form.appendChild(input);
-                td.appendChild(form);
+                buttonsTd.appendChild(form);
             }
             {
-                const a = document.createElement("a");
-                a.href = "#";
-                a.onclick = function (event) {
-                    event.preventDefault();
-                    setBooster(item.ItemType, 0);
-                };
-                a.title = loc("code_remove");
-                a.innerHTML = icons.trash;
-                td.appendChild(a);
+                const a = createIconButton(icons.trash, "code_remove", () => setBooster(item.ItemType, 0));
+                buttonsTd.appendChild(a);
             }
-            tr.appendChild(td);
         }
-        document.getElementById("Boosters-list").appendChild(tr);
-    });
-
-    document.getElementById("FlavourItems-list").innerHTML = "";
-    data.FlavourItems.forEach(item => {
-        const tr = document.createElement("tr");
-        tr.setAttribute("data-item-type", item.ItemType);
+    },
+    FlavourItems({ item, tr, buttonsTd }) {
         {
-            const td = document.createElement("td");
-            td.textContent = itemMap[item.ItemType]?.name ?? item.ItemType;
-            tr.appendChild(td);
+            const a = createIconButton(icons.trash, "code_remove", () => {
+                tr.parentNode.removeChild(tr);
+                removeCustomization(item.ItemType);
+            });
+            buttonsTd.appendChild(a);
         }
-        {
-            const td = document.createElement("td");
-            td.classList = "text-end text-nowrap";
-
-            {
-                const a = document.createElement("a");
-                a.href = "#";
-                a.onclick = function (event) {
-                    event.preventDefault();
-                    tr.parentNode.removeChild(tr);
-                    removeCustomization(item.ItemType);
-                };
-                a.title = loc("code_remove");
-                a.innerHTML = icons.trash;
-                td.appendChild(a);
-            }
-            tr.appendChild(td);
-        }
-
-        document.getElementById("FlavourItems-list").appendChild(tr);
-    });
-
-    document.getElementById("Ships-list").innerHTML = "";
-    data.Ships.forEach(item => {
+    },
+    Ships({ item, nameTd, buttonsTd, data }) {
         const isActive = item.ItemId.$oid == data.ActiveShipId?.$oid;
-        const tr = document.createElement("tr");
-        tr.setAttribute("data-item-type", item.ItemType);
         {
-            const td = document.createElement("td");
-            td.textContent = itemMap[item.ItemType]?.name ?? item.ItemType;
-            if (isActive) td.textContent += " | " + loc("code_active");
-            tr.appendChild(td);
+            if (isActive) nameTd.textContent += " | " + loc("code_active");
         }
         {
-            const td = document.createElement("td");
-            td.classList = "text-end text-nowrap";
             if (!isActive) {
-                const a = document.createElement("a");
-                a.href = "#";
-                a.onclick = function (event) {
-                    event.preventDefault();
-                    setActiveShip(item.ItemId.$oid);
-                };
-                a.title = loc("code_setActiveShip");
-                a.innerHTML = icons.circleDot;
-                td.appendChild(a);
+                const a = createIconButton(icons.circleDot, "code_setActiveShip", () =>
+                    setActiveShip(item.ItemId.$oid)
+                );
+                buttonsTd.appendChild(a);
             }
             {
                 const a = document.createElement("a");
                 a.href = "/webui/details?productCategory=Ships&itemId=" + item.ItemId.$oid;
                 a.innerHTML = icons.feather;
-                td.appendChild(a);
+                buttonsTd.appendChild(a);
             }
             if (!isActive) {
-                const a = document.createElement("a");
-                a.href = "#";
-                a.onclick = function (event) {
-                    event.preventDefault();
-                    removeShip(item.ItemId.$oid);
-                };
-                a.title = loc("code_remove");
-                a.innerHTML = icons.trash;
-                td.appendChild(a);
+                const a = createIconButton(icons.trash, "code_remove", () => removeShip(item.ItemId.$oid));
+                buttonsTd.appendChild(a);
             }
-            tr.appendChild(td);
         }
-        document.getElementById("Ships-list").appendChild(tr);
-    });
-
-    document.getElementById("WeaponSkins-list").innerHTML = "";
-    data.WeaponSkins.forEach(item => {
-        if (item.ItemId.$oid.startsWith("ca70ca70ca70ca70")) return;
-        const tr = document.createElement("tr");
-        tr.setAttribute("data-item-type", item.ItemType);
+    },
+    WeaponSkins({ item, tr, nameTd, buttonsTd, itemMap }) {
+        if (item.ItemId.$oid.startsWith("ca70ca70ca70ca70")) return false;
+        nameTd.textContent = getWeaponSkinName(item, itemMap);
         {
-            const td = document.createElement("td");
-            td.textContent = getWeaponSkinName(item, itemMap);
-            tr.appendChild(td);
-        }
-        {
-            const td = document.createElement("td");
-            td.classList = "text-end text-nowrap";
             {
-                const a = document.createElement("a");
-                a.href = "#";
-                a.onclick = function (event) {
-                    event.preventDefault();
-                    document.getElementById("WeaponSkins-list").removeChild(tr);
+                const a = createIconButton(icons.trash, "code_remove", () => {
+                    tr.parentNode.removeChild(tr);
                     disposeOfGear("WeaponSkins", item.ItemId.$oid);
-                };
-                a.title = loc("code_remove");
-                a.innerHTML = icons.trash;
-                td.appendChild(a);
+                });
+                buttonsTd.appendChild(a);
             }
             if (hasDetails("WeaponSkins", item, itemMap)) {
                 const a = document.createElement("a");
                 a.href = "/webui/details?productCategory=WeaponSkins&itemId=" + item.ItemId.$oid;
                 a.innerHTML = icons.feather;
-                td.prepend(a);
+                buttonsTd.prepend(a);
             }
-
-            tr.appendChild(td);
         }
-
-        document.getElementById("WeaponSkins-list").appendChild(tr);
-    });
-
-    document.getElementById("ShipDecorations-list").innerHTML = "";
-    data.ShipDecorations.forEach(item => {
-        if (item.ItemCount > 0) {
-            const tr = document.createElement("tr");
-            tr.setAttribute("data-item-type", item.ItemType);
-            {
-                const td = document.createElement("td");
-                td.textContent = itemMap[item.ItemType]?.name ?? item.ItemType;
-                if (item.ItemCount > 1) {
-                    td.innerHTML += iconStat("code_count", "🗍", parseInt(item.ItemCount));
-                }
-                tr.appendChild(td);
+    },
+    ShipDecorations({ item, tr, nameTd, buttonsTd }) {
+        if (item.ItemCount <= 0) return false;
+        {
+            if (item.ItemCount > 1) {
+                nameTd.innerHTML += iconStat("code_count", "🗍", parseInt(item.ItemCount));
             }
-            {
-                const td = document.createElement("td");
-                td.classList = "text-end text-nowrap";
-                {
-                    const a = document.createElement("a");
-                    a.href = "#";
-                    a.onclick = function (event) {
-                        event.preventDefault();
-                        tr.parentNode.removeChild(tr);
-                        removeShipDecoration(item.ItemType, item.ItemCount);
-                    };
-                    a.title = loc("code_remove");
-                    a.innerHTML = icons.trash;
-                    td.appendChild(a);
-                }
-                tr.appendChild(td);
-            }
-            document.getElementById("ShipDecorations-list").appendChild(tr);
         }
-    });
-
-    document.getElementById("QuestKeys-list").innerHTML = "";
-    data.QuestKeys.forEach(item => {
-        const tr = document.createElement("tr");
-        tr.setAttribute("data-item-type", item.ItemType);
-
+        {
+            const a = createIconButton(icons.trash, "code_remove", () => {
+                tr.parentNode.removeChild(tr);
+                removeShipDecoration(item.ItemType, item.ItemCount);
+            });
+            buttonsTd.appendChild(a);
+        }
+    },
+    QuestKeys({ item, nameTd, buttonsTd, itemMap, data }) {
         // During a replay, the quest stays completed and stages that have been replayed have a higher completion count.
         let run = item.Progress[0]?.c ?? 0;
         let stage = item.Progress.findIndex(p => p.c < run);
@@ -2142,103 +2166,99 @@ async function populateInventoryRoute() {
         const isCompleted = item.Completed && !isReplay;
 
         {
-            const td = document.createElement("td");
-            td.textContent = itemMap[item.ItemType]?.name ?? item.ItemType;
             if (!isCompleted) {
-                td.textContent +=
+                nameTd.textContent +=
                     " | " + loc("code_stage") + ": [" + stage + "/" + itemMap[item.ItemType]?.chainLength + "]";
             } else {
-                td.textContent += " | " + loc("code_completed");
+                nameTd.textContent += " | " + loc("code_completed");
             }
 
             if (run > 0) {
-                td.textContent += " | " + loc("code_replays") + ": " + run;
+                nameTd.textContent += " | " + loc("code_replays") + ": " + run;
             }
 
-            if (data.ActiveQuest == item.ItemType) td.textContent += " | " + loc("code_active");
-            tr.appendChild(td);
+            if (data.ActiveQuest == item.ItemType) nameTd.textContent += " | " + loc("code_active");
         }
         {
-            const td = document.createElement("td");
-            td.classList = "text-end text-nowrap";
             if (data.ActiveQuest == item.ItemType && !isCompleted) {
                 console.log(data.ActiveQuest);
 
-                const a = document.createElement("a");
-                a.href = "#";
-                a.onclick = function (event) {
-                    event.preventDefault();
+                const a = createIconButton(icons.circleStop, "code_setInactive", () => {
                     debounce(doQuestUpdate, "setInactive", item.ItemType);
-                };
-                a.title = loc("code_setInactive");
-                a.innerHTML = icons.circleStop;
-                td.appendChild(a);
+                });
+                buttonsTd.appendChild(a);
             }
             if (stage > 0 || isReplay) {
-                const a = document.createElement("a");
-                a.href = "#";
-                a.onclick = function (event) {
-                    event.preventDefault();
+                const a = createIconButton(icons.arrowRotateRight, "code_reset", () => {
                     debounce(doQuestUpdate, "resetKey", item.ItemType);
-                };
-                a.title = loc("code_reset");
-                a.innerHTML = icons.arrowRotateRight;
-                td.appendChild(a);
+                });
+                buttonsTd.appendChild(a);
             }
             if (itemMap[item.ItemType]?.chainLength > stage && !isCompleted) {
-                const a = document.createElement("a");
-                a.href = "#";
-                a.onclick = function (event) {
-                    event.preventDefault();
+                const a = createIconButton(icons.check, "code_complete", () => {
                     debounce(doQuestUpdate, "completeKey", item.ItemType);
-                };
-                a.title = loc("code_complete");
-                a.innerHTML = icons.check;
-                td.appendChild(a);
+                });
+                buttonsTd.appendChild(a);
             }
             if (stage > 0 && itemMap[item.ItemType]?.chainLength > 1) {
-                const a = document.createElement("a");
-                a.href = "#";
-                a.onclick = function (event) {
-                    event.preventDefault();
+                const a = createIconButton(icons.angleLeft, "code_prevStage", () => {
                     debounce(doQuestUpdate, "prevStage", item.ItemType);
-                };
-                a.title = loc("code_prevStage");
-                a.innerHTML = icons.angleLeft;
-                td.appendChild(a);
+                });
+                buttonsTd.appendChild(a);
             }
             if (
                 itemMap[item.ItemType]?.chainLength > stage &&
                 !isCompleted &&
                 itemMap[item.ItemType]?.chainLength > 1
             ) {
-                const a = document.createElement("a");
-                a.href = "#";
-                a.onclick = function (event) {
-                    event.preventDefault();
+                const a = createIconButton(icons.angleRight, "code_nextStage", () => {
                     debounce(doQuestUpdate, "nextStage", item.ItemType);
-                };
-                a.title = loc("code_nextStage");
-                a.innerHTML = icons.angleRight;
-                td.appendChild(a);
+                });
+                buttonsTd.appendChild(a);
             }
             {
-                const a = document.createElement("a");
-                a.href = "#";
-                a.onclick = function (event) {
-                    event.preventDefault();
-                    debounce(doQuestUpdate, "deleteKey", item.ItemType);
-                };
-                a.title = loc("code_remove");
-                a.innerHTML = icons.trash;
-                td.appendChild(a);
+                const a = createIconButton(icons.trash, "code_remove", () =>
+                    debounce(doQuestUpdate, "deleteKey", item.ItemType)
+                );
+                buttonsTd.appendChild(a);
             }
-            tr.appendChild(td);
         }
-        document.getElementById("QuestKeys-list").appendChild(tr);
+    }
+};
+
+single.getRoute("/webui/inventory").on("beforeload", async function () {
+    const [data, itemMap, webuiData] = await Promise.all([
+        awaitAuthz().then(getInventoryData),
+        window.itemListPromise,
+        window.webuiDataPromise
+    ]);
+
+    document.getElementById("typeName-type").value = "";
+
+    webuiData.currencies.forEach(({ currency }) => {
+        document.getElementById(currency + "-owned").textContent = loc("currency_owned").replaceAll(
+            "|COUNT|",
+            data[currency].toLocaleString()
+        );
     });
-}
-single.getRoute("/webui/inventory").on("beforeload", populateInventoryRoute);
+
+    webuiData.inventoryCategories.forEach(({ category, isWeapon }) => {
+        const list = document.getElementById(category + "-list");
+        const fillRow = inventoryRowFillers[category] ?? fillEquipmentRow;
+        list.innerHTML = "";
+        (data[category] ?? [])
+            .sort((a, b) => (b.Favorite ? 1 : 0) - (a.Favorite ? 1 : 0))
+            .forEach(item => {
+                const { tr, nameTd, buttonsTd } = createListRow(
+                    itemMap[item.ItemType]?.name ?? item.ItemType,
+                    item.ItemType
+                );
+                if (fillRow({ category, isWeapon, item, tr, nameTd, buttonsTd, itemMap, data }) !== false) {
+                    list.appendChild(tr);
+                }
+            });
+    });
+});
 
 single.getRoute("/webui/syndicates").on("beforeload", async function () {
     const [data, itemMap, [webuiData, nightwaveTag]] = await Promise.all([
@@ -2442,101 +2462,78 @@ single.getRoute("/webui/mods").on("beforeload", async function () {
             const fingerprint = JSON.parse(item.UpgradeFingerprint);
             if ("buffs" in fingerprint) {
                 // Riven has been revealed?
-                const tr = document.createElement("tr");
+                const { tr, nameTd, buttonsTd } = createListRow(getRivenWeaponName(itemMap, fingerprint.compat));
                 {
-                    const td = document.createElement("td");
-                    td.textContent = getRivenWeaponName(itemMap, fingerprint.compat);
-                    td.textContent += " ";
+                    nameTd.textContent += " ";
                     try {
-                        td.textContent += getRivenName(itemMap[item.ItemType].riven.stats, fingerprint.buffs);
+                        nameTd.textContent += getRivenName(itemMap[item.ItemType].riven.stats, fingerprint.buffs);
                     } catch (e) {
                         console.warn("malformed riven", { rivenType, fingerprint });
-                        td.textContent += " [Malformed Riven]";
+                        nameTd.textContent += " [Malformed Riven]";
                     }
-                    td.innerHTML += iconStat("code_buffsNumber", "▲", fingerprint.buffs.length);
-                    td.innerHTML += iconStat("code_cursesNumber", "▼", fingerprint.curses.length);
-                    td.innerHTML += iconStat("code_rerollsNumber", "⟳", fingerprint.rerolls ?? 0);
-                    tr.appendChild(td);
+                    nameTd.innerHTML += iconStat("code_buffsNumber", "▲", fingerprint.buffs.length);
+                    nameTd.innerHTML += iconStat("code_cursesNumber", "▼", fingerprint.curses.length);
+                    nameTd.innerHTML += iconStat("code_rerollsNumber", "⟳", fingerprint.rerolls ?? 0);
                 }
                 {
-                    const td = document.createElement("td");
-                    td.classList = "text-end text-nowrap";
                     {
                         const a = document.createElement("a");
                         a.href = "/webui/details?productCategory=Upgrades&itemId=" + item.ItemId.$oid;
                         a.title = loc("rivenEditor_label");
                         a.innerHTML = icons.feather;
-                        td.appendChild(a);
+                        buttonsTd.appendChild(a);
                     }
                     {
-                        const a = document.createElement("a");
-                        a.href = "#";
-                        a.onclick = function (event) {
-                            event.preventDefault();
+                        const a = createIconButton(icons.trash, "code_remove", () => {
                             document.getElementById("riven-list").removeChild(tr);
                             disposeOfGear("Upgrades", item.ItemId.$oid);
-                        };
-                        a.title = loc("code_remove");
-                        a.innerHTML = icons.trash;
-                        td.appendChild(a);
+                        });
+                        buttonsTd.appendChild(a);
                     }
-                    tr.appendChild(td);
                 }
                 document.getElementById("riven-list").appendChild(tr);
                 return;
             }
         }
-        const tr = document.createElement("tr");
+        const { tr, nameTd, buttonsTd } = createListRow(itemMap[item.ItemType]?.name ?? item.ItemType);
         const fusionCore = itemMap[item.ItemType]?.fusionCore;
         const rank = fusionCore?.level ?? parseInt(JSON.parse(item.UpgradeFingerprint).lvl);
         const maxRank = fusionCore?.maxLevel ?? itemMap[item.ItemType]?.fusionLimit ?? 5;
         {
-            const td = document.createElement("td");
-            td.textContent = itemMap[item.ItemType]?.name ?? item.ItemType;
             if (itemMap[item.ItemType]?.badReason == "u5mod") {
                 if (item.UpgradeFingerprint) {
-                    td.textContent = getU5ModTitle(itemMap, item.ItemType, JSON.parse(item.UpgradeFingerprint).fits);
+                    nameTd.textContent = getU5ModTitle(
+                        itemMap,
+                        item.ItemType,
+                        JSON.parse(item.UpgradeFingerprint).fits
+                    );
                 }
             } else if (itemMap[item.ItemType]?.badReason == "notraw") {
                 // Assuming this is a riven with a pending challenge, so rank would be N/A, but otherwise it's fine.
             } else if (!Number.isNaN(rank)) {
-                td.innerHTML += iconStat("code_rank", "★", rank + "/" + maxRank);
+                nameTd.innerHTML += iconStat("code_rank", "★", rank + "/" + maxRank);
             }
-            tr.appendChild(td);
         }
         {
-            const td = document.createElement("td");
-            td.classList = "text-end text-nowrap";
             if (rank < maxRank && !fusionCore) {
-                const a = document.createElement("a");
-                a.href = "#";
-                a.onclick = function (event) {
-                    event.preventDefault();
+                const a = createIconButton(icons.arrowUp, "code_maxRank", () => {
                     setFingerprint(item.ItemType, item.ItemId, { lvl: maxRank });
-                };
-                a.title = loc("code_maxRank");
-                a.innerHTML = icons.arrowUp;
-                td.appendChild(a);
+                });
+                buttonsTd.appendChild(a);
             }
             if (hasDetails("Upgrades", item, itemMap)) {
                 const a = document.createElement("a");
                 a.href = "/webui/details?productCategory=Upgrades&itemId=" + item.ItemId.$oid;
                 a.innerHTML = icons.feather;
-                td.appendChild(a);
+                buttonsTd.appendChild(a);
             }
             {
-                const a = document.createElement("a");
-                a.href = "#";
-                a.onclick = function (event) {
-                    event.preventDefault();
+                const a = createIconButton(icons.trash, "code_remove", () => {
                     document.getElementById("mods-list").removeChild(tr);
                     disposeOfGear("Upgrades", item.ItemId.$oid);
-                };
-                a.title = loc("code_remove");
-                a.innerHTML = icons.trash;
-                td.appendChild(a);
+                });
+                buttonsTd.appendChild(a);
             }
-            tr.appendChild(td);
         }
         document.getElementById("mods-list").appendChild(tr);
     });
@@ -2545,45 +2542,29 @@ single.getRoute("/webui/mods").on("beforeload", async function () {
             const fusionCore = itemMap[item.ItemType]?.fusionCore;
             const rank = fusionCore?.level ?? 0;
             const maxRank = fusionCore?.maxLevel ?? itemMap[item.ItemType]?.fusionLimit ?? 5;
-            const tr = document.createElement("tr");
+            const { tr, nameTd, buttonsTd } = createListRow(itemMap[item.ItemType]?.name ?? item.ItemType);
             {
-                const td = document.createElement("td");
-                td.textContent = itemMap[item.ItemType]?.name ?? item.ItemType;
                 if (maxRank > 0) {
-                    td.innerHTML += iconStat("code_rank", "★", rank + "/" + maxRank);
+                    nameTd.innerHTML += iconStat("code_rank", "★", rank + "/" + maxRank);
                 }
                 if (item.ItemCount > 1) {
-                    td.innerHTML += iconStat("code_count", "🗍", parseInt(item.ItemCount));
+                    nameTd.innerHTML += iconStat("code_count", "🗍", parseInt(item.ItemCount));
                 }
-                tr.appendChild(td);
             }
             {
-                const td = document.createElement("td");
-                td.classList = "text-end text-nowrap";
                 if (maxRank != 0 && !fusionCore) {
-                    const a = document.createElement("a");
-                    a.href = "#";
-                    a.onclick = function (event) {
-                        event.preventDefault();
+                    const a = createIconButton(icons.arrowUp, "code_maxRank", () => {
                         setFingerprint(item.ItemType, item.LastAdded, { lvl: maxRank });
-                    };
-                    a.title = loc("code_maxRank");
-                    a.innerHTML = icons.arrowUp;
-                    td.appendChild(a);
+                    });
+                    buttonsTd.appendChild(a);
                 }
                 {
-                    const a = document.createElement("a");
-                    a.href = "#";
-                    a.onclick = function (event) {
-                        event.preventDefault();
+                    const a = createIconButton(icons.trash, "code_remove", () => {
                         document.getElementById("mods-list").removeChild(tr);
                         disposeOfItems("Upgrades", item.ItemType, item.ItemCount);
-                    };
-                    a.title = loc("code_remove");
-                    a.innerHTML = icons.trash;
-                    td.appendChild(a);
+                    });
+                    buttonsTd.appendChild(a);
                 }
-                tr.appendChild(td);
             }
             document.getElementById("mods-list").appendChild(tr);
         }
@@ -2591,103 +2572,6 @@ single.getRoute("/webui/mods").on("beforeload", async function () {
 });
 
 dictPromise.then(() => {
-    const invenotryHeaders = document.querySelectorAll(".card-header[data-cardtype]");
-    invenotryHeaders.forEach(elm => {
-        elm.innerHTML = "";
-        elm.classList.remove(...elm.classList);
-        elm.classList.add("card-header", "d-flex", "justify-content-between", "align-items-center");
-
-        const cardType = elm.dataset.cardtype;
-
-        {
-            const h5 = document.createElement("h5");
-            h5.classList.add("mb-0");
-            const locStr = `inventory_${cardType.charAt(0).toLowerCase() + cardType.slice(1)}`;
-            h5.textContent = loc(locStr);
-            h5.setAttribute("data-loc", locStr);
-
-            elm.appendChild(h5);
-        }
-        {
-            const butDiv = document.createElement("div");
-            butDiv.classList.add("d-flex", "gap-2");
-
-            if (!["MoaPets", "Hoverboards", "Boosters"].includes(cardType)) {
-                const a = document.createElement("a");
-                a.href = "#";
-                a.onclick = function (event) {
-                    event.preventDefault();
-                    if (cardType == "EvolutionProgress") {
-                        debounce(addMissingEvolutionProgress);
-                    } else {
-                        debounce(addMissingEquipment, [cardType]);
-                    }
-                };
-                a.setAttribute("data-loc-title", "inventory_bulkAdd");
-                a.title = loc("inventory_bulkAdd");
-                a.innerHTML = icons.plus;
-                butDiv.appendChild(a);
-            }
-            if (
-                !["QuestKeys", "Boosters", "FlavourItems", "ShipDecorations", "WeaponSkins", "Ships"].includes(cardType)
-            ) {
-                const a = document.createElement("a");
-                a.href = "#";
-                a.onclick = function (event) {
-                    event.preventDefault();
-                    if (cardType == "EvolutionProgress") {
-                        debounce(maxRankAllEvolutions);
-                    } else {
-                        debounce(maxRankAllEquipment, [cardType]);
-                    }
-                };
-                a.setAttribute("data-loc-title", "inventory_bulkRankUp");
-                a.title = loc("inventory_bulkRankUp");
-                a.innerHTML = icons.arrowUp;
-                butDiv.appendChild(a);
-            }
-            if (cardType == "QuestKeys") {
-                {
-                    const a = document.createElement("a");
-                    a.href = "#";
-                    a.onclick = function (event) {
-                        event.preventDefault();
-                        doBulkQuestUpdate("completeAll");
-                    };
-                    a.setAttribute("data-loc-title", "inventory_bulkComplete");
-                    a.title = loc("inventory_bulkComplete");
-                    a.innerHTML = icons.check;
-                    butDiv.appendChild(a);
-                }
-                {
-                    const a = document.createElement("a");
-                    a.href = "#";
-                    a.onclick = function (event) {
-                        event.preventDefault();
-                        doBulkQuestUpdate("resetAll");
-                    };
-                    a.setAttribute("data-loc-title", "inventory_bulkReset");
-                    a.title = loc("inventory_bulkReset");
-                    a.innerHTML = icons.arrowRotateRight;
-                    butDiv.appendChild(a);
-                }
-            }
-            if (cardType != "Boosters") {
-                const a = document.createElement("a");
-                a.href = "#";
-                a.onclick = function (event) {
-                    event.preventDefault();
-                    removeItems(cardType);
-                };
-                a.setAttribute("data-loc-title", "inventory_bulkRemove");
-                a.title = loc("inventory_bulkRemove");
-                a.innerHTML = icons.trash;
-                butDiv.appendChild(a);
-            }
-
-            elm.appendChild(butDiv);
-        }
-    });
     const guildHeaders = document.querySelectorAll(".card-header[data-guildCardType]");
     guildHeaders.forEach(elm => {
         elm.innerHTML = "";
@@ -2710,62 +2594,38 @@ dictPromise.then(() => {
             butDiv.classList.add("d-flex", "gap-2");
 
             if (cardType != "VaultMiscItems") {
-                const a = document.createElement("a");
-                a.href = "#";
-                a.onclick = function (event) {
-                    event.preventDefault();
+                const a = createIconButton(icons.plus, "inventory_bulkAdd", () => {
                     if (cardType != "TechProjects") {
                         debounce(addMissingVaultItems, cardType);
                     } else {
                         debounce(addMissingTechProjects);
                     }
-                };
-                a.setAttribute("data-loc-title", "inventory_bulkAdd");
-                a.title = loc("inventory_bulkAdd");
-                a.innerHTML = icons.plus;
+                });
                 a.id = `${cardType}-bulkAdd`;
                 butDiv.appendChild(a);
             }
             if (cardType == "TechProjects") {
-                const a = document.createElement("a");
-                a.href = "#";
-                a.onclick = function (event) {
-                    event.preventDefault();
+                const a = createIconButton(icons.arrowUp, "guildView_bulkFund", () => {
                     debounce(fundAllTechProjects);
-                };
-                a.setAttribute("data-loc-title", "guildView_bulkFund");
-                a.title = loc("guildView_bulkFund");
-                a.innerHTML = icons.arrowUp;
+                });
                 a.id = `${cardType}-bulkFund`;
                 butDiv.appendChild(a);
             }
             if (cardType == "TechProjects") {
-                const a = document.createElement("a");
-                a.href = "#";
-                a.onclick = function (event) {
-                    event.preventDefault();
+                const a = createIconButton(icons.forward, "inventory_bulkComplete", () => {
                     debounce(completeAllTechProjects);
-                };
-                a.setAttribute("data-loc-title", "inventory_bulkComplete");
-                a.title = loc("inventory_bulkComplete");
-                a.innerHTML = icons.forward;
+                });
                 a.id = `${cardType}-bulkComplete`;
                 butDiv.appendChild(a);
             }
             {
-                const a = document.createElement("a");
-                a.href = "#";
-                a.onclick = function (event) {
-                    event.preventDefault();
+                const a = createIconButton(icons.trash, "inventory_bulkRemove", () => {
                     if (cardType != "TechProjects") {
                         debounce(bulkRemoveVaultItems, cardType);
                     } else {
                         debounce(bulkRemoveTechProjects);
                     }
-                };
-                a.setAttribute("data-loc-title", "inventory_bulkRemove");
-                a.title = loc("inventory_bulkRemove");
-                a.innerHTML = icons.trash;
+                });
                 a.id = `${cardType}-bulkRemove`;
                 butDiv.appendChild(a);
             }
@@ -2783,37 +2643,23 @@ function updateGuild() {
 }
 
 function changeGuildRank(guildId, targetId, rankChange) {
-    revalidateAuthz().then(() => {
-        const req = $.get(
-            `/api/changeGuildRank.php?${window.authz}&guildId=${guildId}&targetId=${targetId}&rankChange=${rankChange}`
-        );
-        req.done(() => {
-            updateGuild();
-        });
+    const req = apiGet("/api/changeGuildRank.php", { guildId, targetId, rankChange });
+    req.done(() => {
+        updateGuild();
     });
 }
 
 function kickFromGuild(accountId) {
-    revalidateAuthz().then(() => {
-        const req = $.post({
-            url: "/api/removeFromGuild.php?" + window.authz + "&guildId=" + window.guildId,
-            contentType: "application/octet-stream",
-            data: JSON.stringify({
-                userId: accountId
-            })
-        });
-        req.done(() => {
-            updateGuild();
-        });
+    const req = apiPost("/api/removeFromGuild.php", { userId: accountId }, { guildId: window.guildId });
+    req.done(() => {
+        updateGuild();
     });
 }
 
 function kickFromAlliance(guildId) {
-    revalidateAuthz().then(() => {
-        const req = $.get("/api/removeFromAlliance.php?" + window.authz + "&guildId=" + guildId);
-        req.done(() => {
-            updateGuild();
-        });
+    const req = apiGet("/api/removeFromAlliance.php", { guildId });
+    req.done(() => {
+        updateGuild();
     });
 }
 
@@ -2853,79 +2699,29 @@ function doAcquireEquipment(category) {
             .focus();
         return;
     }
-    revalidateAuthz().then(() => {
-        const req = $.post({
-            url: "/custom/addItems?" + window.authz,
-            contentType: "application/json",
-            data: JSON.stringify([
-                {
-                    ItemType: uniqueName,
-                    ItemCount: 1
-                }
-            ])
-        });
-        req.done(modifiedPaths => {
-            document.getElementById("acquire-type-" + category).value = "";
-            if (modifiedPaths.length) {
-                updateInventory();
-            } else {
-                toast(loc("code_nothingToDo"));
-            }
-        });
+    const req = apiPost("/custom/addItems", [{ ItemType: uniqueName, ItemCount: 1 }]);
+    req.done(modifiedPaths => {
+        document.getElementById("acquire-type-" + category).value = "";
+        if (modifiedPaths.length) {
+            updateInventory();
+        } else {
+            toast(loc("code_nothingToDo"));
+        }
     });
 }
 
 function removeCustomization(uniqueName) {
-    revalidateAuthz().then(() => {
-        const req = $.get("/custom/removeCustomization?" + window.authz + "&itemType=" + uniqueName);
-        req.done(() => {
-            inventory_data.FlavourItems.splice(
-                inventory_data.FlavourItems.findIndex(x => x.ItemType == uniqueName),
-                1
-            );
-        });
+    const req = apiGet("/custom/removeCustomization", { itemType: uniqueName });
+    req.done(() => {
+        inventory_data.FlavourItems.splice(
+            inventory_data.FlavourItems.findIndex(x => x.ItemType == uniqueName),
+            1
+        );
     });
-}
-
-function removeIsNew() {
-    revalidateAuthz().then(() => {
-        $.get("/custom/removeIsNew?" + window.authz);
-    });
-}
-
-function getRequiredParts(category, WeaponType) {
-    switch (category) {
-        case "Hoverboards":
-            return ["HB_DECK", "HB_ENGINE", "HB_FRONT", "HB_JET"];
-
-        case "OperatorAmps":
-            return ["AMP_OCULUS", "AMP_CORE", "AMP_BRACE"];
-
-        case "Melee":
-            return ["BLADE", "HILT", "HILT_WEIGHT"];
-
-        case "LongGuns":
-            return ["GUN_BARREL", "GUN_PRIMARY_HANDLE", "GUN_CLIP"];
-
-        case "Pistols":
-            return ["GUN_BARREL", "GUN_SECONDARY_HANDLE", "GUN_CLIP"];
-
-        case "MoaPets":
-            return WeaponType === "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetPowerSuit"
-                ? ["MOA_ENGINE", "MOA_PAYLOAD", "MOA_HEAD", "MOA_LEG"]
-                : ["ZANUKA_BODY", "ZANUKA_HEAD", "ZANUKA_LEG", "ZANUKA_TAIL"];
-
-        case "KubrowPets": {
-            return WeaponType.endsWith("InfestedCatbrowPetPowerSuit")
-                ? ["CATBROW_ANTIGEN", "CATBROW_MUTAGEN"]
-                : ["KUBROW_ANTIGEN", "KUBROW_MUTAGEN"];
-        }
-    }
 }
 
 function doAcquireModularEquipment(category, WeaponType) {
-    if (category === "Hoverboards") WeaponType = "/Lotus/Types/Vehicles/Hoverboard/HoverboardSuit";
-    const requiredParts = getRequiredParts(category, WeaponType);
+    const { parts: requiredParts, variants = {} } = modularItemsByType[WeaponType];
     let Parts = [];
 
     requiredParts.forEach(part => {
@@ -2950,81 +2746,22 @@ function doAcquireModularEquipment(category, WeaponType) {
             }
         });
     } else {
-        const mapping = {
-            LongGuns: {
-                "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Barrel/SUModularSecondaryBarrelAPart":
-                    "/Lotus/Weapons/SolarisUnited/Primary/LotusModularPrimaryShotgun",
-                "/Lotus/Weapons/Infested/Pistols/InfKitGun/Barrels/InfBarrelEgg/InfModularBarrelEggPart":
-                    "/Lotus/Weapons/SolarisUnited/Primary/LotusModularPrimaryShotgun",
-                "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Barrel/SUModularSecondaryBarrelBPart":
-                    "/Lotus/Weapons/SolarisUnited/Primary/LotusModularPrimary",
-                "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Barrel/SUModularSecondaryBarrelCPart":
-                    "/Lotus/Weapons/SolarisUnited/Primary/LotusModularPrimary",
-                "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Barrel/SUModularSecondaryBarrelDPart":
-                    "/Lotus/Weapons/SolarisUnited/Primary/LotusModularPrimaryBeam",
-                "/Lotus/Weapons/Infested/Pistols/InfKitGun/Barrels/InfBarrelBeam/InfModularBarrelBeamPart":
-                    "/Lotus/Weapons/SolarisUnited/Primary/LotusModularPrimaryBeam"
-            },
-            Pistols: {
-                "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Barrel/SUModularSecondaryBarrelAPart":
-                    "/Lotus/Weapons/SolarisUnited/Secondary/LotusModularSecondaryShotgun",
-                "/Lotus/Weapons/Infested/Pistols/InfKitGun/Barrels/InfBarrelEgg/InfModularBarrelEggPart":
-                    "/Lotus/Weapons/SolarisUnited/Secondary/LotusModularSecondaryShotgun",
-                "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Barrel/SUModularSecondaryBarrelBPart":
-                    "/Lotus/Weapons/SolarisUnited/Secondary/LotusModularSecondary",
-                "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Barrel/SUModularSecondaryBarrelCPart":
-                    "/Lotus/Weapons/SolarisUnited/Secondary/LotusModularSecondary",
-                "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Barrel/SUModularSecondaryBarrelDPart":
-                    "/Lotus/Weapons/SolarisUnited/Secondary/LotusModularSecondaryBeam",
-                "/Lotus/Weapons/Infested/Pistols/InfKitGun/Barrels/InfBarrelBeam/InfModularBarrelBeamPart":
-                    "/Lotus/Weapons/SolarisUnited/Secondary/LotusModularSecondaryBeam"
-            },
-            MoaPets: {
-                "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetParts/ZanukaPetPartHeadA":
-                    "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetAPowerSuit",
-                "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetParts/ZanukaPetPartHeadB":
-                    "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetBPowerSuit",
-                "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetParts/ZanukaPetPartHeadC":
-                    "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetCPowerSuit"
+        for (const [variant, variantParts] of Object.entries(variants)) {
+            if (variantParts.some(part => Parts.includes(part))) {
+                WeaponType = variant;
             }
-        };
-
-        Parts.forEach(part => {
-            const categoryMap = mapping[category];
-            if (categoryMap && categoryMap[part]) {
-                WeaponType = categoryMap[part];
+        }
+        const req = apiPost("/api/modularWeaponCrafting.php", { WeaponType, Parts, isWebUi: true });
+        req.done(() => {
+            const mainInput = document.getElementById("acquire-type-" + category);
+            if (mainInput) {
+                mainInput.value = "";
+                mainInput.dispatchEvent(new Event("input")); // hides the parts
             }
-        });
-        if (category == "KubrowPets") Parts.unshift(WeaponType);
-        revalidateAuthz().then(() => {
-            const req = $.post({
-                url: "/api/modularWeaponCrafting.php?" + window.authz,
-                contentType: "application/octet-stream",
-                data: JSON.stringify({
-                    WeaponType,
-                    Parts,
-                    isWebUi: true
-                })
+            requiredParts.forEach(part => {
+                document.getElementById("acquire-type-" + category + "-" + part).value = "";
             });
-            req.done(() => {
-                const mainInput = document.getElementById("acquire-type-" + category);
-                if (mainInput) {
-                    mainInput.value = "";
-                    if (category === "MoaPets") {
-                        document.getElementById("modular-MoaPets-Zanuka").classList.add("d-none");
-                        document.getElementById("modular-MoaPets-Moa").classList.add("d-none");
-                    } else if (category === "KubrowPets") {
-                        document.getElementById("modular-KubrowPets-Catbrow").classList.add("d-none");
-                        document.getElementById("modular-KubrowPets-Kubrow").classList.add("d-none");
-                    } else {
-                        document.getElementById("modular-" + category).classList.add("d-none");
-                    }
-                }
-                requiredParts.forEach(part => {
-                    document.getElementById("acquire-type-" + category + "-" + part).value = "";
-                });
-                updateInventory();
-            });
+            updateInventory();
         });
     }
 }
@@ -3046,16 +2783,10 @@ $(document).on("input", "input, textarea", function () {
 
 function dispatchAddItemsRequestsBatch(requests) {
     return new Promise(resolve => {
-        revalidateAuthz().then(() => {
-            const req = $.post({
-                url: "/custom/addItems?" + window.authz,
-                contentType: "application/json",
-                data: JSON.stringify(requests)
-            });
-            req.done(() => {
-                updateInventory();
-                resolve();
-            });
+        const req = apiPost("/custom/addItems", requests);
+        req.done(() => {
+            updateInventory();
+            resolve();
         });
     });
 }
@@ -3069,7 +2800,7 @@ function addMissingEquipment(categories) {
                     "#" + category + "-list [data-item-type='" + elm.getAttribute("data-key") + "']"
                 )
             ) {
-                if (!webUiModularWeapons.includes(elm.getAttribute("data-key"))) {
+                if (!itemsNeedingParts.has(elm.getAttribute("data-key"))) {
                     let ItemCount = 1;
                     if (category == "ShipDecorations") ItemCount = 999999;
                     requests.push({ ItemType: elm.getAttribute("data-key"), ItemCount });
@@ -3099,36 +2830,9 @@ function addVaultItem(vaultType) {
         ? parseInt($(`#${vaultType}-count`).val())
         : 1;
     if (ItemCount != 0 && !Number.isNaN(ItemCount)) {
-        revalidateAuthz().then(() => {
-            const req = $.post({
-                url: "/custom/addVaultTypeCount?" + window.authz + "&guildId=" + window.guildId,
-                contentType: "application/json",
-                data: JSON.stringify({
-                    vaultType,
-                    items: [
-                        {
-                            ItemType,
-                            ItemCount
-                        }
-                    ]
-                })
-            });
-            req.done(() => {
-                document.getElementById(`acquire-type-${vaultType}`).value = "";
-                updateGuild();
-            });
-        });
-    } else {
-        $(`#${vaultType}-count`).addClass("is-invalid").focus();
-    }
-}
-
-function removeVaultItem(vaultType, ItemType, ItemCount) {
-    revalidateAuthz().then(() => {
-        const req = $.post({
-            url: "/custom/addVaultTypeCount?" + window.authz + "&guildId=" + window.guildId,
-            contentType: "application/json",
-            data: JSON.stringify({
+        const req = apiPost(
+            "/custom/addVaultTypeCount",
+            {
                 vaultType,
                 items: [
                     {
@@ -3136,11 +2840,34 @@ function removeVaultItem(vaultType, ItemType, ItemCount) {
                         ItemCount
                     }
                 ]
-            })
-        });
+            },
+            { guildId: window.guildId }
+        );
         req.done(() => {
+            document.getElementById(`acquire-type-${vaultType}`).value = "";
             updateGuild();
         });
+    } else {
+        $(`#${vaultType}-count`).addClass("is-invalid").focus();
+    }
+}
+
+function removeVaultItem(vaultType, ItemType, ItemCount) {
+    const req = apiPost(
+        "/custom/addVaultTypeCount",
+        {
+            vaultType,
+            items: [
+                {
+                    ItemType,
+                    ItemCount
+                }
+            ]
+        },
+        { guildId: window.guildId }
+    );
+    req.done(() => {
+        updateGuild();
     });
 }
 
@@ -3150,89 +2877,47 @@ function addGuildTechProject() {
         $("#acquire-type-TechProjects").addClass("is-invalid").focus();
         return;
     }
-    revalidateAuthz().then(() => {
-        const req = $.post({
-            url: "/custom/addTechProject?" + window.authz + "&guildId=" + window.guildId,
-            contentType: "application/json",
-            data: JSON.stringify([
-                {
-                    ItemType: uniqueName
-                }
-            ])
-        });
-        req.done(() => {
-            document.getElementById("acquire-type-TechProjects").value = "";
-            updateGuild();
-        });
+    const req = apiPost("/custom/addTechProject", [{ ItemType: uniqueName }], { guildId: window.guildId });
+    req.done(() => {
+        document.getElementById("acquire-type-TechProjects").value = "";
+        updateGuild();
     });
 }
 
 function removeGuildTechProject(uniqueName) {
-    revalidateAuthz().then(() => {
-        const req = $.post({
-            url: "/custom/removeTechProject?" + window.authz + "&guildId=" + window.guildId,
-            contentType: "application/json",
-            data: JSON.stringify([
-                {
-                    ItemType: uniqueName
-                }
-            ])
-        });
-        req.done(() => {
-            updateGuild();
-        });
+    const req = apiPost("/custom/removeTechProject", [{ ItemType: uniqueName }], { guildId: window.guildId });
+    req.done(() => {
+        updateGuild();
     });
 }
 
 function completeGuildTechProject(uniqueName) {
-    revalidateAuthz().then(() => {
-        const req = $.post({
-            url: "/custom/completeTechProject?" + window.authz + "&guildId=" + window.guildId,
-            contentType: "application/json",
-            data: JSON.stringify([
-                {
-                    ItemType: uniqueName
-                }
-            ])
-        });
-        req.done(() => {
-            updateGuild();
-        });
+    const req = apiPost("/custom/completeTechProject", [{ ItemType: uniqueName }], { guildId: window.guildId });
+    req.done(() => {
+        updateGuild();
     });
 }
 
 function fundGuildTechProject(uniqueName) {
-    revalidateAuthz().then(() => {
-        const req = $.post({
-            url: "/custom/fundTechProject?" + window.authz + "&guildId=" + window.guildId,
-            contentType: "application/json",
-            data: JSON.stringify([
-                {
-                    ItemType: uniqueName
-                }
-            ])
-        });
-        req.done(() => {
-            updateGuild();
-        });
+    const req = apiPost("/custom/fundTechProject", [{ ItemType: uniqueName }], { guildId: window.guildId });
+    req.done(() => {
+        updateGuild();
     });
 }
 
 function dispatchAddVaultItemsBatch(requests, vaultType) {
     return new Promise(resolve => {
-        revalidateAuthz().then(() => {
-            const req = $.post({
-                url: "/custom/addVaultTypeCount?" + window.authz + "&guildId=" + window.guildId,
-                contentType: "application/json",
-                data: JSON.stringify({
-                    vaultType,
-                    items: requests
-                })
-            });
-            req.done(() => {
-                updateGuild();
-                resolve();
-            });
+        const req = apiPost(
+            "/custom/addVaultTypeCount",
+            {
+                vaultType,
+                items: requests
+            },
+            { guildId: window.guildId }
+        );
+        req.done(() => {
+            updateGuild();
+            resolve();
         });
     });
 }
@@ -3262,16 +2947,10 @@ function addMissingVaultItems(vaultType) {
 
 function dispatchAddTechProjectsBatch(requests) {
     return new Promise(resolve => {
-        revalidateAuthz().then(() => {
-            const req = $.post({
-                url: "/custom/addTechProject?" + window.authz + "&guildId=" + window.guildId,
-                contentType: "application/json",
-                data: JSON.stringify(requests)
-            });
-            req.done(() => {
-                updateGuild();
-                resolve();
-            });
+        const req = apiPost("/custom/addTechProject", requests, { guildId: window.guildId });
+        req.done(() => {
+            updateGuild();
+            resolve();
         });
     });
 }
@@ -3322,16 +3001,10 @@ function bulkRemoveVaultItems(vaultType) {
 
 function dispatchRemoveTechProjectsBatch(requests) {
     return new Promise(resolve => {
-        revalidateAuthz().then(() => {
-            const req = $.post({
-                url: "/custom/removeTechProject?" + window.authz + "&guildId=" + window.guildId,
-                contentType: "application/json",
-                data: JSON.stringify(requests)
-            });
-            req.done(() => {
-                updateGuild();
-                resolve();
-            });
+        const req = apiPost("/custom/removeTechProject", requests, { guildId: window.guildId });
+        req.done(() => {
+            updateGuild();
+            resolve();
         });
     });
 }
@@ -3359,23 +3032,17 @@ function bulkRemoveTechProjects() {
 
 function dispatchFundTechProjectsBatch(requests) {
     return new Promise(resolve => {
-        revalidateAuthz().then(() => {
-            const req = $.post({
-                url: "/custom/fundTechProject?" + window.authz + "&guildId=" + window.guildId,
-                contentType: "application/json",
-                data: JSON.stringify(requests)
-            });
-            req.done(() => {
-                updateGuild();
-                resolve();
-            });
+        const req = apiPost("/custom/fundTechProject", requests, { guildId: window.guildId });
+        req.done(() => {
+            updateGuild();
+            resolve();
         });
     });
 }
 
 function fundAllTechProjects() {
     revalidateAuthz().then(() => {
-        getGuildData().done(data => {
+        getGuildData().then(data => {
             const requests = [];
             data.TechProjects ??= [];
             data.TechProjects.forEach(techProject => {
@@ -3395,23 +3062,17 @@ function fundAllTechProjects() {
 
 function dispatchCompleteTechProjectsBatch(requests) {
     return new Promise(resolve => {
-        revalidateAuthz().then(() => {
-            const req = $.post({
-                url: "/custom/completeTechProject?" + window.authz + "&guildId=" + window.guildId,
-                contentType: "application/json",
-                data: JSON.stringify(requests)
-            });
-            req.done(() => {
-                updateGuild();
-                resolve();
-            });
+        const req = apiPost("/custom/completeTechProject", requests, { guildId: window.guildId });
+        req.done(() => {
+            updateGuild();
+            resolve();
         });
     });
 }
 
 function completeAllTechProjects() {
     revalidateAuthz().then(() => {
-        getGuildData().done(data => {
+        getGuildData().then(data => {
             const requests = [];
             data.TechProjects ??= [];
             data.TechProjects.forEach(techProject => {
@@ -3483,23 +3144,13 @@ function maxRankAllEvolutions() {
 function maxRankAllEquipment(categories) {
     revalidateAuthz().then(() => {
         getInventoryData().then(data => {
-            window.itemListPromise.then(itemMap => {
+            Promise.all([window.itemListPromise, window.webuiDataPromise]).then(([itemMap, webuiData]) => {
                 const batchData = {};
 
                 categories.forEach(category => {
+                    const { isWeapon } = webuiData.inventoryCategories.find(x => x.category == category);
+                    const maxXP = isWeapon ? 800_000 : 1_600_000;
                     data[category].forEach(item => {
-                        const maxXP = [
-                            "Suits",
-                            "SpaceSuits",
-                            "Sentinels",
-                            "Hoverboards",
-                            "MechSuits",
-                            "MoaPets",
-                            "KubrowPets"
-                        ].includes(category)
-                            ? 1_600_000
-                            : 800_000;
-
                         if (item.XP < maxXP) {
                             if (!batchData[category]) {
                                 batchData[category] = [];
@@ -3537,7 +3188,6 @@ function maxRankAllEquipment(categories) {
     });
 }
 
-// Assumes that caller revalidates authz
 function addGearExp(category, oid, xp) {
     const data = {};
     data[category] = [
@@ -3546,75 +3196,43 @@ function addGearExp(category, oid, xp) {
             XP: xp
         }
     ];
-    return new Promise((resolve, reject) => {
-        $.post({
-            url: "/custom/addXp?" + window.authz,
-            contentType: "application/json",
-            data: JSON.stringify(data)
-        })
-            .done(resolve)
-            .fail(reject);
-    });
+    return apiPost("/custom/addXp", data);
 }
 
 function sendBatchGearExp(data) {
-    revalidateAuthz().then(() => {
-        $.post({
-            url: "/custom/addXp?" + window.authz,
-            contentType: "application/json",
-            data: JSON.stringify(data)
-        }).done(() => {
-            toast(loc("code_succRankUp"));
-            updateInventory();
-        });
+    apiPost("/custom/addXp", data).done(() => {
+        toast(loc("code_succRankUp"));
+        updateInventory();
     });
 }
 
 function renameGear(category, oid, name) {
-    revalidateAuthz().then(() => {
-        if (category == "KubrowPets") {
-            $.post({
-                url: "/api/renamePet.php?" + window.authz + "&webui=1",
-                contentType: "text/plain",
-                data: JSON.stringify({
-                    petId: oid,
-                    name: name
-                })
-            }).done(function () {
-                inventory_data.KubrowPets.find(x => x.ItemId.$oid == oid).Details.Name = name;
-                populateInventoryRoute();
-            });
-        } else {
-            $.post({
-                url: "/api/nameWeapon.php?" + window.authz + "&Category=" + category + "&ItemId=" + oid + "&webui=1",
-                contentType: "text/plain",
-                data: JSON.stringify({
-                    ItemName: name
-                })
-            }).done(function () {
-                inventory_data[category].find(x => x.ItemId.$oid == oid).ItemName = name;
-                populateInventoryRoute();
-            });
-        }
-    });
+    if (category == "KubrowPets") {
+        apiPost("/api/renamePet.php", { petId: oid, name: name }, { webui: 1 }).done(function () {
+            inventory_data.KubrowPets.find(x => x.ItemId.$oid == oid).Details.Name = name;
+            single.loadRoute(single.getCurrentPath());
+        });
+    } else {
+        apiPost(
+            "/api/nameWeapon.php",
+            {
+                ItemName: name
+            },
+            { Category: category, ItemId: oid, webui: 1 }
+        ).done(function () {
+            inventory_data[category].find(x => x.ItemId.$oid == oid).ItemName = name;
+            single.loadRoute(single.getCurrentPath());
+        });
+    }
 }
 
 function disposeOfGear(category, oid) {
     if (category == "KubrowPets") {
-        revalidateAuthz().then(() => {
-            $.post({
-                url: "/api/releasePet.php?" + window.authz,
-                contentType: "application/octet-stream",
-                data: JSON.stringify({
-                    Recipe: "webui",
-                    petId: oid
-                })
+        apiPost("/api/releasePet.php", { Recipe: "webui", petId: oid })
+            .done(function () {
+                inventory_data = undefined; // UI is up-to-date now, but subsequent updates will need to grab new data
             })
-                .done(function () {
-                    inventory_data = undefined; // UI is up-to-date now, but subsequent updates will need to grab new data
-                })
-                .fail(updateInventory); // The item is still there, so show it again.
-        });
+            .fail(updateInventory); // The item is still there, so show it again.
     } else {
         const data = {
             SellCurrency: "SC_RegularCredits",
@@ -3627,17 +3245,11 @@ function disposeOfGear(category, oid) {
                 Count: 0
             }
         ];
-        revalidateAuthz().then(() => {
-            $.post({
-                url: "/api/sell.php?" + window.authz,
-                contentType: "text/plain",
-                data: JSON.stringify(data)
+        apiPost("/api/sell.php", data)
+            .done(function () {
+                inventory_data = undefined; // UI is up-to-date now, but subsequent updates will need to grab new data
             })
-                .done(function () {
-                    inventory_data = undefined; // UI is up-to-date now, but subsequent updates will need to grab new data
-                })
-                .fail(updateInventory); // The item is still there, so show it again.
-        });
+            .fail(updateInventory); // The item is still there, so show it again.
     }
 }
 
@@ -3653,75 +3265,40 @@ function disposeOfItems(category, type, count) {
             Count: count
         }
     ];
-    revalidateAuthz().then(() => {
-        $.post({
-            url: "/api/sell.php?" + window.authz,
-            contentType: "text/plain",
-            data: JSON.stringify(data)
+    apiPost("/api/sell.php", data)
+        .done(function () {
+            inventory_data = undefined; // UI is up-to-date now, but subsequent updates will need to grab new data
         })
-            .done(function () {
-                inventory_data = undefined; // UI is up-to-date now, but subsequent updates will need to grab new data
-            })
-            .fail(updateInventory); // The item is still there, so show it again.
-    });
+        .fail(updateInventory); // The item is still there, so show it again.
 }
 
 function equipmentFeatures(category, oid, bit) {
-    return revalidateAuthz().then(() =>
-        $.get(
-            "/custom/equipmentFeatures?" + window.authz + "&ItemId=" + oid + "&Category=" + category + "&bit=" + bit
-        ).done(function () {
-            inventory_data[category].find(x => x.ItemId.$oid == oid).Features ^= bit;
-            // toggle state was already updated when the user clicked on it
-        })
-    );
+    return apiGet("/custom/equipmentFeatures", { ItemId: oid, Category: category, bit }).done(function () {
+        inventory_data[category].find(x => x.ItemId.$oid == oid).Features ^= bit;
+        // toggle state was already updated when the user clicked on it
+    });
 }
 
 function unlockLevelCap(category, oid, formas) {
-    revalidateAuthz().then(() => {
-        $.post({
-            url: "/custom/unlockLevelCap?" + window.authz,
-            contentType: "application/json",
-            data: JSON.stringify({
-                Category: category,
-                ItemId: oid,
-                Polarized: formas
-            })
-        }).done(function () {
-            inventory_data[category].find(x => x.ItemId.$oid == oid).Polarized = formas;
-        });
+    apiPost("/custom/unlockLevelCap", { Category: category, ItemId: oid, Polarized: formas }).done(function () {
+        inventory_data[category].find(x => x.ItemId.$oid == oid).Polarized = formas;
     });
 }
 
 function maturePet(oid, revert) {
-    revalidateAuthz().then(() => {
-        $.post({
-            url: "/api/maturePet.php?" + window.authz,
-            contentType: "application/octet-stream",
-            data: JSON.stringify({
-                petId: oid,
-                revert
-            })
-        }).done(function () {
-            inventory_data.KubrowPets.find(x => x.ItemId.$oid == oid).Details.IsPuppy = revert;
-            populateInventoryRoute();
-        });
+    apiPost("/api/maturePet.php", { petId: oid, revert }).done(function () {
+        inventory_data.KubrowPets.find(x => x.ItemId.$oid == oid).Details.IsPuppy = revert;
+        single.loadRoute(single.getCurrentPath());
     });
 }
 
 function setEvolutionProgress(requests) {
     return new Promise(resolve => {
-        revalidateAuthz().then(() => {
-            const req = $.post({
-                url: "/custom/setEvolutionProgress?" + window.authz,
-                contentType: "application/json",
-                data: JSON.stringify(requests)
-            });
-            req.done(newEvolutionProgress => {
-                inventory_data.EvolutionProgress = newEvolutionProgress;
-                populateInventoryRoute();
-                resolve();
-            });
+        const req = apiPost("/custom/setEvolutionProgress", requests);
+        req.done(newEvolutionProgress => {
+            inventory_data.EvolutionProgress = newEvolutionProgress;
+            single.loadRoute(single.getCurrentPath());
+            resolve();
         });
     });
 }
@@ -3766,27 +3343,21 @@ function applyEnablingPermission(elm, perm) {
 }
 
 function doSetSyndicateStanding(tag, mode, standing) {
-    revalidateAuthz().then(() => {
-        $.post({
-            url: "/custom/setSyndicateStanding?" + window.authz,
-            contentType: "application/json",
-            data: JSON.stringify({ Tag: tag, Mode: mode, Standing: standing })
-        }).done(affiliation => {
-            if (inventory_data) {
-                const affiliations = (inventory_data.Affiliations ??= []);
-                const index = affiliations.findIndex(x => x.Tag == tag);
-                if (index == -1) {
-                    affiliations.push(affiliation);
-                } else {
-                    affiliations[index] = affiliation;
-                }
+    apiPost("/custom/setSyndicateStanding", { Tag: tag, Mode: mode, Standing: standing }).done(affiliation => {
+        if (inventory_data) {
+            const affiliations = (inventory_data.Affiliations ??= []);
+            const index = affiliations.findIndex(x => x.Tag == tag);
+            if (index == -1) {
+                affiliations.push(affiliation);
+            } else {
+                affiliations[index] = affiliation;
             }
-            const entry = syndicatesContext?.entries[tag];
-            if (entry) {
-                entry.affiliation = affiliation;
-                refreshSyndicateCard(tag);
-            }
-        });
+        }
+        const entry = syndicatesContext?.entries[tag];
+        if (entry) {
+            entry.affiliation = affiliation;
+            refreshSyndicateCard(tag);
+        }
     });
 }
 
@@ -3798,32 +3369,17 @@ function doAcquireCountItems(category) {
     }
     const count = parseInt($(`#${category}-count`).val());
     if (count != 0 && !Number.isNaN(count)) {
-        revalidateAuthz().then(() => {
-            $.post({
-                url: "/custom/addItems?" + window.authz,
-                contentType: "application/json",
-                data: JSON.stringify([
-                    {
-                        ItemType: uniqueName,
-                        ItemCount: count
-                    }
-                ])
-            })
-                .done(function (modifiedPaths) {
-                    if (modifiedPaths.length) {
-                        if (count > 0) {
-                            toast(loc("code_succAdded"));
-                        } else {
-                            toast(loc("code_succRemoved"));
-                        }
-                    } else {
-                        toast(loc("code_nothingToDo"));
-                    }
-                    if (category != "miscitems") updateInventory();
-                })
-                .fail(r => {
-                    toast(r.responseText);
-                });
+        apiPost("/custom/addItems", [{ ItemType: uniqueName, ItemCount: count }]).done(function (modifiedPaths) {
+            if (modifiedPaths.length) {
+                if (count > 0) {
+                    toast(loc("code_succAdded"));
+                } else {
+                    toast(loc("code_succRemoved"));
+                }
+            } else {
+                toast(loc("code_nothingToDo"));
+            }
+            if (category != "miscitems") updateInventory();
         });
     } else {
         $(`#${category}-count`).addClass("is-invalid").focus();
@@ -3831,23 +3387,12 @@ function doAcquireCountItems(category) {
 }
 
 function removeShipDecoration(uniqueName, count) {
-    revalidateAuthz().then(() => {
-        $.post({
-            url: "/custom/addItems?" + window.authz,
-            contentType: "application/json",
-            data: JSON.stringify([
-                {
-                    ItemType: uniqueName,
-                    ItemCount: count * -1
-                }
-            ])
+    apiPost("/custom/addItems", [{ ItemType: uniqueName, ItemCount: count * -1 }])
+        .done(function () {
+            inventory_data = undefined; // UI is up-to-date now, but subsequent updates will need to grab new data
+            toast(loc("code_succRemoved"));
         })
-            .done(function () {
-                inventory_data = undefined; // UI is up-to-date now, but subsequent updates will need to grab new data
-                toast(loc("code_succRemoved"));
-            })
-            .fail(updateInventory); // The item is still there, so show it again.
-    });
+        .fail(updateInventory); // The item is still there, so show it again.
 }
 
 function addItemByItemType() {
@@ -3858,34 +3403,19 @@ function addItemByItemType() {
     }
     const ItemCount = parseInt($(`#typeName-count`).val());
     if (ItemCount != 0 && !Number.isNaN(ItemCount)) {
-        revalidateAuthz().then(() => {
-            $.post({
-                url: "/custom/addItems?" + window.authz,
-                contentType: "application/json",
-                data: JSON.stringify([
-                    {
-                        ItemType,
-                        ItemCount
-                    }
-                ])
-            })
-                .done(function (modifiedPaths) {
-                    if (modifiedPaths.length) {
-                        if (ItemCount > 0) {
-                            toast(loc("code_succAdded"));
-                        } else {
-                            toast(loc("code_succRemoved"));
-                        }
-                        if (modifiedPaths.some(x => !x.startsWith("MiscItems"))) {
-                            updateInventory();
-                        }
-                    } else {
-                        toast(loc("code_nothingToDo"));
-                    }
-                })
-                .fail(r => {
-                    toast(r.responseText);
-                });
+        apiPost("/custom/addItems", [{ ItemType, ItemCount }]).done(function (modifiedPaths) {
+            if (modifiedPaths.length) {
+                if (ItemCount > 0) {
+                    toast(loc("code_succAdded"));
+                } else {
+                    toast(loc("code_succRemoved"));
+                }
+                if (modifiedPaths.some(x => !x.startsWith("MiscItems"))) {
+                    updateInventory();
+                }
+            } else {
+                toast(loc("code_nothingToDo"));
+            }
         });
     } else {
         $("#typeName-count").addClass("is-invalid").focus();
@@ -3910,38 +3440,26 @@ function doAcquireRiven() {
         $("#addriven-fingerprint").addClass("is-invalid").focus();
         return;
     }
-    revalidateAuthz().then(() => {
-        $.post({
-            url: "/custom/addItems?" + window.authz,
-            contentType: "application/json",
-            data: JSON.stringify([
-                { ItemType: $("#addriven-type").val(), ItemCount: 1, Fingerprint: JSON.stringify(fingerprint) }
-            ])
-        }).done(() => {
-            $("#addriven-fingerprint").val("");
-            updateInventory();
-        });
+    apiPost("/custom/addItems", [
+        { ItemType: $("#addriven-type").val(), ItemCount: 1, Fingerprint: JSON.stringify(fingerprint) }
+    ]).done(() => {
+        $("#addriven-fingerprint").val("");
+        updateInventory();
     });
 }
 
 function setFingerprint(ItemType, ItemId, fingerprint) {
-    revalidateAuthz().then(() => {
-        $.post({
-            url: "/api/artifacts.php?" + window.authz,
-            contentType: "text/plain",
-            data: JSON.stringify({
-                Upgrade: {
-                    ItemType,
-                    ItemId,
-                    UpgradeFingerprint: JSON.stringify(fingerprint)
-                },
-                LevelDiff: 0,
-                Cost: 0,
-                FusionPointCost: 0
-            })
-        }).done(function () {
-            updateInventory();
-        });
+    apiPost("/api/artifacts.php", {
+        Upgrade: {
+            ItemType,
+            ItemId,
+            UpgradeFingerprint: JSON.stringify(fingerprint)
+        },
+        LevelDiff: 0,
+        Cost: 0,
+        FusionPointCost: 0
+    }).done(function () {
+        updateInventory();
     });
 }
 
@@ -3955,32 +3473,24 @@ function doAcquireMod() {
     }
     const count = parseInt($("#mod-count").val());
     if (count != 0 && !Number.isNaN(count)) {
-        Promise.all([window.itemListPromise, revalidateAuthz()]).then(([itemList]) => {
-            $.post({
-                url: "/custom/addItems?" + window.authz,
-                contentType: "application/json",
-                data: JSON.stringify([
-                    {
-                        ItemType: uniqueName,
-                        ItemCount: count,
-                        Fingerprint:
-                            maxed && (itemList[uniqueName].fusionLimit ?? 5) > 0
-                                ? JSON.stringify({ lvl: itemList[uniqueName].fusionLimit ?? 5 })
-                                : undefined
-                    }
-                ])
-            })
-                .done(function () {
-                    if (count > 0) {
-                        toast(loc("code_succAdded"));
-                    } else {
-                        toast(loc("code_succRemoved"));
-                    }
-                    updateInventory();
-                })
-                .fail(r => {
-                    toast(r.responseText);
-                });
+        window.itemListPromise.then(itemList => {
+            apiPost("/custom/addItems", [
+                {
+                    ItemType: uniqueName,
+                    ItemCount: count,
+                    Fingerprint:
+                        maxed && (itemList[uniqueName].fusionLimit ?? 5) > 0
+                            ? JSON.stringify({ lvl: itemList[uniqueName].fusionLimit ?? 5 })
+                            : undefined
+                }
+            ]).done(function () {
+                if (count > 0) {
+                    toast(loc("code_succAdded"));
+                } else {
+                    toast(loc("code_succRemoved"));
+                }
+                updateInventory();
+            });
         });
     } else {
         $("#mod-count").addClass("is-invalid").focus();
@@ -3994,11 +3504,7 @@ function doAcquireModMax() {
 
 // Cheats route
 
-const uiConfigs = [...$(".config-form input[id], .config-form select[id]")].map(x => x.id);
-
-for (const id of uiConfigs) {
-    attachConfigHandler(document.getElementById(id));
-}
+const uiConfigs = [];
 
 function attachConfigHandler(elm) {
     const id = elm.id;
@@ -4014,29 +3520,15 @@ function attachConfigHandler(elm) {
             } else if (!isNaN(parseInt(value))) {
                 value = parseInt(value);
             }
-            $.post({
-                url: "/custom/setConfig?" + window.authz,
-                contentType: "application/json",
-                data: JSON.stringify({ [id]: value })
-            }).done(function () {
-                config_data[id] = value;
-            });
+            saveConfigValue(id, value);
         };
     } else if (elm.type == "checkbox") {
         elm.onchange = function () {
             const value = this.checked;
-            $.post({
-                url: "/custom/setConfig?" + window.authz,
-                contentType: "application/json",
-                data: JSON.stringify({ [id]: value })
-            }).done(function () {
-                config_data[id] = value;
-            });
+            saveConfigValue(id, value);
         };
     }
 }
-
-document.querySelectorAll(".config-form .input-group").forEach(attachConfigInputGroup);
 
 function attachConfigInputGroup(grp) {
     const input = grp.querySelector("input");
@@ -4051,30 +3543,66 @@ function attachConfigInputGroup(grp) {
     };
 }
 
+function saveConfigValue(id, value) {
+    const store = Object.values(cheatStores).find(x => x.keys.includes(id));
+    if (configConfirms[id] && !window.confirm(loc(configConfirms[id]))) {
+        showConfigValue(id, (store ? store.getData() : config_data)?.[id]);
+        return;
+    }
+    if (store) {
+        saveStoredCheat(store, id, value);
+        return;
+    }
+    apiPost("/custom/setConfig", { [id]: value }).done(function () {
+        config_data[id] = value;
+        const elm = document.getElementById(id);
+        if (elm.type == "checkbox") {
+            refreshDbLists(); // their entries may depend on it
+        } else if (elm.classList.contains("config-item-list")) {
+            renderConfigItemList(id);
+        }
+    });
+}
+
+function saveStoredCheat(store, key, value) {
+    if (Number.isNaN(value)) {
+        value = Number(document.getElementById(key).getAttribute("data-default"));
+    }
+    const query = store.getQuery();
+    apiPost(store.endpoint, { key, value }, query).done(res => {
+        showConfigValue(key, value);
+        const data = store.getData();
+        if (data) {
+            data[key] = value;
+        }
+        if (res == "retroactivable" && window.confirm(loc("cheats_retroactivePrompt"))) {
+            apiGet(store.retroactiveEndpoint, { ...query, cheat: key });
+        }
+    });
+}
+
+function showConfigValue(id, value) {
+    const elm = document.getElementById(id);
+    if (elm.type == "checkbox") {
+        elm.checked = value;
+    } else if (elm.classList.contains("tags-input")) {
+        elm.value = (value ?? []).join(", ");
+        elm.oninput();
+    } else if (elm.classList.contains("config-item-list")) {
+        renderConfigItemList(id);
+    } else {
+        elm.value = value ?? elm.getAttribute("data-default");
+    }
+}
+
 function doSaveConfigInt(id) {
     const value = parseInt(document.getElementById(id).value);
-    $.post({
-        url: "/custom/setConfig?" + window.authz,
-        contentType: "application/json",
-        data: JSON.stringify({
-            [id]: value
-        })
-    }).done(function () {
-        config_data[id] = value;
-    });
+    saveConfigValue(id, value);
 }
 
 function doSaveConfigFloat(id) {
     const value = parseFloat(document.getElementById(id).value);
-    $.post({
-        url: "/custom/setConfig?" + window.authz,
-        contentType: "application/json",
-        data: JSON.stringify({
-            [id]: value
-        })
-    }).done(function () {
-        config_data[id] = value;
-    });
+    saveConfigValue(id, value);
 }
 
 function doSaveConfigStringArray(id) {
@@ -4083,15 +3611,7 @@ function doSaveConfigStringArray(id) {
         .getAttribute("data-tags-value")
         .split(", ")
         .filter(x => x);
-    $.post({
-        url: "/custom/setConfig?" + window.authz,
-        contentType: "application/json",
-        data: JSON.stringify({
-            [id]: value
-        })
-    }).done(function () {
-        config_data[id] = value;
-    });
+    saveConfigValue(id, value);
 }
 
 function renderConfigItemList(id) {
@@ -4100,51 +3620,29 @@ function renderConfigItemList(id) {
         const tbody = document.getElementById(id);
         tbody.innerHTML = "";
         for (const uniqueName of value) {
-            const tr = document.createElement("tr");
+            const { tr, nameTd, buttonsTd } = createListRow(
+                itemMap[uniqueName] ? itemToStringWithSubtype(itemMap[uniqueName]) : uniqueName
+            );
             {
-                const td = document.createElement("td");
-                td.textContent = itemMap[uniqueName] ? itemToStringWithSubtype(itemMap[uniqueName]) : uniqueName;
                 if (itemMap[uniqueName]?.description) {
-                    td.append(" ");
+                    nameTd.append(" ");
                     const abbr = document.createElement("abbr");
                     abbr.innerHTML = icons.note;
                     abbr.title = itemMap[uniqueName].description;
-                    td.appendChild(abbr);
+                    nameTd.appendChild(abbr);
                 }
-                tr.appendChild(td);
             }
             {
-                const td = document.createElement("td");
-                td.classList = "text-end text-nowrap";
-                const a = document.createElement("a");
-                a.href = "#";
-                a.onclick = function (event) {
-                    event.preventDefault();
-                    doSaveConfigItemList(
+                const a = createIconButton(icons.trash, "code_remove", () => {
+                    saveConfigValue(
                         id,
                         value.filter(x => x != uniqueName)
                     );
-                };
-                a.title = loc("code_remove");
-                a.innerHTML = icons.trash;
-                td.appendChild(a);
-                tr.appendChild(td);
+                });
+                buttonsTd.appendChild(a);
             }
             tbody.appendChild(tr);
         }
-    });
-}
-
-function doSaveConfigItemList(id, value) {
-    $.post({
-        url: "/custom/setConfig?" + window.authz,
-        contentType: "application/json",
-        data: JSON.stringify({
-            [id]: value
-        })
-    }).done(function () {
-        config_data[id] = value;
-        renderConfigItemList(id);
     });
 }
 
@@ -4157,7 +3655,7 @@ function doAddConfigListItem(id, input) {
     input.value = "";
     const value = config_data?.[id] ?? [];
     if (!value.includes(uniqueName)) {
-        doSaveConfigItemList(id, [...value, uniqueName]);
+        saveConfigValue(id, [...value, uniqueName]);
     }
 }
 
@@ -4166,78 +3664,123 @@ async function refreshDbLists() {
     dbLists.forEach(refreshDbList);
 }
 
+function isDbListNameToggle(column) {
+    return column.type == "toggle" && !column.label;
+}
+
+function createDbListInput(column, options) {
+    if (column.type == "toggle") {
+        const input = createElm("input", "form-check-input");
+        input.type = "checkbox";
+        return input;
+    }
+    return column.type == "select"
+        ? createConfigSelect({ options: column.options ?? options })
+        : createConfigNumberInput(column);
+}
+
+function getDbListInputValue(column, input) {
+    if (column.type == "toggle") {
+        return input.checked;
+    }
+    return column.type == "select" ? input.value : Number(input.value);
+}
+
+function createDbListCell(column, value, options, onSave) {
+    const input = createDbListInput(column, options);
+    if (column.type == "toggle") {
+        input.checked = value;
+    } else {
+        input.value = value;
+    }
+    if (column.type == "select" && input.value != value) {
+        input.prepend(new Option(value, value, true, true));
+    }
+    input.onchange = function () {
+        if (input.value === "" || !input.checkValidity()) {
+            input.classList.add("is-invalid");
+            return;
+        }
+        onSave(getDbListInputValue(column, input));
+    };
+    if (!column.unit) {
+        return input;
+    }
+    const group = createElm("div", "input-group flex-nowrap");
+    group.append(input, createConfigUnit(column.unit));
+    return group;
+}
+
 function refreshDbList(list) {
-    $.get(list.endpoint + "?" + window.authz).done(data => {
-        const listed = new Set(data.entries.map(entry => entry.name));
-        list.datalist.innerHTML = "";
-        for (const name of data.names.filter(name => !listed.has(name))) {
-            const option = document.createElement("option");
-            option.value = name;
-            list.datalist.appendChild(option);
+    $.get(list.endpoint + "?" + window.authz + "&lang=" + window.lang).done(data => {
+        if (!list.fixedEntries) {
+            const listed = new Set(data.entries.map(entry => entry.name));
+            list.datalist.innerHTML = "";
+            for (const name of data.names.filter(name => !listed.has(name))) {
+                const option = document.createElement("option");
+                option.value = name;
+                list.datalist.appendChild(option);
+            }
         }
 
+        list.thead.classList.toggle("d-none", !data.entries.length);
         list.tbody.innerHTML = "";
         for (const entry of data.entries) {
-            const tr = document.createElement("tr");
-            {
-                const td = document.createElement("td");
-                td.textContent = entry.name;
-                tr.appendChild(td);
+            const tr = list.tbody.insertRow();
+            const nameCell = tr.insertCell();
+            nameCell.textContent = entry.label ?? entry.name;
+            nameCell.classList.toggle("text-nowrap", !!list.fixedEntries);
+            for (const column of list.columns) {
+                const save = value => doSetDbListEntry(list, { name: entry.name, values: { [column.key]: value } });
+                const input = createDbListCell(column, entry.values[column.key], data.options?.[column.key], save);
+                if (isDbListNameToggle(column)) {
+                    const label = createElm("label", "form-check mb-0");
+                    label.append(input, ...nameCell.childNodes);
+                    nameCell.appendChild(label);
+                    continue;
+                }
+                const td = tr.insertCell();
+                td.appendChild(input);
+                if (column.type == "number") {
+                    td.style.minWidth = column.unit ? "9rem" : "6.5rem"; // or the value would be cut off
+                }
             }
-            if (list.select) {
-                const td = document.createElement("td");
-                const select = list.select.cloneNode(true);
-                select.value = entry.value;
-                select.onchange = function () {
-                    doSetDbListEntry(list, { name: entry.name, value: select.value });
-                };
-                td.appendChild(select);
-                tr.appendChild(td);
-            }
-            {
-                const td = document.createElement("td");
+            if (!list.fixedEntries) {
+                const td = tr.insertCell();
                 td.classList = "text-end text-nowrap";
-                const a = document.createElement("a");
-                a.href = "#";
-                a.onclick = function (event) {
-                    event.preventDefault();
+                const a = createIconButton(icons.trash, "code_remove", () => {
                     doSetDbListEntry(list, { name: entry.name, remove: true });
-                };
-                a.title = loc("code_remove");
-                a.innerHTML = icons.trash;
+                });
                 td.appendChild(a);
-                tr.appendChild(td);
             }
-            list.tbody.appendChild(tr);
         }
+        updateLocElements();
     });
 }
 
 function doSetDbListEntry(list, update) {
-    return revalidateAuthz().then(() =>
-        $.post({
-            url: list.endpoint + "?" + window.authz,
-            contentType: "application/json",
-            data: JSON.stringify(update)
-        })
-            .fail(res => {
-                const key = res.responseText?.startsWith("code_") ? res.responseText : "code_dbListRejected";
-                toast(loc(key), "danger");
-            })
-            .always(() => refreshDbList(list))
-    );
+    if (list.confirm && !window.confirm(loc(list.confirm))) {
+        refreshDbList(list);
+        return Promise.resolve(false);
+    }
+    return apiPost(list.endpoint, update).always(() => refreshDbList(list));
 }
 
 function doAddDbListEntry(list) {
     const input = list.input;
     const name = input.value.trim();
+    const values = Object.fromEntries(
+        list.columns.map((column, i) => [column.key, getDbListInputValue(column, list.columnInputs[i])])
+    );
     if (!Array.from(list.datalist.options).some(option => option.value == name)) {
         $(input).addClass("is-invalid").focus();
         return;
     }
-    doSetDbListEntry(list, { name, value: list.select?.value })
-        .then(() => {
-            input.value = "";
+    doSetDbListEntry(list, { name, values })
+        .then(saved => {
+            if (saved !== false) {
+                input.value = "";
+            }
         })
         .catch(() => {
             $(input).addClass("is-invalid").focus();
@@ -4272,13 +3815,7 @@ function getServerConfig() {
 single.getRoute("/webui/cheats").on("beforeload", function () {
     awaitAuthz().then(() => {
         getInventoryData().then(data => {
-            for (const elm of accountCheats) {
-                if (elm.type === "checkbox") {
-                    elm.checked = !!data[elm.id];
-                } else if (elm.type === "number") {
-                    elm.value = data[elm.id] !== undefined ? data[elm.id] : elm.getAttribute("data-default") || "";
-                }
-            }
+            cheatStores.account.keys.forEach(key => showConfigValue(key, data[key]));
         });
     });
 });
@@ -4290,20 +3827,7 @@ single.getRoute("/webui/serverCheats").on("beforeload", function () {
                 $(".admin-hide").addClass("d-none");
                 $(".admin-show").removeClass("d-none");
                 refreshDbLists();
-                Object.entries(json).forEach(entry => {
-                    const [key, value] = entry;
-                    const elm = document.getElementById(key);
-                    if (elm.type == "checkbox") {
-                        elm.checked = value;
-                    } else if (elm.classList.contains("tags-input")) {
-                        elm.value = (value ?? []).join(", ");
-                        elm.oninput();
-                    } else if (elm.classList.contains("config-item-list")) {
-                        renderConfigItemList(key);
-                    } else {
-                        elm.value = value ?? elm.getAttribute("data-default");
-                    }
-                });
+                Object.entries(json).forEach(([key, value]) => showConfigValue(key, value));
             } else {
                 $(".admin-hide").removeClass("d-none");
                 $(".admin-show").addClass("d-none");
@@ -4312,101 +3836,9 @@ single.getRoute("/webui/serverCheats").on("beforeload", function () {
     });
 });
 
-function attachAccountCheatsHandlers() {
-    document.querySelectorAll(".account-cheats input[type=checkbox]").forEach(elm => {
-        elm.onchange = function () {
-            revalidateAuthz().then(() => {
-                const value = elm.checked;
-                $.post({
-                    url: "/custom/setAccountCheat?" + window.authz,
-                    contentType: "application/json",
-                    data: JSON.stringify({
-                        key: elm.id,
-                        value: value
-                    })
-                }).done(res => {
-                    elm.checked = value;
-                    inventory_data[elm.id] = value;
-                    if (res == "retroactivable") {
-                        if (window.confirm(loc("cheats_retroactivePrompt"))) {
-                            $.get("/custom/retroactivelyApplyCheat?" + window.authz + "&cheat=" + elm.id);
-                        }
-                    }
-                });
-            });
-        };
-    });
-
-    document.querySelectorAll(".account-cheats .input-group").forEach(grp => {
-        const input = grp.querySelector("input");
-        const select = grp.querySelector("select");
-        const btn = grp.querySelector("button");
-        if (input) {
-            input.oninput = input.onchange = function () {
-                btn.classList.remove("btn-secondary");
-                btn.classList.add("btn-primary");
-            };
-        }
-        if (select) {
-            select.oninput = select.onchange = function () {
-                btn.classList.remove("btn-secondary");
-                btn.classList.add("btn-primary");
-            };
-        }
-        btn.onclick = function () {
-            btn.classList.remove("btn-primary");
-            btn.classList.add("btn-secondary");
-            const input = btn.closest(".input-group").querySelector('input[type="number"]');
-            if (!input) return;
-            revalidateAuthz().then(() => {
-                const value = Math.min(Number(input.value), Number(input.max));
-                $.post({
-                    url: "/custom/setAccountCheat?" + window.authz,
-                    contentType: "application/json",
-                    data: JSON.stringify({
-                        key: input.id,
-                        value: value
-                    })
-                }).done(() => {
-                    input.value = value;
-                    inventory_data[input.id] = value;
-                });
-            });
-        };
-    });
-}
-
-document.querySelectorAll("#guild-cheats input[type=checkbox]").forEach(elm => {
-    elm.onchange = function () {
-        revalidateAuthz().then(() => {
-            $.post({
-                url: "/custom/setGuildCheat?" + window.authz + "&guildId=" + window.guildId,
-                contentType: "application/json",
-                data: JSON.stringify({
-                    key: elm.id,
-                    value: elm.checked
-                })
-            }).done(res => {
-                if (res == "retroactivable") {
-                    if (window.confirm(loc("cheats_retroactivePrompt"))) {
-                        $.get(
-                            "/custom/retroactivelyApplyGuildCheat?" +
-                                window.authz +
-                                "&guildId=" +
-                                window.guildId +
-                                "&cheat=" +
-                                elm.id
-                        );
-                    }
-                }
-            });
-        });
-    };
-});
-
 async function addMissingClanAffinity() {
     await doCustomRequest("/custom/addMissingClanAffinity", {
-        query: "&guildId=" + window.guildId,
+        query: { guildId: window.guildId },
         success: "code_succAdded"
     });
     updateGuild();
@@ -4451,20 +3883,17 @@ function doAddAllMods() {
                         })
                     )
                 ) {
-                    $.post({
-                        url: "/custom/addItems?" + window.authz,
-                        contentType: "application/json",
-                        data: JSON.stringify(
-                            modsAll.map(mod => {
-                                const fusionLimit = itemMap[mod]?.fusionLimit ?? 0;
-                                const isArcane = mod.startsWith("/Lotus/Upgrades/CosmeticEnhancers/");
-                                return {
-                                    ItemType: mod,
-                                    ItemCount: isArcane ? ((fusionLimit + 1) * (fusionLimit + 2)) / 2 : 1
-                                };
-                            })
-                        )
-                    }).done(function () {
+                    apiPost(
+                        "/custom/addItems",
+                        modsAll.map(mod => {
+                            const fusionLimit = itemMap[mod]?.fusionLimit ?? 0;
+                            const isArcane = mod.startsWith("/Lotus/Upgrades/CosmeticEnhancers/");
+                            return {
+                                ItemType: mod,
+                                ItemCount: isArcane ? ((fusionLimit + 1) * (fusionLimit + 2)) / 2 : 1
+                            };
+                        })
+                    ).done(function () {
                         updateInventory();
                     });
                 }
@@ -4486,16 +3915,12 @@ function doRemoveUnrankedMods() {
                         upgradesToSell.push({ String: upgrade.ItemId.$oid, Count: 0 });
                     }
                 }
-                $.post({
-                    url: "/api/sell.php?" + window.authz,
-                    contentType: "text/plain",
-                    data: JSON.stringify({
-                        SellCurrency: "SC_RegularCredits",
-                        SellPrice: 0,
-                        Items: {
-                            Upgrades: upgradesToSell
-                        }
-                    })
+                apiPost("/api/sell.php", {
+                    SellCurrency: "SC_RegularCredits",
+                    SellPrice: 0,
+                    Items: {
+                        Upgrades: upgradesToSell
+                    }
                 }).done(function () {
                     updateInventory();
                 });
@@ -4517,16 +3942,12 @@ function doRemoveRankedMods() {
                         upgradesToSell.push({ String: upgrade.ItemType, Count: upgrade.ItemCount });
                     }
                 }
-                $.post({
-                    url: "/api/sell.php?" + window.authz,
-                    contentType: "text/plain",
-                    data: JSON.stringify({
-                        SellCurrency: "SC_RegularCredits",
-                        SellPrice: 0,
-                        Items: {
-                            Upgrades: upgradesToSell
-                        }
-                    })
+                apiPost("/api/sell.php", {
+                    SellCurrency: "SC_RegularCredits",
+                    SellPrice: 0,
+                    Items: {
+                        Upgrades: upgradesToSell
+                    }
                 }).done(function () {
                     updateInventory();
                 });
@@ -4536,10 +3957,8 @@ function doRemoveRankedMods() {
 }
 
 function doAddMissingMaxRankMods() {
-    revalidateAuthz().then(() => {
-        fetch("/custom/addMissingMaxRankMods?" + window.authz).then(() => {
-            updateInventory();
-        });
+    apiGet("/custom/addMissingMaxRankMods").done(() => {
+        updateInventory();
     });
 }
 
@@ -4556,9 +3975,10 @@ single.getRoute("#detailedView-route").on("beforeload", async function () {
 });
 
 async function populateDetailedViewRoute() {
-    const [data, itemMap] = await Promise.all([
+    const [data, itemMap, webuiData] = await Promise.all([
         inventory_data ? Promise.resolve(inventory_data) : awaitAuthz().then(getInventoryData),
-        window.itemListPromise
+        window.itemListPromise,
+        window.webuiDataPromise
     ]);
 
     const urlParams = new URLSearchParams(window.location.search);
@@ -4608,11 +4028,12 @@ async function populateDetailedViewRoute() {
             const buttonsCard = document.getElementById("equipmentFeaturesButtons-card");
             buttonsCard.innerHTML = "";
             item.Features ??= 0;
+            const isWeapon = webuiData.inventoryCategories.find(x => x.category == category)?.isWeapon;
             const bits = [];
 
             if (category != "OperatorAmps") bits.push(1);
             if (["Suits", "LongGuns", "Pistols", "Melee"].includes(category)) bits.push(2);
-            if (modularWeapons.includes(item.ItemType)) bits.push(8);
+            if (item.ItemType in modularItemsByType) bits.push(8);
             if (["LongGuns", "Pistols", "Melee", "SpaceGuns", "OperatorAmps"].includes(category)) bits.push(32);
             if (category == "SpaceGuns") bits.push(4, 64);
             if (
@@ -4640,12 +4061,7 @@ async function populateDetailedViewRoute() {
                 label.classList = "form-check-label";
                 label.htmlFor = input.id;
                 let locString = `code_feature_${bit}`;
-                if (
-                    !["Suits", "SpaceSuits", "Hoverboards", "MechSuits", "Sentinels", "MoaPets", "KubrowPets"].includes(
-                        category
-                    ) &&
-                    bit === 1
-                ) {
+                if (isWeapon && bit === 1) {
                     locString = `code_feature_${bit}_alt`;
                 }
                 label.innerHTML = loc(locString);
@@ -4680,27 +4096,14 @@ async function populateDetailedViewRoute() {
 
             document.getElementById("crystals-list").innerHTML = "";
             Object.entries(uniqueUpgrades).forEach(([upgradeType, count]) => {
-                const tr = document.createElement("tr");
+                const { tr, buttonsTd } = createListRow(
+                    count + "x " + (archonCrystalUpgrades[upgradeType] ?? upgradeType)
+                );
                 {
-                    const td = document.createElement("td");
-                    td.textContent = count + "x " + (archonCrystalUpgrades[upgradeType] ?? upgradeType);
-                    tr.appendChild(td);
-                }
-                {
-                    const td = document.createElement("td");
-                    td.classList = "text-end text-nowrap";
-                    {
-                        const a = document.createElement("a");
-                        a.href = "#";
-                        a.onclick = function (event) {
-                            event.preventDefault();
-                            doPopArchonCrystalUpgrade(upgradeType);
-                        };
-                        a.title = loc("code_remove");
-                        a.innerHTML = icons.trash;
-                        td.appendChild(a);
-                    }
-                    tr.appendChild(td);
+                    const a = createIconButton(icons.trash, "code_remove", () =>
+                        doPopArchonCrystalUpgrade(upgradeType)
+                    );
+                    buttonsTd.appendChild(a);
                 }
                 document.getElementById("crystals-list").appendChild(tr);
             });
@@ -4923,7 +4326,7 @@ async function populateDetailedViewRoute() {
         if (cards.includes("modularParts-card")) {
             const form = document.getElementById("modularParts-form");
             form.innerHTML = "";
-            const requiredParts = getRequiredParts(category, item.ItemType);
+            const requiredParts = modularItemsByType[item.ItemType].parts;
 
             requiredParts.forEach(modularPart => {
                 const input = document.createElement("input");
@@ -5090,9 +4493,9 @@ single.getRoute("#guild-route").on("beforeload", function () {
                     }
                 }
 
-                const guildCheats = document.querySelectorAll("#guild-cheats input[id]");
-                for (const elm of guildCheats) {
-                    elm.checked = !!guildData[elm.id];
+                for (const key of cheatStores.guild.keys) {
+                    showConfigValue(key, guildData[key]);
+                    const elm = document.getElementById(key);
                     if (!userGuildMember || userGuildMember.Rank > 1) {
                         elm.disabled = true;
                     } else {
@@ -5105,32 +4508,23 @@ single.getRoute("#guild-route").on("beforeload", function () {
                 document.getElementById("TechProjects-list").innerHTML = "";
                 guildData.TechProjects ??= [];
                 guildData.TechProjects.forEach(item => {
-                    const tr = document.createElement("tr");
-                    tr.setAttribute("data-item-type", item.ItemType);
+                    const { tr, nameTd, buttonsTd } = createListRow(
+                        itemMap[item.ItemType]?.name ?? item.ItemType,
+                        item.ItemType
+                    );
                     {
-                        const td = document.createElement("td");
-                        td.textContent = itemMap[item.ItemType]?.name ?? item.ItemType;
                         if (new Date(item.CompletionDate) < new Date()) {
-                            td.textContent += " | " + loc("code_completed");
+                            nameTd.textContent += " | " + loc("code_completed");
                         } else if (item.State == 1) {
-                            td.textContent += " | " + loc("code_funded");
+                            nameTd.textContent += " | " + loc("code_funded");
                         }
-                        tr.appendChild(td);
                     }
                     {
-                        const td = document.createElement("td");
-                        td.classList = "text-end text-nowrap";
-
                         if (userGuildPermissions && userGuildPermissions & 128 && item.State != 1) {
-                            const a = document.createElement("a");
-                            a.href = "#";
-                            a.onclick = function (event) {
-                                event.preventDefault();
+                            const a = createIconButton(icons.arrowUp, "code_fund", () => {
                                 debounce(fundGuildTechProject, item.ItemType);
-                            };
-                            a.title = loc("code_fund");
-                            a.innerHTML = icons.arrowUp;
-                            td.appendChild(a);
+                            });
+                            buttonsTd.appendChild(a);
                         }
 
                         if (
@@ -5139,30 +4533,18 @@ single.getRoute("#guild-route").on("beforeload", function () {
                             item.State == 1 &&
                             new Date(item.CompletionDate) > new Date()
                         ) {
-                            const a = document.createElement("a");
-                            a.href = "#";
-                            a.onclick = function (event) {
-                                event.preventDefault();
+                            const a = createIconButton(icons.forward, "code_complete", () => {
                                 debounce(completeGuildTechProject, item.ItemType);
-                            };
-                            a.title = loc("code_complete");
-                            a.innerHTML = icons.forward;
-                            td.appendChild(a);
+                            });
+                            buttonsTd.appendChild(a);
                         }
 
                         if (userGuildMember && userGuildMember.Rank <= 1) {
-                            const a = document.createElement("a");
-                            a.href = "#";
-                            a.onclick = function (event) {
-                                event.preventDefault();
+                            const a = createIconButton(icons.trash, "code_remove", () => {
                                 debounce(removeGuildTechProject, item.ItemType);
-                            };
-                            a.title = loc("code_remove");
-                            a.innerHTML = icons.trash;
-                            td.appendChild(a);
+                            });
+                            buttonsTd.appendChild(a);
                         }
-
-                        tr.appendChild(td);
                     }
 
                     document.getElementById("TechProjects-list").appendChild(tr);
@@ -5171,35 +4553,26 @@ single.getRoute("#guild-route").on("beforeload", function () {
                 ["VaultDecoRecipes", "VaultMiscItems", "VaultShipDecorations"].forEach(vaultKey => {
                     document.getElementById(vaultKey + "-list").innerHTML = "";
                     (guildData[vaultKey] ??= []).forEach(item => {
-                        const tr = document.createElement("tr");
-                        tr.setAttribute("data-item-type", item.ItemType);
+                        const { tr, nameTd, buttonsTd } = createListRow(
+                            itemMap[item.ItemType]?.name ?? item.ItemType,
+                            item.ItemType
+                        );
                         {
-                            const td = document.createElement("td");
-                            td.textContent = itemMap[item.ItemType]?.name ?? item.ItemType;
                             if (item.ItemCount > 1) {
-                                td.innerHTML += iconStat("code_count", "🗍", parseInt(item.ItemCount));
+                                nameTd.innerHTML += iconStat("code_count", "🗍", parseInt(item.ItemCount));
                             }
-                            tr.appendChild(td);
                         }
                         {
-                            const td = document.createElement("td");
-                            td.classList = "text-end text-nowrap";
                             const canRemove =
                                 vaultKey === "VaultDecoRecipes"
                                     ? userGuildMember && userGuildMember.Rank <= 1
                                     : userGuildPermissions && userGuildPermissions & 64;
                             if (canRemove) {
-                                const a = document.createElement("a");
-                                a.href = "#";
-                                a.title = loc("code_remove");
-                                a.onclick = e => {
-                                    e.preventDefault();
+                                const a = createIconButton(icons.trash, "code_remove", () => {
                                     removeVaultItem(vaultKey, item.ItemType, item.ItemCount * -1);
-                                };
-                                a.innerHTML = icons.trash;
-                                td.appendChild(a);
+                                });
+                                buttonsTd.appendChild(a);
                             }
-                            tr.appendChild(td);
                         }
 
                         document.getElementById(vaultKey + "-list").appendChild(tr);
@@ -5208,36 +4581,27 @@ single.getRoute("#guild-route").on("beforeload", function () {
 
                 document.getElementById("Members-list").innerHTML = "";
                 guildData.Members.forEach(member => {
-                    const tr = document.createElement("tr");
+                    const { tr, nameTd, buttonsTd } = createListRow(member.DisplayName);
                     {
-                        const td = document.createElement("td");
                         const memberRank = guildData.Ranks[member.Rank];
-                        td.textContent = member.DisplayName;
-                        td.textContent += " | " + itemMap[memberRank.Name]?.name ?? memberRank.Name;
+                        nameTd.textContent += " | " + itemMap[memberRank.Name]?.name ?? memberRank.Name;
                         if (member.Status != 0) {
-                            td.textContent += " | " + loc("guildView_pending");
+                            nameTd.textContent += " | " + loc("guildView_pending");
                         }
-                        tr.appendChild(td);
                     }
                     {
-                        const td = document.createElement("td");
-                        td.classList = "text-end text-nowrap";
-
                         if (
                             userGuildMember &&
                             member.Rank > userGuildMember.Rank &&
                             userGuildPermissions &&
                             userGuildPermissions & 8
                         ) {
-                            const a = document.createElement("a");
-                            a.href = "#";
-                            a.onclick = function (event) {
-                                event.preventDefault();
-                                changeGuildRank(guildId, member._id.$oid, member.Rank - 1);
-                            };
-                            a.title = itemMap["/Lotus/Language/Menu/SocialOverlay_Promote"].name;
-                            a.innerHTML = icons.angleUp;
-                            td.appendChild(a);
+                            const a = createIconButton(
+                                icons.angleUp,
+                                itemMap["/Lotus/Language/Menu/SocialOverlay_Promote"].name,
+                                () => changeGuildRank(guildId, member._id.$oid, member.Rank - 1)
+                            );
+                            buttonsTd.appendChild(a);
                         }
                         if (
                             userGuildMember &&
@@ -5246,15 +4610,12 @@ single.getRoute("#guild-route").on("beforeload", function () {
                             userGuildPermissions &&
                             userGuildPermissions & 8
                         ) {
-                            const a = document.createElement("a");
-                            a.href = "#";
-                            a.onclick = function (event) {
-                                event.preventDefault();
-                                changeGuildRank(guildId, member._id.$oid, member.Rank + 1);
-                            };
-                            a.title = itemMap["/Lotus/Language/Menu/SocialOverlay_Demote"].name;
-                            a.innerHTML = icons.angleDown;
-                            td.appendChild(a);
+                            const a = createIconButton(
+                                icons.angleDown,
+                                itemMap["/Lotus/Language/Menu/SocialOverlay_Demote"].name,
+                                () => changeGuildRank(guildId, member._id.$oid, member.Rank + 1)
+                            );
+                            buttonsTd.appendChild(a);
                         }
 
                         if (
@@ -5264,18 +4625,11 @@ single.getRoute("#guild-route").on("beforeload", function () {
                                 userGuildPermissions & 4) ||
                             (userGuildMember && userGuildMember.Rank != 0 && userGuildMember._id == member._id)
                         ) {
-                            const a = document.createElement("a");
-                            a.href = "#";
-                            a.onclick = function (event) {
-                                event.preventDefault();
-                                kickFromGuild(member._id.$oid);
-                            };
-                            a.title = loc("code_remove");
-                            a.innerHTML = icons.trash;
-                            td.appendChild(a);
+                            const a = createIconButton(icons.trash, "code_remove", () =>
+                                kickFromGuild(member._id.$oid)
+                            );
+                            buttonsTd.appendChild(a);
                         }
-
-                        tr.appendChild(td);
                     }
 
                     document.getElementById("Members-list").appendChild(tr);
@@ -5293,38 +4647,25 @@ single.getRoute("#guild-route").on("beforeload", function () {
                         }
                         document.getElementById("Alliance-list").innerHTML = "";
                         allianceData.Clans.forEach(clan => {
-                            const tr = document.createElement("tr");
+                            const { tr, nameTd, buttonsTd } = createListRow(clan.Name);
                             {
-                                const td = document.createElement("td");
-                                td.textContent = clan.Name;
                                 if (clan.Pending) {
-                                    td.textContent +=
+                                    nameTd.textContent +=
                                         " | " +
                                         normalizeText(itemMap["/Lotus/Language/Menu/SocialOverlay_PendingLabel"].name);
                                 }
-                                tr.appendChild(td);
                             }
                             {
-                                const td = document.createElement("td");
-                                td.classList = "text-end text-nowrap";
-
                                 if (
                                     !(clan.Permissions & 1) &&
                                     userAlliancePermisssions &&
                                     userAlliancePermisssions & 1
                                 ) {
-                                    const a = document.createElement("a");
-                                    a.href = "#";
-                                    a.onclick = function (event) {
-                                        event.preventDefault();
+                                    const a = createIconButton(icons.trash, "code_remove", () => {
                                         kickFromAlliance(clan._id.$oid);
-                                    };
-                                    a.title = loc("code_remove");
-                                    a.innerHTML = icons.trash;
-                                    td.appendChild(a);
+                                    });
+                                    buttonsTd.appendChild(a);
                                 }
-
-                                tr.appendChild(td);
                             }
 
                             document.getElementById("Alliance-list").appendChild(tr);
@@ -5343,29 +4684,25 @@ function doPushArchonCrystalUpgrade() {
         $("[list='datalist-archonCrystalUpgrades']").addClass("is-invalid").focus();
         return;
     }
-    revalidateAuthz().then(() => {
-        $.get(
-            `/custom/pushArchonCrystalUpgrade?${window.authz}&oid=${urlParams.get("itemId")}&type=${uniqueName}&count=${$("#archon-crystal-add-count").val()}`
-        ).done(function (updatedSuit) {
-            $("[list='datalist-archonCrystalUpgrades']").val("");
+    apiGet("/custom/pushArchonCrystalUpgrade", {
+        oid: urlParams.get("itemId"),
+        type: uniqueName,
+        count: $("#archon-crystal-add-count").val()
+    }).done(function (updatedSuit) {
+        $("[list='datalist-archonCrystalUpgrades']").val("");
 
-            const index = inventory_data.Suits.findIndex(x => x.ItemId.$oid == urlParams.get("itemId"));
-            inventory_data.Suits[index] = updatedSuit;
-            populateDetailedViewRoute();
-        });
+        const index = inventory_data.Suits.findIndex(x => x.ItemId.$oid == urlParams.get("itemId"));
+        inventory_data.Suits[index] = updatedSuit;
+        populateDetailedViewRoute();
     });
 }
 
 function doPopArchonCrystalUpgrade(type) {
     const urlParams = new URLSearchParams(window.location.search);
-    revalidateAuthz().then(() => {
-        $.get(
-            "/custom/popArchonCrystalUpgrade?" + window.authz + "&oid=" + urlParams.get("itemId") + "&type=" + type
-        ).done(function (updatedSuit) {
-            const index = inventory_data.Suits.findIndex(x => x.ItemId.$oid == urlParams.get("itemId"));
-            inventory_data.Suits[index] = updatedSuit;
-            populateDetailedViewRoute();
-        });
+    apiGet("/custom/popArchonCrystalUpgrade", { oid: urlParams.get("itemId"), type }).done(function (updatedSuit) {
+        const index = inventory_data.Suits.findIndex(x => x.ItemId.$oid == urlParams.get("itemId"));
+        inventory_data.Suits[index] = updatedSuit;
+        populateDetailedViewRoute();
     });
 }
 
@@ -5396,42 +4733,31 @@ function doImport() {
 function doExport() {
     revalidateAuthz().then(() => {
         // Keep response as text - parsing would lose BigInt precision
-        $.get({ url: "/custom/export?" + window.authz, dataType: "text" })
-            .then(function (data) {
-                const blob = new Blob([data], { type: "application/json" });
-                const url = URL.createObjectURL(blob);
-                const link = document.createElement("a");
+        $.get({ url: "/custom/export?" + window.authz, dataType: "text" }).then(function (data) {
+            const blob = new Blob([data], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
 
-                link.href = url;
-                link.download = `sns-export-${window.accountId}.json`;
-                link.click();
+            link.href = url;
+            link.download = `sns-export-${window.accountId}.json`;
+            link.click();
 
-                URL.revokeObjectURL(url);
-            })
-            .catch(function (e) {
-                toast(e.responseText, "danger");
-                console.error(e);
-            });
+            URL.revokeObjectURL(url);
+        });
     });
 }
 
 function doChangeSupportedSyndicate(uniqueName) {
-    revalidateAuthz().then(() => {
-        $.post({
-            url: "/custom/setSupportedSyndicate?" + window.authz,
-            contentType: "application/json",
-            data: JSON.stringify({ Tag: uniqueName })
-        }).done(function () {
-            if (inventory_data) {
-                inventory_data.SupportedSyndicate = uniqueName;
-            }
-            if (syndicatesContext) {
-                const previous = syndicatesContext.supportedSyndicate;
-                syndicatesContext.supportedSyndicate = uniqueName;
-                refreshSyndicateCard(previous);
-                refreshSyndicateCard(uniqueName);
-            }
-        });
+    apiPost("/custom/setSupportedSyndicate", { Tag: uniqueName }).done(function () {
+        if (inventory_data) {
+            inventory_data.SupportedSyndicate = uniqueName;
+        }
+        if (syndicatesContext) {
+            const previous = syndicatesContext.supportedSyndicate;
+            syndicatesContext.supportedSyndicate = uniqueName;
+            refreshSyndicateCard(previous);
+            refreshSyndicateCard(uniqueName);
+        }
     });
 }
 
@@ -5441,38 +4767,25 @@ function doAddCurrency(currency) {
         $(`#${currency}-delta`).addClass("is-invalid").focus();
         return;
     }
-    revalidateAuthz().then(() => {
-        $.post({
-            url: "/custom/addCurrency?" + window.authz + "&guildId=" + window.guildId,
-            contentType: "application/json",
-            data: JSON.stringify({
-                currency,
-                delta
-            })
-        }).then(function (newValue) {
-            if (currency.startsWith("Vault")) {
-                document.getElementById(currency + "-owned").textContent = loc("guildView_currency_owned").replaceAll(
-                    "|COUNT|",
-                    (newValue ?? 0).toLocaleString()
-                );
-            } else {
-                inventory_data[currency] = newValue;
-                document.getElementById(currency + "-owned").textContent = loc("currency_owned").replaceAll(
-                    "|COUNT|",
-                    (newValue ?? 0).toLocaleString()
-                );
-            }
-        });
+    apiPost("/custom/addCurrency", { currency, delta }, { guildId: window.guildId }).then(function (newValue) {
+        if (currency.startsWith("Vault")) {
+            document.getElementById(currency + "-owned").textContent = loc("guildView_currency_owned").replaceAll(
+                "|COUNT|",
+                (newValue ?? 0).toLocaleString()
+            );
+        } else {
+            inventory_data[currency] = newValue;
+            document.getElementById(currency + "-owned").textContent = loc("currency_owned").replaceAll(
+                "|COUNT|",
+                (newValue ?? 0).toLocaleString()
+            );
+        }
     });
 }
 
 async function doQuestUpdate(operation, itemType) {
-    await revalidateAuthz();
     await new Promise(resolve => {
-        $.post({
-            url: "/custom/manageQuests?" + window.authz + "&operation=" + operation + "&itemType=" + itemType,
-            contentType: "application/json"
-        })
+        apiPost("/custom/manageQuests", undefined, { operation, itemType })
             .then(function (didAnything) {
                 if (didAnything) {
                     updateInventory();
@@ -5487,12 +4800,8 @@ async function doQuestUpdate(operation, itemType) {
 }
 
 async function doBulkQuestUpdate(operation) {
-    await revalidateAuthz();
     await new Promise(resolve => {
-        $.post({
-            url: "/custom/manageQuests?" + window.authz + "&operation=" + operation,
-            contentType: "application/json"
-        })
+        apiPost("/custom/manageQuests", undefined, { operation })
             .then(function (didAnything) {
                 if (didAnything) {
                     updateInventory();
@@ -5523,79 +4832,35 @@ function toast(text, type = "primary") {
     new bootstrap.Toast(document.querySelector(".toast-container").appendChild(toast)).show();
 }
 
+function toastServerError(text) {
+    if (text?.startsWith("code_")) {
+        text = loc(text);
+    } else if (!text || /^[-\d"{[<]/.test(text)) {
+        text = loc("code_requestFailed"); // empty, a number, JSON or HTML
+    }
+    toast(text, "danger");
+}
+
+$(document).ajaxError((_event, res) => {
+    if (res.status >= 400) {
+        toastServerError(res.responseText);
+    }
+});
+
 function handleModularSelection(category) {
     const itemType = getKey(document.getElementById("acquire-type-" + category));
 
-    if (webUiModularWeapons.includes(itemType)) {
+    if (itemsNeedingParts.has(itemType)) {
         doAcquireModularEquipment(category, itemType);
     } else {
         doAcquireEquipment(category);
     }
 }
-{
-    const supportedModularInventoryCategory = ["OperatorAmps", "Melee", "LongGuns", "Pistols", "MoaPets", "KubrowPets"];
-    supportedModularInventoryCategory.forEach(inventoryCategory => {
-        document.getElementById("acquire-type-" + inventoryCategory).addEventListener("input", function () {
-            const modularFields = document.getElementById("modular-" + inventoryCategory);
-            const modularFieldsMoa = document.getElementById("modular-MoaPets-Moa");
-            const modularFieldsZanuka = document.getElementById("modular-MoaPets-Zanuka");
-            const modularFieldsCatbrow = document.getElementById("modular-KubrowPets-Catbrow");
-            const modularFieldsKubrow = document.getElementById("modular-KubrowPets-Kubrow");
-            const key = getKey(this);
-
-            if (webUiModularWeapons.includes(key)) {
-                if (inventoryCategory === "MoaPets") {
-                    if (key === "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetPowerSuit") {
-                        modularFieldsMoa.classList.add("d-none");
-                        modularFieldsZanuka.classList.remove("d-none");
-                    } else if (key === "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetPowerSuit") {
-                        modularFieldsMoa.classList.remove("d-none");
-                        modularFieldsZanuka.classList.add("d-none");
-                    }
-                } else if (inventoryCategory === "KubrowPets") {
-                    if (key.endsWith("InfestedCatbrowPetPowerSuit")) {
-                        modularFieldsCatbrow.classList.remove("d-none");
-                        modularFieldsKubrow.classList.add("d-none");
-                    } else if (key.endsWith("PredatorKubrowPetPowerSuit")) {
-                        modularFieldsCatbrow.classList.add("d-none");
-                        modularFieldsKubrow.classList.remove("d-none");
-                    } else {
-                        modularFieldsCatbrow.classList.add("d-none");
-                        modularFieldsKubrow.classList.add("d-none");
-                    }
-                } else {
-                    modularFields.classList.remove("d-none");
-                }
-            } else {
-                if (inventoryCategory === "MoaPets") {
-                    modularFieldsMoa.classList.add("d-none");
-                    modularFieldsZanuka.classList.add("d-none");
-                } else if (inventoryCategory === "KubrowPets") {
-                    modularFieldsCatbrow.classList.add("d-none");
-                    modularFieldsKubrow.classList.add("d-none");
-                } else {
-                    modularFields.classList.add("d-none");
-                }
-            }
-        });
-    });
-}
 
 function setBooster(ItemType, ExpiryDate) {
-    revalidateAuthz().then(() => {
-        $.post({
-            url: "/custom/setBooster?" + window.authz,
-            contentType: "application/json",
-            data: JSON.stringify([
-                {
-                    ItemType,
-                    ExpiryDate
-                }
-            ])
-        }).done(function (newBoosters) {
-            inventory_data.Boosters = newBoosters;
-            populateInventoryRoute();
-        });
+    apiPost("/custom/setBooster", [{ ItemType, ExpiryDate }]).done(function (newBoosters) {
+        inventory_data.Boosters = newBoosters;
+        single.loadRoute(single.getCurrentPath());
     });
 }
 
@@ -5658,19 +4923,18 @@ async function debounce(func, ...args) {
     const callid = JSON.stringify({ func: func.name, args });
     if (!calls_in_flight.has(callid)) {
         calls_in_flight.add(callid);
-        await func(...args);
-        calls_in_flight.delete(callid);
+        try {
+            await func(...args);
+        } finally {
+            calls_in_flight.delete(callid);
+        }
     } else {
         console.log("debouncing", callid);
     }
 }
 
-async function doCustomRequest(endpoint, { success, nothing = "code_nothingToDo", query = "", method = "GET" } = {}) {
-    await revalidateAuthz();
-    const res = await fetch(endpoint + "?" + window.authz + query, { method });
-    const count = res.headers.get("Content-Type")?.startsWith("application/json")
-        ? (await res.json()).count
-        : undefined;
+async function doCustomRequest(endpoint, { success, nothing = "code_nothingToDo", query, method = "GET" } = {}) {
+    const count = (await sendRequest(endpoint, query, { method }))?.count;
     toast(count === 0 ? loc(nothing) : replacePluralForms(loc(success ?? getUnlockSuccLoc()), { COUNT: count }));
 }
 
@@ -5761,27 +5025,21 @@ function handleValenceBonusChange(event) {
     const action = event.submitter.value;
     const Tag = document.getElementById("valenceBonus-innateDamage").value;
     const Value = toUpgradeFingerprintValue(document.getElementById("valenceBonus-procent").value / 100, 0.25);
-    revalidateAuthz().then(() => {
-        $.post({
-            url: "/custom/updateFingerprint?" + window.authz,
-            contentType: "application/json",
-            data: JSON.stringify({
-                category: urlParams.get("productCategory"),
-                oid: urlParams.get("itemId"),
-                action,
-                upgradeType: "/Lotus/Weapons/Grineer/KuvaLich/Upgrades/InnateDamageRandomMod",
-                upgradeFingerprint: {
-                    buffs: [
-                        {
-                            Tag,
-                            Value
-                        }
-                    ]
+    apiPost("/custom/updateFingerprint", {
+        category: urlParams.get("productCategory"),
+        oid: urlParams.get("itemId"),
+        action,
+        upgradeType: "/Lotus/Weapons/Grineer/KuvaLich/Upgrades/InnateDamageRandomMod",
+        upgradeFingerprint: {
+            buffs: [
+                {
+                    Tag,
+                    Value
                 }
-            })
-        }).done(function () {
-            inventory_data = undefined; // UI is up-to-date now, but subsequent updates will need to grab new data
-        });
+            ]
+        }
+    }).done(function () {
+        inventory_data = undefined; // UI is up-to-date now, but subsequent updates will need to grab new data
     });
 }
 
@@ -5820,7 +5078,7 @@ function getDetailedViewCards(category, item, itemMap) {
     if (category == "Upgrades" && itemMap[item.ItemType]?.riven) {
         cards.push("rivenEdit-card");
     }
-    if (modularWeapons.includes(item.ItemType)) {
+    if (item.ItemType in modularItemsByType) {
         cards.push("modularParts-card");
     }
     if (category == "KubrowPets" && item.Details?.Integrity !== undefined) {
@@ -5844,24 +5102,18 @@ function handleLegacyArcaneChange(event) {
     const urlParams = new URLSearchParams(window.location.search);
     const action = event.submitter.value;
     const remove = action == "remove";
-    revalidateAuthz().then(() => {
-        $.post({
-            url: "/custom/updateFingerprint?" + window.authz,
-            contentType: "application/json",
-            data: JSON.stringify({
-                category: urlParams.get("productCategory"),
-                oid: urlParams.get("itemId"),
-                action,
-                upgradeType: document.getElementById("legacyArcane-type").value,
-                upgradeFingerprint: { lvl: Number(document.getElementById("legacyArcane-rank").value) }
-            })
-        }).done(function () {
-            inventory_data = undefined; // UI is up-to-date now, but subsequent updates will need to grab new data
-            if (remove) {
-                document.getElementById("legacyArcane-rank").value = "0";
-                document.getElementById("legacyArcane-type").value = "";
-            }
-        });
+    apiPost("/custom/updateFingerprint", {
+        category: urlParams.get("productCategory"),
+        oid: urlParams.get("itemId"),
+        action,
+        upgradeType: document.getElementById("legacyArcane-type").value,
+        upgradeFingerprint: { lvl: Number(document.getElementById("legacyArcane-rank").value) }
+    }).done(function () {
+        inventory_data = undefined; // UI is up-to-date now, but subsequent updates will need to grab new data
+        if (remove) {
+            document.getElementById("legacyArcane-rank").value = "0";
+            document.getElementById("legacyArcane-type").value = "";
+        }
     });
 }
 
@@ -5887,19 +5139,13 @@ function handleModularPartsChange(event) {
     });
 
     if (inputs.length == modularParts.length) {
-        revalidateAuthz().then(() => {
-            $.post({
-                url: "/custom/changeModularParts?" + window.authz,
-                contentType: "application/json",
-                data: JSON.stringify({
-                    category: urlParams.get("productCategory"),
-                    oid: urlParams.get("itemId"),
-                    modularParts
-                })
-            }).then(function () {
-                toast(loc("code_succChange"));
-                inventory_data = undefined; // UI is up-to-date now, but subsequent updates will need to grab new data
-            });
+        apiPost("/custom/changeModularParts", {
+            category: urlParams.get("productCategory"),
+            oid: urlParams.get("itemId"),
+            modularParts
+        }).then(function () {
+            toast(loc("code_succChange"));
+            inventory_data = undefined; // UI is up-to-date now, but subsequent updates will need to grab new data
         });
     }
 }
@@ -5924,11 +5170,7 @@ function submitInvigoration(event) {
 
 function setInvigoration(data) {
     const oid = new URLSearchParams(window.location.search).get("itemId");
-    $.post({
-        url: "/custom/setInvigoration?" + window.authz,
-        contentType: "application/json",
-        data: JSON.stringify({ oid, ...data })
-    }).done(function (updatedSuit) {
+    apiPost("/custom/setInvigoration", { oid, ...data }).done(function (updatedSuit) {
         const index = inventory_data.Suits.findIndex(x => x.ItemId.$oid == oid);
         inventory_data.Suits[index] = updatedSuit;
         populateDetailedViewRoute();
@@ -5945,11 +5187,7 @@ function submitUmbraEchoes(event) {
 
 function setUmbraEchoes(data) {
     const oid = new URLSearchParams(window.location.search).get("itemId");
-    $.post({
-        url: "/custom/setUmbraEchoes?" + window.authz,
-        contentType: "application/json",
-        data: JSON.stringify({ oid, ...data })
-    }).done(function (updatedSuit) {
+    apiPost("/custom/setUmbraEchoes", { oid, ...data }).done(function (updatedSuit) {
         const index = inventory_data.Suits.findIndex(x => x.ItemId.$oid == oid);
         inventory_data.Suits[index] = updatedSuit;
         populateDetailedViewRoute();
@@ -5962,47 +5200,31 @@ function submitShipCustomization(event) {
     const skin = document.getElementById("shipCustomization-skin").value;
     const sumdali = document.getElementById("shipCustomization-sumdali").value;
     const airSupportPower = document.getElementById("shipCustomization-airSupportPower").value;
-    revalidateAuthz().then(() => {
-        $.post({
-            url: "/custom/setShipCustomization?" + window.authz,
-            contentType: "application/json",
-            data: JSON.stringify({ oid, skin, sumdali, airSupportPower })
-        }).done(function () {
-            inventory_data = undefined; // UI is up-to-date now, but subsequent updates will need to grab new data
-        });
+    apiPost("/custom/setShipCustomization", { oid, skin, sumdali, airSupportPower }).done(function () {
+        inventory_data = undefined; // UI is up-to-date now, but subsequent updates will need to grab new data
     });
 }
 
 function removeShip(oid) {
-    revalidateAuthz().then(() => {
-        $.get("/custom/removeItems?" + window.authz + "&category=Ships&oid=" + oid).always(() => updateInventory());
-    });
+    apiGet("/custom/removeItems", { category: "Ships", oid }).always(() => updateInventory());
 }
 
 function setActiveShip(oid) {
-    revalidateAuthz().then(() => {
-        $.get("/api/setActiveShip.php?" + window.authz + "&shipId=" + oid).done(() => updateInventory());
-    });
+    apiGet("/api/setActiveShip.php", { shipId: oid }).done(() => updateInventory());
 }
 
 function submitPetStats(event) {
     event.preventDefault();
     const oid = new URLSearchParams(window.location.search).get("itemId");
-    revalidateAuthz().then(() => {
-        $.post({
-            url: "/custom/setPetStats?" + window.authz,
-            contentType: "application/json",
-            data: JSON.stringify({
-                oid,
-                Integrity: Number(document.getElementById("petStats-integrity").value) / 10,
-                Loyalty: Number(document.getElementById("petStats-loyalty").value) / 10,
-                InteractionBonusCap: Number(document.getElementById("petStats-interactions").value)
-            })
-        }).done(function (updatedPet) {
-            const index = inventory_data.KubrowPets.findIndex(x => x.ItemId.$oid == oid);
-            inventory_data.KubrowPets[index] = updatedPet;
-            populateDetailedViewRoute();
-        });
+    apiPost("/custom/setPetStats", {
+        oid,
+        Integrity: Number(document.getElementById("petStats-integrity").value) / 10,
+        Loyalty: Number(document.getElementById("petStats-loyalty").value) / 10,
+        InteractionBonusCap: Number(document.getElementById("petStats-interactions").value)
+    }).done(function (updatedPet) {
+        const index = inventory_data.KubrowPets.findIndex(x => x.ItemId.$oid == oid);
+        inventory_data.KubrowPets[index] = updatedPet;
+        populateDetailedViewRoute();
     });
 }
 
@@ -6025,45 +5247,37 @@ function handleAbilityOverride(event, configIndex) {
     const category = urlParams.get("productCategory");
     const oid = urlParams.get("itemId");
     const Index = input.value - 1;
-    revalidateAuthz().then(() => {
-        $.post({
-            url: "/custom/abilityOverride?" + window.authz,
-            contentType: "application/json",
-            data: JSON.stringify({
-                category,
-                oid,
-                configIndex,
-                action,
-                AbilityOverride: {
-                    Ability,
-                    Index
-                }
-            })
-        }).done(function (updatedItem) {
-            const index = inventory_data[category].findIndex(x => x.ItemId.$oid == oid);
-            inventory_data[category][index] = updatedItem;
-            if (action != "set") {
-                populateDetailedViewRoute();
-            }
+    apiPost("/custom/abilityOverride", {
+        category,
+        oid,
+        configIndex,
+        action,
+        AbilityOverride: {
+            Ability,
+            Index
+        }
+    }).done(function (updatedItem) {
+        const index = inventory_data[category].findIndex(x => x.ItemId.$oid == oid);
+        inventory_data[category][index] = updatedItem;
+        if (action != "set") {
+            populateDetailedViewRoute();
+        }
 
-            toast(loc("code_succChange"));
-        });
+        toast(loc("code_succChange"));
     });
 }
 
 function removeItems(category) {
-    revalidateAuthz().then(() => {
-        const count = document.getElementById(category + "-list").getElementsByTagName("tr").length;
-        let message = replacePluralForms(loc("code_bulkRemoveConfirm"), {
-            COUNT: count
-        });
-        if (category === "Suits") message += "\n" + loc("code_bulkRemoveNote");
-        if (count != 0 && window.confirm(message)) {
-            $.get("/custom/removeItems?" + window.authz + "&category=" + category).done(function () {
-                updateInventory();
-            });
-        }
+    const count = document.getElementById(category + "-list").getElementsByTagName("tr").length;
+    let message = replacePluralForms(loc("code_bulkRemoveConfirm"), {
+        COUNT: count
     });
+    if (category === "Suits") message += "\n" + loc("code_bulkRemoveNote");
+    if (count != 0 && window.confirm(message)) {
+        apiGet("/custom/removeItems", { category }).done(function () {
+            updateInventory();
+        });
+    }
 }
 
 single.getRoute("/webui/users").on("beforeload", function () {
@@ -6073,7 +5287,7 @@ single.getRoute("/webui/users").on("beforeload", function () {
             $(".admin-show").addClass("d-none");
             return;
         }
-        $.get("/custom/getRegisteredLosers?" + window.authz)
+        $.get({ url: "/custom/getRegisteredLosers?" + window.authz, global: false })
             .done(users => {
                 window.is_admin = true;
                 $(".admin-hide").addClass("d-none");
@@ -6135,7 +5349,6 @@ single.getRoute("/webui/users").on("beforeload", function () {
 });
 
 async function doAdminBroadcastInbox() {
-    await revalidateAuthz();
     const sender = document.getElementById("admin-message-sender").value.trim();
     const subject = document.getElementById("admin-message-subject").value.trim();
     const body = document.getElementById("admin-message-body").value.trim();
@@ -6177,7 +5390,7 @@ async function doAdminBroadcastInbox() {
 
     submitButton.disabled = true;
     try {
-        const users = await $.get("/custom/getRegisteredLosers?" + window.authz);
+        const users = await apiGet("/custom/getRegisteredLosers");
         document.getElementById("admin-message-target").oninput();
         const targets = document
             .getElementById("admin-message-target")
@@ -6223,12 +5436,7 @@ async function doAdminBroadcastInbox() {
             messages[0].countedAtt = countedAttachments;
         }
 
-        await $.ajax({
-            url: "/custom/createMessage?" + window.authz,
-            method: "POST",
-            contentType: "application/json",
-            data: JSON.stringify({ targetIds, messages })
-        });
+        await apiPost("/custom/createMessage", { targetIds, messages });
 
         toast(
             replacePluralForms(loc("admin_sendToAllSuccess"), {
@@ -6236,7 +5444,10 @@ async function doAdminBroadcastInbox() {
             })
         );
     } catch (error) {
-        alert(error);
+        // Failed requests are already reported by ajaxError
+        if (error instanceof Error) {
+            alert(error);
+        }
     } finally {
         submitButton.disabled = false;
     }

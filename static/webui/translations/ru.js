@@ -33,7 +33,7 @@ dict = {
     code_rename: `Переименовать`,
     code_renamePrompt: `Введите новое имя:`,
     code_remove: `Удалить`,
-    code_dbListRejected: `Сервер отклонил это изменение.`,
+    code_requestFailed: `Сервер не смог выполнить этот запрос.`,
     code_featuredDojoIconTaken: `Эта иконка уже есть у другого клана, её может использовать только один клан.`,
     code_featuredDojoLimit: `На звёздной карте больше нет места для избранных кланов.`,
     code_addItemsConfirm: `Вы уверены, что хотите добавить |COUNT| {COUNT:plural:предмет|предмета|предметов|предмета} на ваш аккаунт?`,

@@ -40,16 +40,18 @@ export interface IGuildClient {
     GoalProgress?: IGoalProgressClient[];
 }
 // Fields specific to SNS
-export interface IGuildCheats {
-    noDojoRoomBuildStage?: boolean;
-    fastDojoRoomDestruction?: boolean;
-    noDojoDecoBuildStage?: boolean;
-    noDojoResearchCosts?: boolean;
-    noDojoResearchTime?: boolean;
-    noSolarRailCosts?: boolean;
-    noSolarRailTime?: boolean;
-    fastClanAscension?: boolean;
-}
+export const guildCheatBooleans = [
+    "noDojoRoomBuildStage",
+    "fastDojoRoomDestruction",
+    "noDojoDecoBuildStage",
+    "noDojoResearchCosts",
+    "noDojoResearchTime",
+    "noSolarRailCosts",
+    "noSolarRailTime",
+    "fastClanAscension"
+] as const;
+
+export type IGuildCheats = Partial<Record<(typeof guildCheatBooleans)[number], boolean>>;
 
 export interface IGuildDatabase extends IGuildCheats, IVaultDatabase {
     _id: Types.ObjectId;
